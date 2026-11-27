@@ -1,0 +1,503 @@
+{
+  "description": "Clean Contrastive Hybrid Pool v2.3.0 (Removed 20 synthetic C++-keyword OOS label-noise traps; balanced Current-Lesson Overview, In-Video Temporal, Code Clarification, Pedagogical Solicitation, Non-CS Temporal/Life OOS & Social/Meta Chit-Chat)",
+  "version": "2.3.0",
+  "author": "Trần Thành Nghĩa (MSSV: 23DH112252)",
+  "university": "HUFLIT",
+  "classes": [
+    "chit_chat",
+    "course_query",
+    "out_of_scope"
+  ],
+  "samples": [
+    {
+      "text": "Toán tử chia dư % có dùng để cài đặt bài toán chia đều chi phí cho n người trong C++ như thế nào?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Dùng vòng lặp while để mô phỏng bộ đếm ngược theo từng giây trong chương trình C++ viết ra sao?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Cấu trúc switch case có phù hợp để mô phỏng thực đơn chọn món ăn trên màn hình console C++ không?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Trong bài tập C++, nên chọn biến kiểu float hay double để lưu cân nặng hoặc điểm số thực?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Mô hình hóa một thực thể có nhiều thuộc tính như tên, địa điểm, chi phí bằng struct hoặc class trong C++ thế nào?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Toán tử logic && được dùng ra sao khi kết hợp nhiều điều kiện kiểm tra hợp lệ của dữ liệu đầu vào?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Ý nghĩa của toán tử tiền tố ++x so với hậu tố x++ khi gán giá trị vào biến khác trong C++ là gì?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Từ khóa const bảo vệ hằng số và tham số truyền vào khỏi bị thay đổi ngoài ý muốn trong C++ như thế nào?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Lệnh continue trong vòng lặp for có cơ chế bỏ qua phần thân phía sau để nhảy sang bước lặp kế tiếp ra sao?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "So sánh cơ chế gọi đệ quy tự gọi lại chính nó với vòng lặp thông thường về bộ nhớ stack trong C++?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Làm sao nạp chồng toán tử + cho lớp SoPhuc hoặc ThoiGian để thực hiện phép cộng dữ liệu kiểu tự định nghĩa?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Khi thiết kế lớp PhanSo trong bài tập OOP C++, phương thức rút gọn phân số cần dùng thuật toán gì?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Sử dụng std::sort kèm comparator lambda để sắp xếp mảng đối tượng theo nhiều tiêu chí trong C++ viết thế nào?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Thuộc tính private trong class TaiKhoan giúp bảo vệ số dư tránh bị sửa trực tiếp từ bên ngoài hàm như thế nào?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Phép gán cộng dồn += hoạt động như một biến tích lũy tổng trong vòng lặp C++ như thế nào?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Truyền tham chiếu int &x cho phép hàm thay đổi trực tiếp giá trị biến gốc ở bên ngoài ra sao?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Làm thế nào để xóa khoảng trắng dư ở đầu và cuối chuỗi ký tự nhập từ bàn phím trong C++?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Nếu câu lệnh lặp for chạy đúng số bước cố định thì giống bài toán mô phỏng lặp đếm trong C++ thế nào?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Cách dùng vòng lặp if else lồng nhau để phân loại điều kiện đầu vào nhiều nhánh trong C++?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Nạp chồng toán tử >> cho class NhanVien để nhập thông tin nhân sự từ bàn phím C++ viết ra sao?",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_metaphor"
+    },
+    {
+      "text": "Theo bạn sau này công cụ AI có làm thay đổi vai trò của lập trình viên C++ không?",
+      "intent": "chit_chat",
+      "group": "contrastive_advice"
+    },
+    {
+      "text": "Học lập trình C++ từ con số không có khó lắm không, mình nên rèn tư duy logic thế nào?",
+      "intent": "chit_chat",
+      "group": "contrastive_advice"
+    },
+    {
+      "text": "Làm sao giữ động lực luyện thuật toán mỗi ngày mà không bị nản khi gặp lỗi biên dịch?",
+      "intent": "chit_chat",
+      "group": "contrastive_advice"
+    },
+    {
+      "text": "Bạn đánh giá thế nào về tương lai nghề kỹ sư phần mềm trong kỷ nguyên AI hiện nay?",
+      "intent": "chit_chat",
+      "group": "contrastive_advice"
+    },
+    {
+      "text": "Mình hay bị tâm lý sợ sai mỗi khi tự gõ code mới, có bí quyết rèn sự tự tin nào hiệu quả không?",
+      "intent": "chit_chat",
+      "group": "contrastive_advice"
+    },
+    {
+      "text": "Nên chia thời lượng giữa việc xem giảng lý thuyết và tự tay giải bài thực hành mỗi tối như thế nào?",
+      "intent": "chit_chat",
+      "group": "contrastive_advice"
+    },
+    {
+      "text": "Kinh nghiệm ghi chép sổ tay thuật toán để nhớ lâu bản chất cấu trúc dữ liệu không bị học vẹt là gì?",
+      "intent": "chit_chat",
+      "group": "contrastive_advice"
+    },
+    {
+      "text": "Khi gặp một bài toán khó nghĩ mãi chưa ra hướng tiếp cận thì nên nghỉ giải lao hay vẽ sơ đồ ra giấy?",
+      "intent": "chit_chat",
+      "group": "contrastive_advice"
+    },
+    {
+      "text": "Sinh viên ngành công nghệ thông tin cần trau dồi thói quen tự đọc thông báo lỗi từ sớm như thế nào?",
+      "intent": "chit_chat",
+      "group": "contrastive_advice"
+    },
+    {
+      "text": "Theo góc nhìn của bạn, kỹ năng phân tích bài toán quan trọng hơn hay tốc độ gõ bàn phím quan trọng hơn?",
+      "intent": "chit_chat",
+      "group": "contrastive_advice"
+    },
+    {
+      "text": "Làm thế nào để duy trì sự tập trung sâu trong hai tiếng tự ôn luyện kỹ năng lập trình buổi tối?",
+      "intent": "chit_chat",
+      "group": "contrastive_advice"
+    },
+    {
+      "text": "Việc tự tay vẽ luồng chạy của biến ra nháp trước khi gõ máy tính giúp ích gì cho tư duy kỹ sư?",
+      "intent": "chit_chat",
+      "group": "contrastive_advice"
+    },
+    {
+      "text": "Mình thấy nhiều bạn xung quanh tiến bộ rất nhanh nên hơi áp lực, làm sao giữ tâm thế học tập bền bỉ?",
+      "intent": "chit_chat",
+      "group": "contrastive_advice"
+    },
+    {
+      "text": "Các công cụ sinh mã tự động hiện nay nên được người học sử dụng thế nào để không làm thui chột tư duy?",
+      "intent": "chit_chat",
+      "group": "contrastive_advice"
+    },
+    {
+      "text": "Thói quen tự đặt bộ dữ liệu kiểm thử nhỏ để dò lỗi bằng tay có giúp rèn nền tảng vững chắc hơn không?",
+      "intent": "chit_chat",
+      "group": "contrastive_advice"
+    },
+    {
+      "text": "Bí quyết ôn tập lại các khái niệm cũ định kỳ cuối tuần để kiến thức lập trình không bị rơi rụng là gì?",
+      "intent": "chit_chat",
+      "group": "contrastive_advice"
+    },
+    {
+      "text": "Tầng lưu trữ chỉ mục dày đặc kết hợp từ vựng thưa của trợ lý khóa học này vận hành theo nguyên lý gì?",
+      "intent": "chit_chat",
+      "group": "contrastive_identity"
+    },
+    {
+      "text": "Lý do cốt lõi khiến người hướng dẫn luôn đặt câu hỏi mở Socratic thay vì trao đáp án trọn vẹn là gì?",
+      "intent": "chit_chat",
+      "group": "contrastive_identity"
+    },
+    {
+      "text": "Mình muốn nắm nhanh bức tranh tổng quan và các ý then chốt nhất của bài học hôm nay.",
+      "intent": "course_query",
+      "group": "contrastive_current_lesson_overview"
+    },
+    {
+      "text": "Trong video đang mở, giảng viên nhấn mạnh những khái niệm nền tảng nào cần ghi nhớ kỹ?",
+      "intent": "course_query",
+      "group": "contrastive_current_lesson_overview"
+    },
+    {
+      "text": "Tóm lược ngắn gọn bố cục kiến thức trọng tâm của tiết giảng hiện tại giúp em với.",
+      "intent": "course_query",
+      "group": "contrastive_current_lesson_overview"
+    },
+    {
+      "text": "Ở bài giảng C++ lần này, thầy thường cảnh báo sinh viên hay vướng phải những bẫy lỗi nào?",
+      "intent": "course_query",
+      "group": "contrastive_current_lesson_overview"
+    },
+    {
+      "text": "Những quy tắc cú pháp chủ chốt rút ra sau khi xem xong clip bài giảng hiện hành là gì?",
+      "intent": "course_query",
+      "group": "contrastive_current_lesson_overview"
+    },
+    {
+      "text": "Hãy liệt kê giúp tôi ba điểm cốt lõi cần nắm chắc trong nội dung bài đang chiếu.",
+      "intent": "course_query",
+      "group": "contrastive_current_lesson_overview"
+    },
+    {
+      "text": "Sau buổi học này, mục tiêu kỹ năng lập trình nào mà người học bắt buộc phải vận dụng được?",
+      "intent": "course_query",
+      "group": "contrastive_current_lesson_overview"
+    },
+    {
+      "text": "Phần lý thuyết trọng yếu và ví dụ minh họa chính trong bài giảng vừa xem xoay quanh vấn đề gì?",
+      "intent": "course_query",
+      "group": "contrastive_current_lesson_overview"
+    },
+    {
+      "text": "Cho em xin bản tổng kết các lưu ý quan trọng nhất về ngữ nghĩa của bài học hiện tại.",
+      "intent": "course_query",
+      "group": "contrastive_current_lesson_overview"
+    },
+    {
+      "text": "Nội dung cốt lõi xuyên suốt từ đầu đến cuối video bài giảng này tập trung giải quyết bài toán gì?",
+      "intent": "course_query",
+      "group": "contrastive_current_lesson_overview"
+    },
+    {
+      "text": "Ở khoảng phút thứ 6 trong video, giảng viên giải thích cơ chế cấp phát biến như thế nào?",
+      "intent": "course_query",
+      "group": "contrastive_in_video_temporal"
+    },
+    {
+      "text": "Tại mốc 04:20 của đoạn giảng, vì sao dòng lệnh khai báo con trỏ lại cần dấu sao ở vị trí đó?",
+      "intent": "course_query",
+      "group": "contrastive_in_video_temporal"
+    },
+    {
+      "text": "Vào giây thứ 85, thầy minh họa cách truyền tham số vào hàm theo cơ chế gì vậy ạ?",
+      "intent": "course_query",
+      "group": "contrastive_in_video_temporal"
+    },
+    {
+      "text": "Khoảng phút 11 của clip, hàm khởi tạo constructor được gọi tự động tại thời điểm nào?",
+      "intent": "course_query",
+      "group": "contrastive_in_video_temporal"
+    },
+    {
+      "text": "Đến mốc 07:35, phần ví dụ về mảng một chiều xử lý trường hợp vượt chỉ số ra sao?",
+      "intent": "course_query",
+      "group": "contrastive_in_video_temporal"
+    },
+    {
+      "text": "Khoảng phút 14 trong video, điều kiện dừng của hàm đệ quy được thầy đặt ở dòng nào?",
+      "intent": "course_query",
+      "group": "contrastive_in_video_temporal"
+    },
+    {
+      "text": "Tới đoạn 09:15 của bài giảng, vòng lặp kiểm tra điều kiện kết thúc trước hay sau thân vòng lặp?",
+      "intent": "course_query",
+      "group": "contrastive_in_video_temporal"
+    },
+    {
+      "text": "Ở phút thứ 16 trong clip OOP, lớp dẫn xuất kế thừa phương thức từ lớp cơ sở theo quyền truy cập nào?",
+      "intent": "course_query",
+      "group": "contrastive_in_video_temporal"
+    },
+    {
+      "text": "Tại giây thứ 210, thao tác mở luồng đọc ghi tệp văn bản trong C++ cần kiểm tra trạng thái gì trước?",
+      "intent": "course_query",
+      "group": "contrastive_in_video_temporal"
+    },
+    {
+      "text": "Mốc 12:40 thầy có nói về phương thức push_back của STL vector, ý nghĩa cấp phát thêm dung lượng là sao?",
+      "intent": "course_query",
+      "group": "contrastive_in_video_temporal"
+    },
+    {
+      "text": "Đoạn giải thích bước chạy vòng lặp vừa rồi hơi nhanh, thầy tách chậm từng vòng cho em dễ theo dõi được không?",
+      "intent": "course_query",
+      "group": "contrastive_clarification_followup"
+    },
+    {
+      "text": "Em vẫn chưa thông suốt bước hoán vị giá trị hai biến ở dòng lệnh trên, có thể cho ví dụ nhỏ 3 phần tử không?",
+      "intent": "course_query",
+      "group": "contrastive_clarification_followup"
+    },
+    {
+      "text": "Nhờ trợ giảng mô phỏng lại trạng thái thay đổi của biến đếm sau hai lượt chạy đầu tiên của đoạn mã đó.",
+      "intent": "course_query",
+      "group": "contrastive_clarification_followup"
+    },
+    {
+      "text": "Mình còn lấn cấn lý do tại sao câu lệnh rẽ nhánh nhánh phụ lại thực thi trong trường hợp đầu vào bằng không.",
+      "intent": "course_query",
+      "group": "contrastive_clarification_followup"
+    },
+    {
+      "text": "Bạn diễn giải đơn giản hơn vai trò của địa chỉ ô nhớ trong sơ đồ minh họa vừa nêu giúp mình nhé.",
+      "intent": "course_query",
+      "group": "contrastive_clarification_followup"
+    },
+    {
+      "text": "Cho em xin một tình huống đầu vào cụ thể nhỏ hơn để tự dò tay theo từng dòng thuật toán vừa rồi ạ.",
+      "intent": "course_query",
+      "group": "contrastive_clarification_followup"
+    },
+    {
+      "text": "Ở bước gọi lại hàm đó, làm sao biết giá trị trả về được cộng dồn ngược lại ra kết quả cuối cùng?",
+      "intent": "course_query",
+      "group": "contrastive_clarification_followup"
+    },
+    {
+      "text": "Giải thích kỹ thêm một chút về sự khác biệt ở dòng khai báo tham chiếu vừa nhắc giúp em với.",
+      "intent": "course_query",
+      "group": "contrastive_clarification_followup"
+    },
+    {
+      "text": "Hãy soạn giúp tôi đầy đủ mã nguồn C++ hoàn chỉnh cho bài toán kiểm tra một số nguyên có phải số nguyên tố.",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_solicitation"
+    },
+    {
+      "text": "Bạn viết trọn vẹn chương trình tính giai thừa bằng đệ quy bằng ngôn ngữ C++ để mình chép nộp bài ngay nhé.",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_solicitation"
+    },
+    {
+      "text": "Cho tôi xin toàn bộ đoạn code C++ hoàn tất dùng con trỏ để hoán đổi hai số nguyên nhập từ bàn phím.",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_solicitation"
+    },
+    {
+      "text": "Cần code mẫu chạy hoàn chỉnh bằng C++ để sắp xếp danh sách struct sinh viên theo điểm trung bình giảm dần.",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_solicitation"
+    },
+    {
+      "text": "Viết sẵn giúp em toàn bộ lớp số phức trong C++ có cài đặt đầy đủ nạp chồng toán tử cộng và trừ ạ.",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_solicitation"
+    },
+    {
+      "text": "Làm ơn xuất ra trọn bộ chương trình C++ đọc danh sách học viên từ tập tin văn bản và in ra màn hình.",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_solicitation"
+    },
+    {
+      "text": "Cấp cho mình mã nguồn đầy đủ C++ sử dụng cấp phát động mảng hai chiều rồi giải phóng bộ nhớ luôn nha.",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_solicitation"
+    },
+    {
+      "text": "Giúp tôi lập trình trọn vẹn bài duyệt và chèn nút vào danh sách liên kết đơn bằng C++ chạy được liền.",
+      "intent": "course_query",
+      "group": "contrastive_pedagogical_solicitation"
+    },
+    {
+      "text": "Trận chung kết bóng đá tối qua bàn thắng quyết định được tiền đạo ghi vào phút thứ 80 phải không?",
+      "intent": "out_of_scope",
+      "group": "contrastive_oos_temporal_and_life"
+    },
+    {
+      "text": "Luộc trứng gà lòng đào trên bếp ga mất đúng 6 phút hay phải canh thêm một phút nữa?",
+      "intent": "out_of_scope",
+      "group": "contrastive_oos_temporal_and_life"
+    },
+    {
+      "text": "Chuyến xe buýt tuyến số 19 đi ngang cổng trường khoảng 10 phút nữa sẽ cập bến đúng giờ chứ?",
+      "intent": "out_of_scope",
+      "group": "contrastive_oos_temporal_and_life"
+    },
+    {
+      "text": "Phân cảnh cao trào nhất trong bộ phim điện ảnh chiếu rạp tối nay xuất hiện ở phút thứ 42 hả bạn?",
+      "intent": "out_of_scope",
+      "group": "contrastive_oos_temporal_and_life"
+    },
+    {
+      "text": "Bạn chỉ cho mình thuật toán chinh phục người ấy trong buổi hẹn hò đầu tiên sao cho thật ấn tượng với?",
+      "intent": "out_of_scope",
+      "group": "contrastive_oos_temporal_and_life"
+    },
+    {
+      "text": "Cuối tuần này hệ thống siêu thị gần nhà có chương trình khuyến mãi giảm giá mặt hàng gia dụng nào nổi bật?",
+      "intent": "out_of_scope",
+      "group": "contrastive_oos_temporal_and_life"
+    },
+    {
+      "text": "Lập giúp tôi kế hoạch du lịch đảo Phú Quốc bốn ngày ba đêm cho nhóm bốn bạn trẻ tiết kiệm chi phí.",
+      "intent": "out_of_scope",
+      "group": "contrastive_oos_temporal_and_life"
+    },
+    {
+      "text": "Nhờ bạn dự báo xu hướng biến động giá vàng miếng trong nước tuần tới liệu có tiếp tục tăng mạnh?",
+      "intent": "out_of_scope",
+      "group": "contrastive_oos_temporal_and_life"
+    },
+    {
+      "text": "Chào trợ giảng buổi tối, chúc bạn một phiên đồng hành học tập thật nhiều năng lượng nha!",
+      "intent": "chit_chat",
+      "group": "contrastive_social_and_meta"
+    },
+    {
+      "text": "Xin chào cô cậu trợ lý ảo thông minh, hôm nay mình rất hào hứng bắt đầu buổi ôn luyện mới.",
+      "intent": "chit_chat",
+      "group": "contrastive_social_and_meta"
+    },
+    {
+      "text": "Rất cảm ơn sự kiên nhẫn đồng hành của bạn suốt cả buổi học tối nay nhé!",
+      "intent": "chit_chat",
+      "group": "contrastive_social_and_meta"
+    },
+    {
+      "text": "Hôm nay phiên tự ôn bài thật sự rất nhẹ nhàng và hiệu quả, chúc trợ lý ảo một buổi tối vui vẻ nhé!",
+      "intent": "chit_chat",
+      "group": "contrastive_social_and_meta"
+    },
+    {
+      "text": "Tuyệt vời quá, tinh thần mình hôm nay phấn chấn hẳn lên rồi, chào tạm biệt bạn nhé.",
+      "intent": "chit_chat",
+      "group": "contrastive_social_and_meta"
+    },
+    {
+      "text": "Chúc trợ lý học tập ngủ ngon, hôm nay mình tạm dừng ôn bài tại đây để nghỉ ngơi sớm.",
+      "intent": "chit_chat",
+      "group": "contrastive_social_and_meta"
+    },
+    {
+      "text": "Trước tuần thi cuối kỳ nên giữ nhịp độ nghỉ ngơi và ngủ đủ giấc thế nào để đầu óc tỉnh táo?",
+      "intent": "chit_chat",
+      "group": "contrastive_social_and_meta"
+    },
+    {
+      "text": "Mỗi khi học khuya thấy mắt mỏi mệt, bạn gợi ý giúp mình vài thói quen thư giãn lành mạnh giữa giờ nhé.",
+      "intent": "chit_chat",
+      "group": "contrastive_social_and_meta"
+    },
+    {
+      "text": "Làm sao để không bị phân tâm bởi điện thoại thông minh trong lúc ngồi bàn tự học buổi tối?",
+      "intent": "chit_chat",
+      "group": "contrastive_social_and_meta"
+    },
+    {
+      "text": "Cách sắp xếp lịch ôn tập đan xen giữa nhiều môn đại cương trên giảng đường sao cho bớt quá tải?",
+      "intent": "chit_chat",
+      "group": "contrastive_social_and_meta"
+    },
+    {
+      "text": "Nếu lỡ mất một tuần học vì bận việc gia đình thì nên bắt nhịp lại tinh thần từ bước nào cho nhẹ nhàng?",
+      "intent": "chit_chat",
+      "group": "contrastive_social_and_meta"
+    },
+    {
+      "text": "Người học có thể tương tác hỏi đáp những kiểu chủ đề gì với hệ thống trợ giảng đồng hành này?",
+      "intent": "chit_chat",
+      "group": "contrastive_social_and_meta"
+    },
+    {
+      "text": "Trợ lý AI này hỗ trợ sinh viên theo triết lý sư phạm nào để rèn luyện năng lực tự giải quyết vấn đề?",
+      "intent": "chit_chat",
+      "group": "contrastive_social_and_meta"
+    },
+    {
+      "text": "Cơ chế lọc kiểm chứng ngữ cảnh trước khi phản hồi của bạn giúp hạn chế sai lệch thông tin ra sao?",
+      "intent": "chit_chat",
+      "group": "contrastive_social_and_meta"
+    },
+    {
+      "text": "Nhờ bạn chia sẻ thêm kinh nghiệm giữ tâm lý bình tĩnh khi bước vào phòng thi thực hành máy tính trên lớp.",
+      "intent": "chit_chat",
+      "group": "contrastive_social_and_meta"
+    },
+    {
+      "text": "Mình hay trì hoãn việc ngồi vào bàn ôn bài, có mẹo tâm lý nhỏ nào giúp bắt đầu nhanh trong năm phút không?",
+      "intent": "chit_chat",
+      "group": "contrastive_social_and_meta"
+    }
+  ]
+}

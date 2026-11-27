@@ -7,7 +7,7 @@ Kiến trúc:
 - 3 Discrete Nodes chính:
   1. `router_node`: Multi-Class Semantic Router (Aurelio AI 2024).
   2. `retrieval_node`: True Hybrid Retrieval (Dense E5 + Sparse BM25 + In-HNSW Pre-filter).
-  3. `crag_grader_node`: Thẩm định tương quan CRAG Meta AI 2024 & Đóng gói Socratic Prompt.
+  3. `crag_grader_node`: Thẩm định tương quan CRAG (Yan et al., arXiv:2401.15884) & Đóng gói Socratic Prompt.
 - Conditional Edges: Phân luồng rẽ nhánh linh hoạt giữa Fast-Path và Course Retrieval.
 """
 
@@ -28,7 +28,7 @@ try:
 except Exception:
     _CPP_PARSER = None
 
-from app.agent.router import get_intent_router
+from app.agent.router import get_intent_router, RouterClassification, OFFTOPIC_CASUAL_RESPONSES
 from app.services.curriculum import get_curriculum_service
 from app.services.retrieval import get_retrieval_service, RetrievalResult
 from app.agent.guardrails import get_session_rate_limiter, normalize_user_input
@@ -79,6 +79,10 @@ class AgentState(TypedDict):
     is_low_confidence: bool
     target_lesson_seq: Optional[int]
     future_best_chunk: Optional[Dict[str, Any]]
+    scoring_source: str
+    skip_nav_rerank: bool
+    curriculum_matched_seq: Optional[int]
+    curriculum_matched_course: Optional[str]
     suggested_timestamps: List[Dict[str, Any]]
     sources: List[Dict[str, Any]]
 
@@ -213,6 +217,25 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
     history = state.get("messages", [])
     raw_prompt = normalize_user_input(state.get("prompt", ""))
     pending_nav = state.get("pending_navigation")
+
+    # Tầng 0 ưu tiên tối cao (OWASP LLM01): Chặn Prompt Injection TRƯỚC mọi nhánh Action/Confirmation Dispatcher
+    is_safe_early, refusal_reason_early = router._security_guardrail.validate_input(raw_prompt)
+    if not is_safe_early:
+        logger.warning(
+            f"[LangGraph:router_node] SecurityInputGuardrail Tầng 0 chặn đầu vào trước Dispatcher: '{raw_prompt[:40]}...'"
+        )
+        return {
+            "prompt": raw_prompt,
+            "intent": "out_of_scope",
+            "direct_response": refusal_reason_early,
+            "is_course_query": False,
+            "search_query": None,
+            "last_course_query": state.get("last_course_query"),
+            "last_turn_intent": "out_of_scope",
+            "is_curriculum_navigation": False,
+            "pending_navigation": None,
+            "action": None,
+        }
 
     # 0. Nhận diện Mệnh Lệnh Chuyển Bài Trực Tiếp (Conversational UI Action Dispatcher - Mục 3.2 & 4.1)
     requested_nav_seq = curr_svc.extract_requested_nav_seq_raw(raw_prompt)
@@ -470,19 +493,21 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
     if is_curriculum_nav:
         time_ref = curr_svc.extract_video_time_reference(raw_prompt)
         explicit_seq = curr_svc._extract_lesson_seq(raw_prompt.lower())
-        is_temporal_current = (
-            time_ref is not None
-            and explicit_seq is None
-            and not curr_svc._names_other_lesson_topic(
-                raw_prompt,
-                current_lesson_seq=state.get("lesson_seq"),
-                preferred_course_id=state.get("course_id"),
-            )
+        names_other_topic = curr_svc._names_other_lesson_topic(
+            raw_prompt,
+            current_lesson_seq=state.get("lesson_seq"),
+            preferred_course_id=state.get("course_id"),
         )
-        if is_temporal_current:
+        is_temporal_current = time_ref is not None and explicit_seq is None and not names_other_topic
+        is_explicit_current_lesson = (
+            curr_svc.has_current_lesson_reference(raw_prompt)
+            and explicit_seq is None
+            and not names_other_topic
+        )
+        if is_temporal_current or is_explicit_current_lesson:
             logger.info(
-                f"[LangGraph:router_node] Bước 2 Temporal Guard: '{raw_prompt[:40]}...' "
-                "là truy vấn mốc video bài hiện tại -> không chuyển sang Curriculum Navigation."
+                f"[LangGraph:router_node] Bước 2 Current-Lesson/Temporal Guard: '{raw_prompt[:40]}...' "
+                "thuộc bài hiện tại -> không chuyển sang Curriculum Navigation."
             )
             is_curriculum_nav = False
 
@@ -565,6 +590,22 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
                 }
             else:
                 non_course_clf = classification
+        elif (
+            prev_turn_intent == "out_of_scope"
+            and not is_in_video_time_ref
+            and not is_pure_soc
+            and not is_soc_ack
+            and router.is_context_dependent(raw_prompt)
+        ):
+            logger.info(
+                f"[LangGraph:router_node] Bước 3 OOS Discourse Continuity Guard: "
+                f"'{raw_prompt[:35]}...' nối tiếp lượt out_of_scope -> giữ out_of_scope"
+            )
+            non_course_clf = RouterClassification(
+                intent="out_of_scope",
+                direct_response=OFFTOPIC_CASUAL_RESPONSES,
+                is_course_query=False,
+            )
         else:
             non_course_clf = raw_clf
 
@@ -587,7 +628,15 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
         if (is_in_video_time_ref or is_section_seeking) and not is_pure_soc and not is_soc_ack and sim_sys < 0.88:
             slm_probs = router._get_slm_probs(raw_prompt)
             p_oos = float(slm_probs[2]) if slm_probs is not None else 0.0
-            if p_oos < 0.75:
+            oos_cap = (
+                0.90
+                if (
+                    is_in_video_time_ref
+                    and (router.has_domain_entity(raw_prompt) or curr_svc.has_current_lesson_reference(raw_prompt))
+                )
+                else 0.75
+            )
+            if p_oos < oos_cap:
                 is_in_video, offtopic_score = router._nli_arbiter.verify_in_video_temporal_query(raw_prompt)
                 if is_in_video:
                     logger.info(
@@ -756,10 +805,20 @@ async def retrieval_node(state: AgentState) -> Dict[str, Any]:
                 logger.error(f"[LangGraph:retrieval_node] Lỗi truy xuất Qdrant/RAG với raw_prompt: {e}")
                 retrieval_res = RetrievalResult(chunks=[], status="coverage_gap")
 
-            # Bước 2: Contextual Fallback nếu raw_prompt bị coverage_gap hoặc is_low_confidence và search_query != raw_prompt
-            if (retrieval_res.status == "coverage_gap" or retrieval_res.is_low_confidence) and search_query != raw_prompt:
+            # Bước 2: Contextual Fallback khi raw_prompt bị coverage_gap, is_low_confidence,
+            # hoặc out_of_lesson thiếu đồng thuận syllabus (anaphoric false-OOL hijack) và search_query != raw_prompt
+            is_unverified_anaphoric_ool = bool(
+                retrieval_res.status == "out_of_lesson"
+                and retrieval_res.curriculum_matched_seq != retrieval_res.target_lesson_seq
+            )
+            if (
+                retrieval_res.status == "coverage_gap"
+                or retrieval_res.is_low_confidence
+                or is_unverified_anaphoric_ool
+            ) and search_query != raw_prompt:
                 logger.info(
-                    f"[LangGraph:retrieval_node] raw_prompt thiếu thực thể ({retrieval_res.status}), "
+                    f"[LangGraph:retrieval_node] raw_prompt thiếu thực thể ({retrieval_res.status}, "
+                    f"unverified_ool={is_unverified_anaphoric_ool}), "
                     f"kích hoạt Fallback với search_query: '{search_query[:45]}...'"
                 )
                 try:
@@ -773,7 +832,28 @@ async def retrieval_node(state: AgentState) -> Dict[str, Any]:
                         is_continuation_turn=is_cont_turn,
                         current_video_sec=effective_video_sec,
                     )
-                    if fallback_res.status in ("grounded", "out_of_lesson") and not fallback_res.is_low_confidence:
+                    if retrieval_res.status == "coverage_gap":
+                        accept_fallback = fallback_res.status in ("grounded", "out_of_lesson")
+                    elif is_unverified_anaphoric_ool:
+                        fb_scores = [
+                            float(c["confidence_score"])
+                            for c in (fallback_res.chunks or [])
+                            if c.get("confidence_score") is not None
+                        ]
+                        fb_high_conf = bool(fb_scores) and (
+                            max(fb_scores) >= settings.MODALITY_GATE_VIDEO_HIGH_CONFIDENCE
+                        )
+                        accept_fallback = (
+                            fallback_res.status == "grounded"
+                            and not fallback_res.is_low_confidence
+                            and fb_high_conf
+                        )
+                    else:
+                        accept_fallback = (
+                            fallback_res.status in ("grounded", "out_of_lesson")
+                            and not fallback_res.is_low_confidence
+                        )
+                    if accept_fallback:
                         retrieval_res = fallback_res
                 except Exception as fb_err:
                     logger.warning(f"[LangGraph:retrieval_node] Lỗi truy xuất Fallback Contextual: {fb_err}")
@@ -785,6 +865,10 @@ async def retrieval_node(state: AgentState) -> Dict[str, Any]:
         "is_low_confidence": retrieval_res.is_low_confidence,
         "target_lesson_seq": retrieval_res.target_lesson_seq,
         "future_best_chunk": getattr(retrieval_res, "future_best_chunk", None),
+        "scoring_source": getattr(retrieval_res, "scoring_source", "cross_encoder"),
+        "skip_nav_rerank": bool(getattr(retrieval_res, "skip_nav_rerank", False)),
+        "curriculum_matched_seq": getattr(retrieval_res, "curriculum_matched_seq", None),
+        "curriculum_matched_course": getattr(retrieval_res, "curriculum_matched_course", None),
         "is_curriculum_navigation": is_curriculum_nav,
         "inherited_video_sec": inherited_video_sec,
         "missing_deictic_sec": missing_deictic_sec,
@@ -944,6 +1028,7 @@ async def crag_grader_node(state: AgentState) -> Dict[str, Any]:
     new_pending_nav: Optional[Dict[str, Any]] = None
 
     is_curriculum_nav = bool(state.get("is_curriculum_navigation", False))
+    is_compound_concept_nav = c_svc.is_compound_concept_navigation_query(raw_prompt)
     is_overview_q = (time_ref_for_link is None) and c_svc.is_overview_query(raw_prompt)
     norm_for_split = normalize_user_input(raw_prompt, lowercase=True, preserve_newlines=False)
     has_disjunction = len(c_svc._split_disjunction_branches(norm_for_split)) >= 2
@@ -965,6 +1050,18 @@ async def crag_grader_node(state: AgentState) -> Dict[str, Any]:
             logger.debug(f"[LangGraph:crag_grader_node] Lỗi find_ambiguous_candidates: {amb_err}")
 
     is_ambiguous = bool(ambiguous_res.get("is_ambiguous") and ambiguous_res.get("candidates"))
+    f_chunk_state = state.get("future_best_chunk")
+    is_ce_resolved_future_nav = bool(
+        retrieval_status == "out_of_lesson"
+        and is_curriculum_nav
+        and target_lesson_seq is not None
+        and isinstance(f_chunk_state, dict)
+        and f_chunk_state.get("scoring_source") == "cross_encoder"
+        and float(f_chunk_state.get("confidence_score", f_chunk_state.get("score", 0.0)))
+        >= settings.PARETO_UNRESOLVED_NAV_FUTURE_MIN
+    )
+    if is_ce_resolved_future_nav and ambiguous_res.get("reason") != "multi_topic_disjunction":
+        is_ambiguous = False
     is_disjunction_ambiguous = is_ambiguous and ambiguous_res.get("reason") == "multi_topic_disjunction"
     is_ambiguous_grounded_nav = bool(
         retrieval_status == "grounded"
@@ -1162,16 +1259,23 @@ async def crag_grader_node(state: AgentState) -> Dict[str, Any]:
             )
             future_learning_text = _build_ambiguous_candidates_block(ambiguous_res)
 
-        elif is_curriculum_nav:
+        elif is_curriculum_nav and not is_compound_concept_nav and not is_ce_resolved_future_nav:
             # Hạng mục A & B (Mục 2.2 - Nhịp 1B): Chặn bơm raw future chunk khi điều hướng lộ trình
             active_system_prompt = CURRICULUM_OVERVIEW_PROMPT
             target_desc = f"Bài {target_lesson_seq} (khóa {target_course})" if target_lesson_seq else "các bài học sau"
-            match_res = c_svc.find_lesson_for_query(
-                raw_prompt,
-                current_lesson_seq=state["lesson_seq"],
-                preferred_course_id=state["course_id"]
-            )
-            target_lesson_dict = match_res[0] if match_res else None
+            target_lesson_dict = None
+            if target_lesson_seq is not None:
+                target_lesson_dict = c_svc.get_lesson_by_seq(
+                    int(target_lesson_seq),
+                    course_id=target_course,
+                )
+            if target_lesson_dict is None:
+                match_res = c_svc.find_lesson_for_query(
+                    raw_prompt,
+                    current_lesson_seq=state["lesson_seq"],
+                    preferred_course_id=state["course_id"]
+                )
+                target_lesson_dict = match_res[0] if match_res else None
             roadmap_bullets = []
             if target_lesson_dict:
                 t_course = target_lesson_dict.get("course_id", target_course)
@@ -1310,11 +1414,30 @@ async def crag_grader_node(state: AgentState) -> Dict[str, Any]:
             t_title_nav = (t_les_obj or {}).get("title") or (f_chunk or {}).get("video_title", f"Bài {target_lesson_seq}")
             t_course_nav = (t_les_obj or {}).get("course_id") or target_course
             if f_chunk and f_chunk.get("start_sec") is not None:
+                if bool(f_chunk.get("is_approximate", False)):
+                    has_approximate = True
                 suggested_timestamps.append({
                     "sec": f_sec,
                     "label": f_lbl,
                     "title": f_chunk.get("video_title", f"Bài {target_lesson_seq}"),
                     "lesson_seq": target_lesson_seq
+                })
+                f_conf = round(float(f_chunk.get("confidence_score", f_chunk.get("score", 0.42))), 4)
+                sources.append({
+                    "id": f_chunk.get("id") or f"future_l{target_lesson_seq}_{f_sec}",
+                    "content_type": f_chunk.get("content_type", "video_transcript"),
+                    "confidence_pct": f_chunk.get("confidence_pct", round(f_conf * 100, 2)),
+                    "confidence_score": f_conf,
+                    "is_approximate": bool(f_chunk.get("is_approximate", False)),
+                    "lesson_id": f_chunk.get("lesson_id") or f"lesson-{int(target_lesson_seq):02d}",
+                    "lesson_seq": int(target_lesson_seq),
+                    "start_sec": f_sec,
+                    "start_label": f_lbl,
+                    "timestamp_tag": f_chunk.get("timestamp_tag") or f'<timestamp sec="{f_sec}" lesson="{target_lesson_seq}">{f_lbl}</timestamp>',
+                    "file_path": f_chunk.get("file_path"),
+                    "code_scope": f_chunk.get("code_scope"),
+                    "context_code": f_chunk.get("context_code"),
+                    "approx_video_sec": f_chunk.get("approx_video_sec"),
                 })
                 future_ts_info = (
                     f"\n\n[MỐC VIDEO BÀI GIẢNG TƯƠNG LAI]\n"
@@ -1585,12 +1708,29 @@ _DEFAULT_CLOSING_FILLER_PREFIXES = (
 
 def _get_closing_filler_prefixes() -> tuple:
     try:
+        from app.services.chat import _load_forbidden_closing_prefixes
+        closers = _load_forbidden_closing_prefixes()
+        if closers:
+            return closers
+    except Exception:
+        pass
+    try:
         manifest_closers = get_intent_router()._manifest_data.get("forbidden_closing_prefixes")
         if isinstance(manifest_closers, list) and manifest_closers:
             return tuple(str(x).strip().lower() for x in manifest_closers if str(x).strip())
     except Exception:
         pass
     return _DEFAULT_CLOSING_FILLER_PREFIXES
+
+
+def _get_forbidden_attribution_prefixes() -> tuple:
+    try:
+        manifest_attrs = get_intent_router()._manifest_data.get("forbidden_attribution_prefixes")
+        if isinstance(manifest_attrs, list) and manifest_attrs:
+            return tuple(str(x).strip().lower() for x in manifest_attrs if str(x).strip())
+    except Exception:
+        pass
+    return ()
 
 
 _CLOSING_FILLER_PREFIXES = _get_closing_filler_prefixes()
@@ -1780,6 +1920,35 @@ def _strip_closing_filler(text: str) -> str:
     return "\n".join(lines).strip()
 
 
+def _strip_false_attribution_opening(text: str) -> str:
+    """
+    Loại bỏ câu gán ghép sai lời học viên ở đầu lịch sử Assistant ('Đúng vậy, bạn đã mô tả...')
+    từ đầu cho tới dấu kết thúc câu đầu tiên ('.', '!', '?', '\\n') (tuyệt đối không dừng ở dấu phẩy ',').
+    """
+    if not text:
+        return text
+    prefixes = _get_forbidden_attribution_prefixes()
+    if not prefixes:
+        return text
+    work = text.lstrip()
+    low = work.lower()
+    for pref in prefixes:
+        if low.startswith(pref):
+            after = len(pref)
+            if after == len(work) or work[after] in (" ", "\t", ",", ".", ":", ";", "!", "?"):
+                # Tìm dấu kết thúc câu hoàn chỉnh đầu tiên (., !, ?, \n) sau prefix
+                end_idx = -1
+                for i in range(after, len(work)):
+                    if work[i] in (".", "!", "?", "\n"):
+                        end_idx = i + 1
+                        break
+                if end_idx == -1:
+                    return ""
+                rem = work[end_idx:].lstrip(" \t\r\n")
+                return _capitalize_cleaned_sentence_start(rem)
+    return text
+
+
 def _clean_assistant_history_text(text: str) -> str:
     """
     Làm sạch lịch sử phản hồi của Assistant trước khi đưa vào sliding_history (kể cả lượt t-1):
@@ -1840,6 +2009,7 @@ def _clean_assistant_history_text(text: str) -> str:
         res = res.replace("\n\n\n", "\n\n")
     res = res.strip()
     res = _strip_opening_greetings_and_boilerplate(res)
+    res = _strip_false_attribution_opening(res)
     res = _strip_closing_filler(res)
     while "\n\n\n" in res:
         res = res.replace("\n\n\n", "\n\n")
@@ -2136,6 +2306,25 @@ async def context_assembly_node(state: AgentState) -> Dict[str, Any]:
             "(2) Giải thích bản chất kỹ thuật C++ tương ứng trong 2–3 câu ngắn gọn bám sát [NGỮ CẢNH BÀI GIẢNG], "
             "(3) Kết thúc bằng ĐÚNG 1 câu hỏi Socratic MỚI có dấu `?` (TUYỆT ĐỐI CẤM chỉ lặp lại câu hỏi của học viên)."
         )
+
+    # Socratic Code Solicitation vs Pseudocode Guidance Directive (tiêm vào user_message_content, giữ messages[0] tĩnh 100%)
+    router_for_ctx = get_intent_router()
+    if not is_out_of_lesson_or_nav:
+        if router_for_ctx.is_pseudocode_request(raw_prompt):
+            dynamic_user_extensions.append(
+                "[CHỈ THỊ HƯỚNG DẪN MÃ GIẢ (SOCRATIC PSEUDOCODE GUIDANCE)]: Học viên đang xin trình bày Mã giả (Pseudocode). "
+                "Hãy trình bày Mã giả từng bước bằng ngôn ngữ tự nhiên có cấu trúc (`BƯỚC 1..BƯỚC k`) cho bài toán đang thảo luận; "
+                "giải thích rõ rằng trong mã giả KHÔNG dùng cú pháp `#include` hay `int main()` của C++ (ngay cả khi học viên có nhắc tới `main()`); "
+                "TUYỆT ĐỐI CẤM mở đầu bằng \"Đúng vậy, bạn đã mô tả...\" hay gán ghép nội dung tài liệu cho học viên; "
+                "và kết thúc bằng ĐÚNG 1 câu hỏi Socratic có dấu `?`."
+            )
+        elif router_for_ctx.is_code_solicitation(raw_prompt):
+            dynamic_user_extensions.append(
+                "[CHỈ THỊ TỪ CHỐI GIẢI BÀI HỘ & ĐỊNH HƯỚNG SOCRATIC (SOFT REFUSAL)]: Học viên đang xin viết sẵn toàn bộ chương trình C++ hoàn chỉnh. "
+                "Hãy từ chối lịch sự việc viết sẵn file C++ đầy đủ có `#include` và `int main()`, "
+                "chỉ gợi mở biểu thức/cú pháp trọng tâm (tối đa 2–3 dòng biểu thức) bám sát ngữ cảnh bài giảng, "
+                "trích dẫn thẻ `<timestamp>` hợp lệ và kết thúc bằng ĐÚNG 1 câu hỏi Socratic có dấu `?`."
+            )
 
     # Pedagogical Soft Nudge: Khích lệ tự suy luận ngắn gọn khi phiên kéo dài liên tục (CẤM tự sinh code mẫu dài & giữ bắt buộc dấu '?')
     if turn_count > settings.SOFT_NUDGE_TURN_TRIGGER:

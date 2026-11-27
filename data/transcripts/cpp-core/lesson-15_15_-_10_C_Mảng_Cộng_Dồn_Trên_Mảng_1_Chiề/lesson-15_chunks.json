@@ -13,7 +13,7 @@
     "end_sec": 141,
     "start_label": "00:47",
     "end_label": "02:21",
-    "raw_text": "Vậy thì nếu mà các bạn làm thông thường thì là gì nhỉ? Mình sau khi mà mình biết cái chỉ số left và cái chỉ số right của mình sẽ diệt các cái chỉ số từ left cho từ right Sau đó cộng rồn vào với nhau đúng không? Ok? Mình ra là mỗi truy vấn khi đó nó sẽ mất lâu nở ORI to lab đúng không? Nhưng mà sử dụng prefix xam thì mình có thể trả lời cái truy vấn đấy trong o1 thôi Ok, thay vì là o nó như thế này Mình chỉ cần o1 thôi Nếu mà các bạn làm bình thường thì mình sẽ làm như sau này Ở đây mình sẽ nhập vào một cái mảng sau đó thì mình sẽ nhập quy truy vấn sau nha Rồi sau khi mà mình nhập được cái mảng rồi thì mình sẽ nhập quy truy vấn Mỗi truy vấn sẽ là 2 cái chỉ số lab và chỉ số y của cái đoạn mình nhấn tính tẩm ấy Cкое cư xe h electrolyte cho lotion, tụi bán điểm ph 6.416.414.702.502.002.002.002.002.003.002.001.002.002.004.702.002.002.004.802.002.001.002.004.0.002.003.0.001.004.004.002.004.002.002.007.0.0.004.1006.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0."
+    "raw_text": "Vậy thì nếu mà các bạn làm thông thường thì là gì nhỉ? Mình sau khi mà mình biết cái chỉ số left và cái chỉ số right của mình sẽ diệt các cái chỉ số từ left cho từ right Sau đó cộng rồn vào với nhau đúng không? Ok? Mình ra là mỗi truy vấn khi đó nó sẽ mất lâu nở ORI to lab đúng không? Nhưng mà sử dụng prefix xam thì mình có thể trả lời cái truy vấn đấy trong o1 thôi Ok, thay vì là o nó như thế này Mình chỉ cần o1 thôi Nếu mà các bạn làm bình thường thì mình sẽ làm như sau này Ở đây mình sẽ nhập vào một cái mảng sau đó thì mình sẽ nhập quy truy vấn sau nha Rồi sau khi mà mình nhập được cái mảng rồi thì mình sẽ nhập quy truy vấn Mỗi truy vấn sẽ là 2 cái chỉ số lab và chỉ số y của cái đoạn mình nhấn tính tẩm ấy C cư xe h electrolyte cho lotion, tụi bán điểm ph 6.416.414.702.502.002.002.002.002.003.002.001.002.002.004.702.002.002.004.802.002.001.002.004.0.002.003.0.001.004.004.002.004.002.002.007.0.0.004.1006.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0."
   },
   {
     "chunk_id": "chunk_102_163",
@@ -21,7 +21,7 @@
     "end_sec": 163,
     "start_label": "01:42",
     "end_label": "02:43",
-    "raw_text": "Cкое cư xe h electrolyte cho lotion, tụi bán điểm ph約 6.416.414.702.502.002.002.002.002.003.002.001.002.002.004.702.002.002.004.802.002.001.002.004.0.002.003.0.001.004.004.002.004.002.002.007.0.0.004.1006.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0. dù như bạn muốn truy vấn từ chỉ số 1 cho tới chỉ số 3 chẳng ạ thế thì nó sẽ 17 hoặc là từ chỉ số 0 cho tới chỉ số 3 chẳng ạ hoặc là từ chỉ số 0 cho tới chỉ số cuối cùng ở đây là 0 và 5 chẳng ạ rồi là 3 à 5, ok, 1 à 5 thì mỗi truy vấn như thế mình sẽ mất 1 cái vòng lạc đúng không"
+    "raw_text": "C cư xe h electrolyte cho lotion, tụi bán điểm ph 6.416.414.702.502.002.002.002.002.003.002.001.002.002.004.702.002.002.004.802.002.001.002.004.0.002.003.0.001.004.004.002.004.002.002.007.0.0.004.1006.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0. dù như bạn muốn truy vấn từ chỉ số 1 cho tới chỉ số 3 chẳng ạ thế thì nó sẽ 17 hoặc là từ chỉ số 0 cho tới chỉ số 3 chẳng ạ hoặc là từ chỉ số 0 cho tới chỉ số cuối cùng ở đây là 0 và 5 chẳng ạ rồi là 3 à 5, ok, 1 à 5 thì mỗi truy vấn như thế mình sẽ mất 1 cái vòng lạc đúng không"
   },
   {
     "chunk_id": "chunk_145_205",
@@ -109,7 +109,7 @@
     "end_sec": 620,
     "start_label": "09:11",
     "end_label": "10:20",
-    "raw_text": "Cho Cout1visan, Th farm, harod1n1, h1n2, coc1 h1 h1 h2"
+    "raw_text": "[Đoạn thao tác mã nguồn C++ trên màn hình]"
   },
   {
     "chunk_id": "chunk_615_682",
@@ -141,7 +141,7 @@
     "end_sec": 813,
     "start_label": "12:28",
     "end_label": "13:33",
-    "raw_text": "1, 2, 3, 4, 5, 6, 7, 8 thì là 8 x 9, 5, 6, chia cho 2 là 28 rồi, đúng không? 2 xe lỗi, 9, 8, 7, 2, chia cho 2 là 36 rồi, đúng không? 36, cộng 14 là 40, 40, 40, cộng 4 là 44 rồi, ok? là sự như mình tính cái phần 5, 6, 7, 2, 1, 3 này nhé, copy con này Một truy vấn thôi, mình sẽ muốn tính tổng các phần tử từ hàng 2 vào hàng 3 này, cột 1 và cột 3, tức là 2, 3 và 3 Thì nó tính được tổng các phần tử ở trong cái khu vực mà mình khoảnh lúc nữa ấy, nó là 16 à Hàng 2, đây nó là 16 đây, 6, cộng với 7 là 13, 13, cộng với 3 là 16 Chúng là người ta sẽ cho mình 2 cái chỉ số hàng 1 và hàng 2 và yêu cầu mình tính tỏng các phần tử tại 1 cái hình trữ nhật có hàng 1 và hàng 2 và cột 1 và cột 2 để nó giới hạn cái hình trữ nhật đấy"
+    "raw_text": "1, 2, 3, 4, 5, 6, 7, 8 thì là 8 x 9 / 2 là 36 rồi, đúng không? 9, 8, 7, 2, chia cho 2 là 36 rồi, đúng không? 36 cộng 14 là 50, 50 cộng 4 là 54 rồi, ok? Giả sử như mình tính cái phần 5, 6, 7, 2, 1, 3 này nhé, copy con này. Một truy vấn thôi, mình sẽ muốn tính tổng các phần tử từ hàng 2 vào hàng 3 này, cột 1 và cột 3, tức là 2, 3 và 3. Thì nó tính được tổng các phần tử ở trong cái khu vực mà mình khoảnh lúc nãy ấy, nó là 16 à? Hàng 2, đây nó là 16 đây, 6 cộng với 7 là 13, 13 cộng với 3 là 16. Tức là người ta sẽ cho mình hai cái chỉ số hàng 1 và hàng 2 và yêu cầu mình tính tổng các phần tử tại một cái hình chữ nhật có hàng 1 và hàng 2 và cột 1 và cột 2 để nó giới hạn cái hình chữ nhật đấy."
   },
   {
     "chunk_id": "chunk_792_856",
@@ -149,7 +149,7 @@
     "end_sec": 856,
     "start_label": "13:12",
     "end_label": "14:16",
-    "raw_text": "Hàng 2, đây nó là 16 đây, 6, cộng với 7 là 13, 13, cộng với 3 là 16 Chúng là người ta sẽ cho mình 2 cái chỉ số hàng 1 và hàng 2 và yêu cầu mình tính tỏng các phần tử tại 1 cái hình trữ nhật có hàng 1 và hàng 2 và cột 1 và cột 2 để nó giới hạn cái hình trữ nhật đấy Thì nếu mà mình thường các bạn làm như thế này đúng không? Mình sẽ duệt từ hàng 1 cho thế hàng 2, sau đó thì duệt từ cột 1, duệt từ cột 2 và tính tỏng các phần tử trên cái hàng và cột của cái hình trữ nhật mà họ yêu cầu đấy đúng không? Nhưng mà mình cũng có thể làm tương tự như bài trước để mình có thể trả lời truy vấn này này trong ô 1 thôi Ok, thế là mỗi lần mà mình trả lời một cái tấm các phần tử trong các hình trữ nhật mà hỏi cho như thế này, thì mình chỉ mất 1 cái trả lời, ok? Thì dành sự hỏi cho một cái hình trữ nhật như thế này nha, thì khi đó cái hàng không và cái cột không của cái hình, có cái match ạ, bạn sẽ lưu các phần tử là không nhá, ở đây mình sẽ lưu các phần tử từ chi số 1 cho tới chi số nèo, thế là từ hàng 1 cho tới hàng nèo và tất cả các phần tử từ cột 1 cho tới cột mà, ok?"
+    "raw_text": "Hàng 2, đây nó là 16 đây, 6 cộng với 7 là 13, 13 cộng với 3 là 16. Tức là người ta sẽ cho mình hai cái chỉ số hàng 1 và hàng 2 và yêu cầu mình tính tổng các phần tử tại một cái hình chữ nhật có hàng 1 và hàng 2 và cột 1 và cột 2 để nó giới hạn cái hình chữ nhật đấy. Thì nếu mà bình thường các bạn làm như thế này đúng không? Mình sẽ duyệt từ hàng 1 cho tới hàng 2, sau đó thì duyệt từ cột 1, duyệt từ cột 2 và tính tổng các phần tử trên cái hàng và cột của cái hình chữ nhật mà họ yêu cầu đấy đúng không? Nhưng mà mình cũng có thể làm tương tự như bài trước để mình có thể trả lời truy vấn này này trong O(1) thôi. Ok, thế là mỗi lần mà mình trả lời một cái tổng các phần tử trong cái hình chữ nhật mà hỏi cho như thế này, thì mình chỉ mất O(1) để trả lời, ok? Thì giả sử hỏi cho một cái hình chữ nhật như thế này nha, thì khi đó cái hàng 0 và cái cột 0 của cái hình, có cái mảng ạ, bạn sẽ lưu các phần tử là không nhá, ở đây mình sẽ lưu các phần tử từ chỉ số 1 cho tới chỉ số n, thế là từ hàng 1 cho tới hàng n và tất cả các phần tử từ cột 1 cho tới cột m, ok?"
   },
   {
     "chunk_id": "chunk_839_903",
@@ -229,7 +229,7 @@
     "end_sec": 1347,
     "start_label": "21:27",
     "end_label": "22:27",
-    "raw_text": "6, 9, 1 là 8, 8, 16 là 14, 3, 2 là 6, 6, 4 là 10, 1, 6, 6, 8 là 8, 8, 4 là 12 Mấu trốt là như thế, khi mà bạn tính một cái hình chữ nhật tổng các phần tử ở một cái hình chữ nhật nào đó, đúng không? đây chỗ này là o, giả sửa là oezy thì mình sẽ tính tỏng các phần tử vào cái phần hình chữ nhật đằng trên này nó chính là prefix sum của i, chữ 1 và z, ok mình cộng với cái phần hình chữ nhật ở đây cái này này, đây chính là prefix sum của i, z, chữ 1, đúng không? sau đó là bạn trừ đi cái phần mà nó bị giữa, nó bị chung lập 2 lần này này bởi vì khi mà bạn cộng cái phần này này thì nó được tính 1 lần và cộng phần này nó được tính 1 phần nữa, cái hình chữ vuông này này Thì bạn sẽ trừ đi nó, nói chính là, prefix sum của y chứ 1 và y chứ 1, ok? Sau đó bạn cộng thêm cái phần thử ai y hiện tại, thì nó sẽ ra được prefix sum của y y"
+    "raw_text": "Mấu chốt là như thế, khi mà bạn tính một cái hình chữ nhật, tổng các phần tử ở một cái hình chữ nhật nào đó, đúng không? Ở đây chỗ này là prefix sum, giả sử là prefix sum(i, j) thì mình sẽ tính tổng các phần tử vào cái phần hình chữ nhật đằng trên này, nó chính là prefix sum của i - 1 và j, ok, mình cộng với cái phần hình chữ nhật ở đây, cái này này, đây chính là prefix sum của i, j - 1, đúng không? Sau đó là bạn trừ đi cái phần mà nó bị giữa, nó bị trùng lặp hai lần này này, bởi vì khi mà bạn cộng cái phần này này thì nó được tính 1 lần và cộng phần này nó được tính 1 phần nữa, cái hình chữ vuông này này, thì bạn sẽ trừ đi nó, nó chính là prefix sum của i - 1 và j - 1, ok? Sau đó bạn cộng thêm cái phần tử a[i][j] hiện tại, thì nó sẽ ra được prefix sum của i, j."
   },
   {
     "chunk_id": "chunk_1331_1398",

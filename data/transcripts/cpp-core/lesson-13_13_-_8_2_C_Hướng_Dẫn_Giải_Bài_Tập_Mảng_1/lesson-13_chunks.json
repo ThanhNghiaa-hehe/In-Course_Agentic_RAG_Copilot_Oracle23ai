@@ -125,7 +125,7 @@
     "end_sec": 784,
     "start_label": "12:00",
     "end_label": "13:04",
-    "raw_text": "Các bạn phải check lại i khác n trên i nhé, bởi vì nếu trong trường hợp ans nó là số chính phương ấy Thì khi đó cái i với n trên i nó giống nhau ấy, là bạn đếm cái căn bậc 2 của cái biến ans 2 lần đấy Thôi này là ans này, chỗ này là ans này Người ok, thì đây chính là cái đáp án của bài này Ở dưới này thì mình sẽ in ra cái biến ans Sẽ nhập cái test case này nhé Ưm, sao nó lại ra 1 nha, à mình lấy cái test case cũ, từ từ từ 1 năm nó bị dính, 1 năm đúng không, 8, 16, 24 và 32 Ủa sao nó có, ai chết lỡ nó có 4 số, mình thêm 1 số nữa nhá Test case nó bị sai đấy, đây là 1, 4 thôi"
+    "raw_text": "Các bạn phải check lại i khác n trên i nhé, bởi vì nếu trong trường hợp ans nó là số chính phương ấy Thì khi đó cái i với n trên i nó giống nhau ấy, là bạn đếm cái căn bậc 2 của cái biến ans 2 lần đấy Thôi này là ans này, chỗ này là ans này Người ok, thì đây chính là cái đáp án của bài này Ở dưới này thì mình sẽ in ra cái biến ans Sẽ nhập cái test case này nhé Ưm, sao nó lại ra 1 nha, à mình lấy cái test case cũ, từ 1 năm nó bị dính, 1 năm đúng không, 8, 16, 24 và 32 Ủa sao nó có, ai chết lỡ nó có 4 số, mình thêm 1 số nữa nhá Test case nó bị sai đấy, đây là 1, 4 thôi"
   },
   {
     "chunk_id": "chunk_756_818",
@@ -205,7 +205,7 @@
     "end_sec": 1252,
     "start_label": "19:11",
     "end_label": "20:52",
-    "raw_text": "Đấy, còn cái biến xăm 1 này, cái biến láp của mình đấy, nó vẫn bằng không này, thì bạn sẽ so sánh là không với thằng 7 này, ok? Sau đó thì khi mà duyệt qua thằng chữ 7 rồi, thì bạn mới cộng thằng chữ 7 vào cái biến láp này này, thì nó sẽ thành chữ 7 đúng không? Sau đó duyệt qua thằng 1 này, thì bạn lấy thằng 7, bạn chưa đi thằng 1 đấy, thì nó sẽ còn 6, nó chính là tổng các phần thứ bên phá này này, đúng không? Thì bạn lấy 6, bạn so sánh với chữ 7 là tổng các phần thứ bên trái của thằng 1 này này, thì nó không bằng nhau, đúng không nhỉ? Thầm 1 này cũng không phải là điểm cân bằng Cứ tương tự như vậy, dưới qua tháng 5 thì bạn lại lấy 6, chứ đi 5 là 1 Thì nó ra được tổng các phần tứa bên phải Thế quan tổng các phần tứa bên trái lúc nãy của bạn lấy chữ 7 cộng với 1 thì nó ra đằng chữ 6 đúng không? Cứ tương tự như vậy nha, thì khi đó cái việc mà bạn tính tổng các phần tứa bên phải và tổng các phần tứa bên trái có 1 phần tứa rất là nhanh Ok, rồi thì đây chính là cái bài mà người ta gọi là chỉ số cân bằng Này nó lại bị dính cái 2 7 đúng không? 2 tét cây này, tét cây này nhất là 7, chứ 7, chứ 7 1 5 2 chứ 4 3 0, 1 5 2 3, chứ 5 2 chứ 4 3 0, hoa tháng 6 cũng không, 1 2 3 4 5 6, tháng 6 cũng được hả? chứ 7, 1 5 2 chứ 4 3 0"
+    "raw_text": "Đấy, còn cái biến sum1 này, cái biến left của mình đấy, nó vẫn bằng không này, thì bạn sẽ so sánh là không với thằng -7 này, ok? Sau đó thì khi mà duyệt qua thằng -7 rồi, thì bạn mới cộng thằng -7 vào cái biến left này này, thì nó sẽ thành -7 đúng không? Sau đó duyệt qua thằng 1 này, thì bạn lấy thằng 7, bạn trừ đi thằng 1 đấy, thì nó sẽ còn 6, nó chính là tổng các phần tử bên phải này này, đúng không? Thì bạn lấy 6, bạn so sánh với -7 là tổng các phần tử bên trái của thằng 1 này này, thì nó không bằng nhau, đúng không nhỉ? Thằng 1 này cũng không phải là điểm cân bằng Cứ tương tự như vậy, duyệt qua thằng 5 thì bạn lại lấy 6, trừ đi 5 là 1 Thì nó ra được tổng các phần tử bên phải Thế quan tổng các phần tử bên trái lúc nãy của bạn lấy -7 cộng với 1 thì nó ra đằng -6 đúng không? Cứ tương tự như vậy nha, thì khi đó cái việc mà bạn tính tổng các phần tử bên phải và tổng các phần tử bên trái có một phần tử rất là nhanh Ok, rồi thì đây chính là cái bài mà người ta gọi là chỉ số cân bằng Này nó lại bị dính cái 2 7 đúng không? 2 test case này, test case này nhất là 7, -7, -7 1 5 2 -4 3 0, 1 5 2 3, -5 2 -4 3 0, hoa tháng 6 cũng không, 1 2 3 4 5 6, tháng 6 cũng được hả? -7, 1 5 2 -4 3 0"
   },
   {
     "chunk_id": "chunk_1202_1264",
@@ -213,7 +213,7 @@
     "end_sec": 1264,
     "start_label": "20:02",
     "end_label": "21:04",
-    "raw_text": "Này nó lại bị dính cái 2 7 đúng không? 2 tét cây này, tét cây này nhất là 7, chứ 7, chứ 7 1 5 2 chứ 4 3 0, 1 5 2 3, chứ 5 2 chứ 4 3 0, hoa tháng 6 cũng không, 1 2 3 4 5 6, tháng 6 cũng được hả? chứ 7, 1 5 2 chứ 4 3 0 thằng 6 cũng được nha, bởi vì thật ra thằng 6 không có phần tử nào, được tính là không, còn tầm có phần tử đứng trước cũng tính là không mình kiểu nhé, mất trị số là trị số 6"
+    "raw_text": "Này nó lại bị dính cái 2 7 đúng không? 2 test case này, test case này nhất là 7, -7, -7 1 5 2 -4 3 0, 1 5 2 3, -5 2 -4 3 0, hoặc thằng 6 cũng không, 1 2 3 4 5 6, thằng 6 cũng được hả? -7, 1 5 2 -4 3 0 thằng 6 cũng được nha, bởi vì thật ra thằng 6 không có phần tử nào, được tính là không, còn tổng có phần tử đứng trước cũng tính là không mình kiểu nhé, mất chỉ số là chỉ số 6"
   },
   {
     "chunk_id": "chunk_1202_1268",
@@ -221,7 +221,7 @@
     "end_sec": 1268,
     "start_label": "20:02",
     "end_label": "21:08",
-    "raw_text": "Này nó lại bị dính cái 2 7 đúng không? 2 tét cây này, tét cây này nhất là 7, chứ 7, chứ 7 1 5 2 chứ 4 3 0, 1 5 2 3, chứ 5 2 chứ 4 3 0, hoa tháng 6 cũng không, 1 2 3 4 5 6, tháng 6 cũng được hả? chứ 7, 1 5 2 chứ 4 3 0 thằng 6 cũng được nha, bởi vì thật ra thằng 6 không có phần tử nào, được tính là không, còn tầm có phần tử đứng trước cũng tính là không mình kiểu nhé, mất trị số là trị số 6 quan tuy đầu bài, nếu người ta yêu cầu không lấy trị số đầu tiên, trị số cuối cùng các bạn loại ra nhé"
+    "raw_text": "Này nó lại bị dính cái 2 7 đúng không? 2 test case này, test case này nhất là 7, -7, -7 1 5 2 -4 3 0, 1 5 2 3, -5 2 -4 3 0, hoặc thằng 6 cũng không, 1 2 3 4 5 6, tháng 6 cũng được hả? -7, 1 5 2 -4 3 0 thằng 6 cũng được nha, bởi vì thật ra thằng 6 không có phần tử nào, được tính là không, còn tổng các phần tử đứng trước cũng tính là không mình kiểu nhé, mất chỉ số là chỉ số 6 quan tâm đầu bài, nếu người ta yêu cầu không lấy chỉ số đầu tiên, chỉ số cuối cùng các bạn loại ra nhé"
   },
   {
     "chunk_id": "chunk_1252_1313",
@@ -253,7 +253,7 @@
     "end_sec": 1441,
     "start_label": "22:58",
     "end_label": "24:01",
-    "raw_text": "Các bạn biết cái phép so, cái phép so, í dụ nhé, không này, không này, không 1, 1, 0, và 1, 1, đấy Và bạn so 2 cái thằng này với nhau ấy, thì không với không nó sẽ ra em Không với không ra không, không với 1 ra 1, 1 với không ra 1, và 1 với 1 ra không, đấy Nên ra là các bạn có thể sử dụng phép so để mình so 2 số với nhau ấy bởi vì khi mà bạn xo 2 số với nhau ấy, nếu mà 2 cái số đến nó giống nhau thì nó sẽ tạo ra số 0 đây là cái bạn trên lý của cái phép xo này nhé ví dụ như bạn có số 8, số 10 đi số 10 trong hệ nhị phân thì nó là bằng 8 cộng với 2 là 10 đúng không, nó sẽ là 1, 0, 1, 0 như thế này đúng không mà bạn xo với cái chính nó là 1, 0, 1, 0 thì nó sẽ tạo ra số 0 0 với 0 là 0 đúng không, 1 với 1 là 0 này, 0 với 0 là 0 và 1 với 1 cũng là 0 Thành ra là, nếu mà, những cái số mà nó có tấn xuất xuất hiện là xuất xuất xuất hiện chẳng ấy mà bạn so hết với nhau ấy thì nó sẽ tạo ra số 0 hết"
+    "raw_text": "Các bạn biết cái phép so, cái phép so, í dụ nhé, không này, không này, không 1, 1, 0, và 1, 1, đấy Và bạn so 2 cái thằng này với nhau ấy, thì không với không nó sẽ ra em Không với không ra không, không với 1 ra 1, 1 với không ra 1, và 1 với 1 ra không, đấy Nên ra là các bạn có thể sử dụng phép so để mình so 2 số với nhau ấy bởi vì khi mà bạn xo 2 số với nhau ấy, nếu mà 2 cái số đến nó giống nhau thì nó sẽ tạo ra số 0 đây là cái bạn trên lý của cái phép xo này nhé ví dụ như bạn có số 8, số 10 đi số 10 trong hệ nhị phân thì nó là bằng 8 cộng với 2 là 10 đúng không, nó sẽ là 1, 0, 1, 0 như thế này đúng không mà bạn xo với cái chính nó là 1, 0, 1, 0 thì nó sẽ tạo ra số 0 0 với 0 là 0 đúng không, 1 với 1 là 0 này, 0 với 0 là 0 và 1 với 1 cũng là 0 Thành ra là, nếu mà, những cái số mà nó có tấn xuất xuất hiện là xuất hiện chẳng ấy mà bạn so hết với nhau ấy thì nó sẽ tạo ra số 0 hết"
   },
   {
     "chunk_id": "chunk_1422_1483",
@@ -317,7 +317,7 @@
     "end_sec": 1803,
     "start_label": "29:03",
     "end_label": "30:03",
-    "raw_text": "À, xin lỗi cái tét cây này của mình bị sai đấy Không có sống 1 ở cuối nhé Bởi vì nó có 5 con mèo vậy mà cho mình làm thêm 1 sống 1 ở cuối thì nó vẫn là 3 thật Rồi, nếu mà bạn cố gắng làm theo các cái bước chỉ dẫn của người ta Thế là mình sẽ xoá 1 phần tử ở đầu và 1 phần tử ở cuối ấy rất là lâu, thực chất là gì, khi mà bạn xóa các con mèo ở bên trái hoặc là bên phải cái hàng này để cho tất cả con mèo nó bằng nhau ấy, có màu giống nhau ấy thì khi đó ấy, nếu mà muốn cái số lượng con mèo bị loại bỏ mà là ít nhất ấy ok, thì không phải là loại bỏ ít nhất mà là, xong khi mà loại bỏ ấy thì tất cả các con mèo ở trong cái, tất cả các con mèo ở trong cái cái hàng ngang của mình sẽ cùng màu đúng không? hay nó khác là tất cả các phần tử còn lại để nó sẽ giống nhau đúng không? thì thực chất là cái công việc của bạn đấy chính là bạn sẽ phải loại bỏ các cái số ở đầu hoặc ở cuối sao cho cái dãy các phần tử của mình còn lại, nó sẽ là các cái số giống nhau"
+    "raw_text": "À, xin lỗi cái test case này của mình bị sai đấy Không có số 1 ở cuối nhé Bởi vì nó có 5 con mèo vậy mà cho mình làm thêm 1 số 1 ở cuối thì nó vẫn là 3 thật Rồi, nếu mà bạn cố gắng làm theo các cái bước chỉ dẫn của người ta Thế là mình sẽ xóa 1 phần tử ở đầu và 1 phần tử ở cuối ấy rất là lâu, thực chất là gì, khi mà bạn xóa các con mèo ở bên trái hoặc là bên phải cái hàng này để cho tất cả con mèo nó bằng nhau ấy, có màu giống nhau ấy thì khi đó ấy, nếu mà muốn cái số lượng con mèo bị loại bỏ mà là ít nhất ấy ok, thì không phải là loại bỏ ít nhất mà là, xong khi mà loại bỏ ấy thì tất cả các con mèo ở trong cái, tất cả các con mèo ở trong cái cái hàng ngang của mình sẽ cùng màu đúng không? hay nó khác là tất cả các phần tử còn lại để nó sẽ giống nhau đúng không? thì thực chất là cái công việc của bạn đấy chính là bạn sẽ phải loại bỏ các cái số ở đầu hoặc ở cuối sao cho cái dãy các phần tử của mình còn lại, nó sẽ là các cái số giống nhau"
   },
   {
     "chunk_id": "chunk_1787_1855",
@@ -477,7 +477,7 @@
     "end_sec": 2711,
     "start_label": "44:07",
     "end_label": "45:11",
-    "raw_text": "Kwayたい đã đến, Co pour in, wrekay i bằng 1 Chỉ 1, đi vòng đóngGHind, Lightning 505, int, and Vitamin cout, inl, int, input, int, int, int, int, int, int, int, input,"
+    "raw_text": "Kway đã đến, Co pour in, wrekay i bằng 1 Chỉ 1, đi vòng đóngGHind, Lightning 505, int, and Vitamin cout, inl, int, input, int, input"
   },
   {
     "chunk_id": "chunk_2668_2737",
@@ -485,7 +485,7 @@
     "end_sec": 2737,
     "start_label": "44:28",
     "end_label": "45:37",
-    "raw_text": "cout, endl, int, input, int, int, int, int, int, int, int, input, cout, key, image. Ok, đây chính là cách làm của bài này nha. Nếu mà bạn chưa hiểu rõ cái cách ý tưởng của mình lắm thì các bạn cứ viết ra giấy nhá, để thử xem cái tư tưởng của mình như thế nào. Nó ở chỗ vòng for này. Vài số 17 nhá. Zs decoder, đang bạo hoái một cái máy tính điên, nếu bạn không gõ 1 từ trong 1 tay liên tiếp mọi thứ, bạn gõ sẽ biến mất."
+    "raw_text": "cout, endl, int, input, int, input, cout, key, image. Ok, đây chính là cách làm của bài này nha. Nếu mà bạn chưa hiểu rõ cái cách ý tưởng của mình lắm thì các bạn cứ viết ra giấy nhá, để thử xem cái tư tưởng của mình như thế nào. Nó ở chỗ vòng for này. Vài số 17 nhá. Zs decoder, đang bạo hoái một cái máy tính điên, nếu bạn không gõ 1 từ trong 1 tay liên tiếp mọi thứ, bạn gõ sẽ biến mất."
   },
   {
     "chunk_id": "chunk_2711_2783",
@@ -565,7 +565,7 @@
     "end_sec": 3189,
     "start_label": "52:07",
     "end_label": "53:09",
-    "raw_text": "rồi, khi mà bạn duyệt qua cái chỉ số right nó là 0, 1, 2, 3 này, cái right nó đang là 1, 3 này này thì tổng các phần tử trong cái chỉ số từ left cho tới right của mình nó sẽ bằng 56, nó lớn hơn biến x này này thì khi đó là bạn đã tìm được 1 cái dãy con mà nó có tổng lớn hơn 51 rồi Thì khi đó bạn sẽ cập nhật cái kết quả của bạn là chiều dài của cái dãy con này thôi Cái dãy con của bạn bắt đầu từ left và kết thúc ở right đúng không? Right ở đây là 0, 1, 2, 3, left là 0 Vậy thì cái độ dài của nó sẽ là right trừ đi left cộng 1, tức là 4 Nó cái dãy con này nè Đây nè Nhưng mà chưa dừng ở đó Bây giờ bạn sẽ cố gắng thu nhỏ cái biến left lại Xin lỗi, thu nhỏ cái dãy con này lại Bằng cách là bạn dịch cái biến left sang bên phải OK Đó Khi nào mà cái biến left của bạn ấy mà bạn dịch dịch dịch dịch, mà nó còn lớn hơn 51 thì mình cứ thu nhỏ thu nhỏ lại Ví dụ đầu tiên là left của bạn đang ở đây nè Thì bạn lấy cái tổng các phần tử trong đoạn left right của mình là 56, mình trừ đi cái phần tử ở vị trí left này là 1 thì nó ra 55 Thì sao? Nó vẫn lớn hơn thằng 51, thì khi đó cái segment mới, cái đoạn con mới của mình ấy"
+    "raw_text": "rồi, khi mà bạn duyệt qua cái chỉ số right nó là 0, 1, 2, 3 này, cái right nó đang là 1, 3 này này thì tổng các phần tử trong cái chỉ số từ left cho tới right của mình nó sẽ bằng 56, nó lớn hơn biến x này này thì khi đó là bạn đã tìm được 1 cái dãy con mà nó có tổng lớn hơn 51 rồi Thì khi đó bạn sẽ cập nhật cái kết quả của bạn là chiều dài của cái dãy con này thôi Cái dãy con của bạn bắt đầu từ left và kết thúc ở right đúng không? Right ở đây là 0, 1, 2, 3, left là 0 Vậy thì cái độ dài của nó sẽ là right trừ đi left cộng 1, tức là 4 Nó cái dãy con này nè Đây nè Nhưng mà chưa dừng ở đó Bây giờ bạn sẽ cố gắng thu nhỏ cái biến left lại Xin lỗi, thu nhỏ cái dãy con này lại Bằng cách là bạn dịch cái biến left sang bên phải OK Đó Khi nào mà cái biến left của bạn ấy mà bạn dịch, mà nó còn lớn hơn 51 thì mình cứ thu nhỏ thu nhỏ lại Ví dụ đầu tiên là left của bạn đang ở đây nè Thì bạn lấy cái tổng các phần tử trong đoạn left right của mình là 56, mình trừ đi cái phần tử ở vị trí left này là 1 thì nó ra 55 Thì sao? Nó vẫn lớn hơn thằng 51, thì khi đó cái segment mới, cái đoạn con mới của mình ấy"
   },
   {
     "chunk_id": "chunk_3174_3237",
@@ -645,7 +645,7 @@
     "end_sec": 3673,
     "start_label": "60:11",
     "end_label": "61:13",
-    "raw_text": "Thì bây giờ nó bắt bạn tăng các phần tử trong mảng của mình, sao cho các phần tử trong mảng của mình, nó tạo thành một cái dãy tăng dần, đúng không? Dãy không giảm, tức là cái phần tử đứng sau phải lớn hơn mà mà tử đứng trước, thì đơn giản thôi Sẽ xét từ đầu tới cuối, sau đó bạn xét vào mỗi vị trí, thì là cái phần tử vị trí đấy cần tăng thêm bao nhiêu Đầu tiên mình không cần phải xét thằng này, bởi vì thằng này nó không có thằng này đứng trước Nhưng mà diệt quá 2 thì bạn sẽ phải xót xanh 2 với thằng đứng trước nó thành là 8 đúng không? Thì bạn sẽ phải cộng thêm mấy và phải cộng thêm 6 đơn vị Để nó tạo ra cái số 8 để nó ít nhất nó lớn hơn hoặc bằng cái thằng đứng trước nó mà Ê, thế này đúng không? Rồi, tiếp theo 8 với 9 thì không cần phải tăng bởi vì thằng 9 này nó đã lớn hơn 8 rồi Dù có 7 thì ít nhất thằng 7 của bạn nó phải lớn hơn hoặc bằng cái thằng đứng trước nó là 9 đúng không? Tức là bạn phải cộng thêm 2 đơn vị nữa tương tự như vậy, 1 thì bạn phải cộng thêm 8 thì nó mới ra được 9 và cuối cùng thì 6 thì bạn phải cộng thêm 3 nữa thì nó mới ra được 9 và kết quả của bạn nó sẽ là 19 đơn vị, đúng nha, rất dễ đúng không?"
+    "raw_text": "Thì bây giờ nó bắt bạn tăng các phần tử trong mảng của mình, sao cho các phần tử trong mảng của mình, nó tạo thành một cái dãy tăng dần, đúng không? Dãy không giảm, tức là cái phần tử đứng sau phải lớn hơn hoặc bằng phần tử đứng trước, thì đơn giản thôi Sẽ xét từ đầu tới cuối, sau đó bạn xét vào mỗi vị trí, thì là cái phần tử vị trí đấy cần tăng thêm bao nhiêu Đầu tiên mình không cần phải xét thằng này, bởi vì thằng này nó không có thằng nào đứng trước Nhưng mà duyệt qua 2 thì bạn sẽ phải so sánh 2 với thằng đứng trước nó thành là 8 đúng không? Thì bạn sẽ phải cộng thêm mấy? phải cộng thêm 6 đơn vị Để nó tạo ra cái số 8 để nó ít nhất nó lớn hơn hoặc bằng cái thằng đứng trước nó mà Thế này đúng không? Rồi, tiếp theo 8 với 9 thì không cần phải tăng bởi vì thằng 9 này nó đã lớn hơn 8 rồi Duyệt qua 7 thì ít nhất thằng 7 của bạn nó phải lớn hơn hoặc bằng cái thằng đứng trước nó là 9 đúng không? Tức là bạn phải cộng thêm 2 đơn vị nữa tương tự như vậy, 1 thì bạn phải cộng thêm 8 thì nó mới ra được 9 và cuối cùng thì 6 thì bạn phải cộng thêm 3 nữa thì nó mới ra được 9 và kết quả của bạn nó sẽ là 19 đơn vị, đúng nha, rất dễ đúng không?"
   },
   {
     "chunk_id": "chunk_3655_3717",

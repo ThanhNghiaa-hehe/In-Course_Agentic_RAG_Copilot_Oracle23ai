@@ -85,7 +85,7 @@
     "end_sec": 525,
     "start_label": "07:43",
     "end_label": "08:45",
-    "raw_text": "thì khi mà các bạn biết là, nếu mà n là số nguyên tố ấy, thì cái số chính phương nhỏ nhất mà chia hết cho nó phải là bình phương của nó Thế nên là bạn nào mà làm theo kiểu, sinh ra các cái bội của n để mà check ấy, là các bạn sẽ bị time limit ở trong những cái test đó Ok, thì đó là cái bài số 1 nhá các bạn ở đây mình có để The Solution 2, cái mạng nguồn này các bạn có thể tham khảo ok, đây trong cái link này mình cũng để The Solution 2 này, các bạn click vào là xem được mình sẽ sang cái bài số 2, là một cái bài liên quan đến mạng 1 triệu bài này thì đề bài nó như sau tại lớp học của Hi Tam Tech thì có nờ bạn học sinh tham gia đúng không? bây giờ Hi Tam Tech muốn chọn ra ca bạn trong nờ bạn này để nhập thành lập nhóm làm con Tet C Volunteer C while also making this release video appearance In also make some data少 Ctrl A, Ctrl D to hide character"
+    "raw_text": "thì khi mà các bạn biết là, nếu mà n là số nguyên tố ấy, thì cái số chính phương nhỏ nhất mà chia hết cho nó phải là bình phương của nó Thế nên là bạn nào mà làm theo kiểu, sinh ra các cái bội của n để mà check ấy, là các bạn sẽ bị time limit ở trong những cái test đó Ok, thì đó là cái bài số 1 nhá các bạn ở đây mình có để The Solution 2, cái mạng nguồn này các bạn có thể tham khảo ok, đây trong cái link này mình cũng để The Solution 2 này, các bạn click vào là xem được mình sẽ sang cái bài số 2, là một cái bài liên quan đến mạng 1 triệu bài này thì đề bài nó như sau tại lớp học của Hi Tam Tech thì có nờ bạn học sinh tham gia đúng không? bây giờ Hi Tam Tech muốn chọn ra ca bạn trong nờ bạn này để nhập thành lập nhóm làm con Tet C Volunteer C while also making this release video appearance In also make some data Ctrl A, Ctrl D to hide character"
   },
   {
     "chunk_id": "chunk_509_574",
@@ -93,7 +93,7 @@
     "end_sec": 574,
     "start_label": "08:29",
     "end_label": "09:34",
-    "raw_text": "C Volunteer C while also making this release video appearance In also make some data少 Ctrl A, Ctrl D to hide character So that you will find the number, decision of the critical, depends on feelings, character, identity, quiero cis, Int, Yo, entity, event, Các cái dạy con liên tiếp có kè phần tử, mà mình lấy thằng đầu thằng cuối trừ cho nhau, thì những cái thằng ở giữa thì cái độ trình lịch nó sẽ nhỏ hơn mà Mình ví dụ các bạn có cái mạng eBand đầu là 3891415"
+    "raw_text": "C Volunteer C while also making this release video appearance In also make some data Ctrl A, Ctrl D to hide character So that you will find the number, decision of the critical, depends on feelings, character, identity, quiero cis, Int, Yo, entity, event, Các cái dạy con liên tiếp có kè phần tử, mà mình lấy thằng đầu thằng cuối trừ cho nhau, thì những cái thằng ở giữa thì cái độ trình lịch nó sẽ nhỏ hơn mà Mình ví dụ các bạn có cái mạng eBand đầu là 3891415"
   },
   {
     "chunk_id": "chunk_539_601",
@@ -205,7 +205,7 @@
     "end_sec": 1189,
     "start_label": "18:45",
     "end_label": "19:49",
-    "raw_text": "cái cách làm là mình vẫn chuyển cái số nhị phân đấy từ số nhị phân sang số thập phân nhưng mà trong quá trình mà chuyển sang số thập phân thì mình sẽ sử dụng đồng dư để mình chia dư cho 5 nên nó sẽ không bị tràn đúng không? và cuối cùng thì các bạn đem cái số thập phân đấy các bạn cũng kiểm tra cái tính hết chết tính chất chỉ hết cho 5 mà đúng không? rồi thế thì các bạn sẽ code như sao? thất nhiên là các bạn phải biết cái cách chuyển số nhị phân sang số thập phân rồi stringner, stringet các bạn sẽ duyệt từ beat cuối về nãy xong các bạn dùng cho mình 1 cái biến là long long tạm bằng không, hoặc là nờ bằng không ngoài ra các bạn cần phải có 1 cái biến lũy thừa, nãy mình sẽ dùng long long lũy thừa là bằng 1 bây giờ các bạn duyệt từ i bằng F, size chứ 1, i lớn bằng không, i chứ chứ để các bạn duyệt các cái beat từ cuối thì cứ mỗi lần mà các bạn duyệt qua 1 beat í thì mình sẽ lấy cái beat đó, mình nhân với cái lũy thừa lũy thừa bây giờ nó đang là 2 mũ không là bằng 1, đúng không? Thì khi đó mình sẽ cho cộng bán f, i, chứ đi ký tự không, xong các bạn nhân với biến lũ y thừa Sau đó thì các bạn sẽ chia rư cái biến nở này cho 5, để nó không bị tràn"
+    "raw_text": "cái cách làm là mình vẫn chuyển cái số nhị phân đấy từ số nhị phân sang số thập phân nhưng mà trong quá trình mà chuyển sang số thập phân thì mình sẽ sử dụng đồng dư để mình chia dư cho 5 nên nó sẽ không bị tràn đúng không? và cuối cùng thì các bạn đem cái số thập phân đấy các bạn cũng kiểm tra cái tính chia hết tính chất chia hết cho 5 mà đúng không? rồi thế thì các bạn sẽ code như sau! Thất nhiên là các bạn phải biết cái cách chuyển số nhị phân sang số thập phân rồi string s, string s các bạn sẽ duyệt từ bit cuối về này xong các bạn dùng cho mình 1 cái biến là long long tạm bằng không, hoặc là n bằng không ngoài ra các bạn cần phải có 1 cái biến lũy thừa, này mình sẽ dùng long long lũy thừa là bằng 1 bây giờ các bạn duyệt từ i bằng s.size trừ 1, i lớn bằng không, i trừ trừ để các bạn duyệt các cái bit từ cuối thì cứ mỗi lần mà các bạn duyệt qua 1 bit í thì mình sẽ lấy cái bit đó, mình nhân với cái lũy thừa lũy thừa bây giờ nó đang là 2 mũ không là bằng 1, đúng không? Thì khi đó mình sẽ cho cộng biến s, i, trừ đi ký tự không, xong các bạn nhân với biến lũy thừa Sau đó thì các bạn sẽ chia dư cái biến n này cho 5, để nó không bị tràn"
   },
   {
     "chunk_id": "chunk_1172_1233",
@@ -269,7 +269,7 @@
     "end_sec": 1577,
     "start_label": "25:05",
     "end_label": "26:17",
-    "raw_text": "capp, Ms 두�, vn, edit, vnf, vnf, vnf, vنf... c drift19,ệp, own1db, name,"
+    "raw_text": "capp, Ms , vn, edit, vnf, v f... c drift19,ệp, own1db, name"
   },
   {
     "chunk_id": "chunk_1550_1610",

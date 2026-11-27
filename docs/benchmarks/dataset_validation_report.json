@@ -1,0 +1,139 @@
+{
+  "timestamp": "2026-11-27 22:43:20",
+  "mode": "validate",
+  "with_e5_conflict": true,
+  "heldout_queries_checked": 522,
+  "all_passed": true,
+  "models": {
+    "slm_router": {
+      "model": "slm_router",
+      "path": "D:\\In_Course_Agentic_RAG_Copilot\\data\\metadata\\router_training_corpus_v2_9_hybrid.json",
+      "total_in": 591,
+      "total_clean": 591,
+      "duplicates_removed": 0,
+      "exact_duplicate_conflict_count": 0,
+      "audit_synced": true,
+      "leaked_count": 0,
+      "leaked_preview": [],
+      "class_distribution": {
+        "course_query": 267,
+        "chit_chat": 149,
+        "out_of_scope": 175
+      },
+      "imbalance_ratio": 1.79,
+      "fatal_conflict_count": 0,
+      "fatal_conflicts_preview": [],
+      "e5_cone_overlap_count": 302,
+      "e5_cone_overlap_preview": [
+        {
+          "sim": 0.8813,
+          "jaccard": 0.0588,
+          "a_intent": "course_query",
+          "a_text": "Thầy ơi em ví con trỏ giống như địa chỉ nhà của một người thì có đúng không",
+          "b_intent": "chit_chat",
+          "b_text": "Tạm biệt nhé, mai mình sẽ lại nhờ bạn giải đáp thêm các thắc mắc về con trỏ"
+        },
+        {
+          "sim": 0.8715,
+          "jaccard": 0.1389,
+          "a_intent": "course_query",
+          "a_text": "Vòng lặp while có tương đương với việc thực hiện một hành động lặp đi lặp l",
+          "b_intent": "out_of_scope",
+          "b_text": "Chạy vòng lặp do-while trên laptop có giúp cây cảnh ngoài ban công tự động "
+        },
+        {
+          "sim": 0.8761,
+          "jaccard": 0.1364,
+          "a_intent": "course_query",
+          "a_text": "Hàm trong lập trình có giống như một chiếc máy xay sinh tố, nhận đầu vào là",
+          "b_intent": "out_of_scope",
+          "b_text": "Đặt tên hàm là phaTraThaoMoc() trong trình soạn thảo mã nguồn có làm ấm nướ"
+        },
+        {
+          "sim": 0.8904,
+          "jaccard": 0.2143,
+          "a_intent": "course_query",
+          "a_text": "Tham chiếu reference & trong C++ có giống như việc đặt biệt danh cho một ng",
+          "b_intent": "out_of_scope",
+          "b_text": "Từ khóa friend trong C++ có giúp tôi kết bạn với người nổi tiếng trên Faceb"
+        },
+        {
+          "sim": 0.9158,
+          "jaccard": 0.3077,
+          "a_intent": "course_query",
+          "a_text": "Ép kiểu dữ liệu type casting có giống như việc đổ nước từ chiếc ca lớn sang",
+          "b_intent": "out_of_scope",
+          "b_text": "Ép kiểu dữ liệu type casting có biến hóa đá thành vàng được không?"
+        }
+      ],
+      "passed": true
+    },
+    "mdeberta_nli": {
+      "model": "mdeberta_nli",
+      "path": "D:\\In_Course_Agentic_RAG_Copilot\\scratch\\kaggle_bundle\\mdeberta_nli\\dataset\\mdeberta_nli_train.jsonl",
+      "total_in": 2043,
+      "total_clean": 2043,
+      "duplicates_removed": 0,
+      "leaked_count": 0,
+      "bad_schema_count": 0,
+      "bad_hypothesis_count": 0,
+      "multi_entailment_count": 0,
+      "temporal_imbalance_count": 0,
+      "temporal_distribution": {
+        "in_video": {
+          "0": 45,
+          "2": 45,
+          "1": 105
+        },
+        "off_topic": {
+          "2": 45,
+          "0": 45,
+          "1": 105
+        }
+      },
+      "label_distribution": {
+        "0": 641,
+        "2": 1057,
+        "1": 345
+      },
+      "neutral_ratio": 0.1689,
+      "min_label_ratio": 0.1689,
+      "label_imbalance_ratio": 3.06,
+      "passed": true
+    },
+    "jina_reranker": {
+      "model": "jina_reranker",
+      "path": "D:\\In_Course_Agentic_RAG_Copilot\\scratch\\kaggle_bundle\\jina_reranker\\dataset\\jina_reranker_train.jsonl",
+      "total_in": 662,
+      "total_clean": 662,
+      "leaked_count": 0,
+      "bad_triplets_count": 0,
+      "over_600_chars_count": 0,
+      "header_shortcut_count": 0,
+      "false_negative_count": 0,
+      "synthetic_passage_count": 0,
+      "garbled_unicode_count": 0,
+      "intra_lesson_negative_count": 138,
+      "code_ast_triplet_count": 30,
+      "asr_homophone_warnings": 25,
+      "passed": true
+    },
+    "qwen25_qlora": {
+      "model": "qwen25_qlora",
+      "path": "D:\\In_Course_Agentic_RAG_Copilot\\scratch\\kaggle_bundle\\qwen25_qlora\\dataset\\qwen25_socratic_train.jsonl",
+      "total_in": 287,
+      "total_clean": 287,
+      "lessons_covered": 83,
+      "leaked_count": 0,
+      "bad_schema_count": 0,
+      "bad_system_prompt_count": 0,
+      "invalid_timestamp_count": 0,
+      "bad_socratic_ending_count": 0,
+      "truncation_count": 0,
+      "code_leak_count": 0,
+      "unique_user_openings": 154,
+      "unique_assistant_openings": 215,
+      "passed": true
+    }
+  }
+}

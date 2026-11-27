@@ -136,6 +136,34 @@ class NLIArbiter:
                 self._label_map[hyp_text] = intent_key
         self._template = data.get("nli_template", "This text is about {}.")
 
+        raw_temporal_template = data.get("temporal_nli_template")
+        raw_temporal_labels = data.get("temporal_nli_labels")
+        raw_temporal_threshold = data.get("temporal_nli_offtopic_threshold")
+        if (
+            not isinstance(raw_temporal_template, str)
+            or not raw_temporal_template.strip()
+            or not isinstance(raw_temporal_labels, dict)
+            or not raw_temporal_labels.get("in_video")
+            or not raw_temporal_labels.get("off_topic")
+            or raw_temporal_threshold is None
+        ):
+            logger.warning(
+                "[NLIArbiter] Thiếu cấu hình temporal_nli_* trong router_intent_manifest.json; "
+                "dùng giá trị mặc định dự phòng."
+            )
+            self._temporal_template: str = "Câu này hỏi về {}."
+            in_video_lbl = "nội dung đang được giảng hoặc giải thích trong video bài học lập trình"
+            off_topic_lbl = "thể thao, bóng đá, quán ăn, nấu ăn, thời tiết hoặc đời sống ngoài lề"
+            self._temporal_offtopic_threshold: float = 0.60
+        else:
+            self._temporal_template = raw_temporal_template
+            in_video_lbl = str(raw_temporal_labels["in_video"])
+            off_topic_lbl = str(raw_temporal_labels["off_topic"])
+            self._temporal_offtopic_threshold = float(raw_temporal_threshold)
+
+        self._temporal_labels: List[str] = [in_video_lbl, off_topic_lbl]
+        self._temporal_offtopic_label: str = off_topic_lbl
+
     def _get_pipeline(self):
         """Khởi tạo trễ (Lazy Loading) để không làm chậm thời gian khởi động server."""
         if self._pipeline is None:
@@ -146,10 +174,16 @@ class NLIArbiter:
                 if device_id == -1 and torch.get_num_threads() != 1:
                     torch.set_num_threads(1)
                 dev_name = "CUDA (GPU 0)" if device_id >= 0 else "CPU"
-                logger.info(f"[NLIArbiter] Đang nạp mô hình mDeBERTa-v3-base-xnli trên {dev_name}...")
+                local_ft_nli = PROJECT_ROOT / "data" / "models" / "mdeberta-v3-xnli-ft"
+                nli_model_source = (
+                    str(local_ft_nli)
+                    if (local_ft_nli / "config.json").exists()
+                    else "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7"
+                )
+                logger.info(f"[NLIArbiter] Đang nạp mô hình NLI ({nli_model_source}) trên {dev_name}...")
                 self._pipeline = pipeline(
                     "zero-shot-classification",
-                    model="MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+                    model=nli_model_source,
                     device=device_id
                 )
                 logger.info(f"[NLIArbiter] Nạp thành công mô hình NLI Arbiter trên {dev_name}.")
@@ -185,30 +219,33 @@ class NLIArbiter:
         ("phút thứ 6 nói về gì", "đoạn này là sao") nhằm phân tách khỏi ngữ cảnh đời sống
         ("phút thứ 6 trận bóng đá", "chỗ này quán ăn nào ngon").
         Trả về `(is_in_video_query, off_topic_score)`.
+        Áp dụng cơ chế fail-closed `(False, 1.0)` khi NLI không khả dụng hoặc lỗi suy luận.
         """
         pipe = self._get_pipeline()
-        if pipe is None:
-            return True, 0.0
+        if pipe is None or len(self._temporal_labels) < 2:
+            logger.warning(
+                "[NLIArbiter] Pipeline NLI không khả dụng trong verify_in_video_temporal_query; "
+                "trả fail-closed (False, 1.0)."
+            )
+            return False, 1.0
         try:
-            labels = [
-                "nội dung đang được giảng hoặc giải thích trong video bài học lập trình",
-                "thể thao, bóng đá, quán ăn, nấu ăn, thời tiết hoặc đời sống ngoài lề",
-            ]
             res = pipe(
                 prompt,
-                candidate_labels=labels,
-                hypothesis_template="Câu này hỏi về {}.",
+                candidate_labels=self._temporal_labels,
+                hypothesis_template=self._temporal_template,
                 multi_label=False,
             )
             off_topic_score = 0.0
             for lbl, sc in zip(res.get("labels", []), res.get("scores", [])):
-                if lbl == labels[1]:
+                if lbl == self._temporal_offtopic_label:
                     off_topic_score = float(sc)
                     break
-            return (off_topic_score < 0.60), off_topic_score
+            return (off_topic_score < self._temporal_offtopic_threshold), off_topic_score
         except Exception as e:
-            logger.debug(f"[NLIArbiter] Lỗi verify_in_video_temporal_query ({e}), cho phép giữ an toàn.")
-            return True, 0.0
+            logger.warning(
+                f"[NLIArbiter] Lỗi verify_in_video_temporal_query ({e}); trả fail-closed (False, 1.0)."
+            )
+            return False, 1.0
 
     def is_confirmation(self, prompt: str) -> tuple[bool, float]:
         """
@@ -343,6 +380,14 @@ class IntentRouter:
             return False
         return any(w in clean_p for w in self._solicitation_words)
 
+    def is_pseudocode_request(self, prompt: str) -> bool:
+        """Nhận diện yêu cầu trình bày mã giả / khung thuật toán nạp từ router_intent_manifest.json (0% Hardcode)."""
+        clean_p = self._normalize_text(prompt).lower()
+        if not clean_p:
+            return False
+        sigs = self._manifest_data.get("pseudocode_request_signatures", [])
+        return any(str(sig).strip().lower() in clean_p for sig in sigs if str(sig).strip())
+
     def _ensure_chitchat_prototypes(self) -> None:
         """Khởi tạo ma trận prototype E5 1024-dim cho chitchat, pure social, acknowledgment và curriculum nav từ manifest JSON."""
         if (
@@ -441,6 +486,10 @@ class IntentRouter:
         if self.has_domain_entity(clean_p) or _detect_student_cpp_ast(clean_p):
             return (False, 0.0)
         if self.is_context_dependent(clean_p):
+            return (False, 0.0)
+        from app.services.curriculum import get_curriculum_service
+        curr_svc = get_curriculum_service()
+        if curr_svc.has_current_lesson_reference(clean_p) or curr_svc.is_overview_query(clean_p):
             return (False, 0.0)
         sim = self.get_pure_social_similarity(clean_p)
         return (sim >= settings.ROUTER_PURE_SOCIAL_THRESHOLD, sim)
@@ -575,10 +624,18 @@ class IntentRouter:
             sims = np.dot(self._curriculum_nav_proto_matrix, qv)
             max_sim = float(np.max(sims))
 
-            # Cổng cách ly tương phản: Không nhận diện nhầm câu chào hỏi xã giao hoặc hỏi danh tính/sư phạm
+            # Cổng cách ly tương phản: Không nhận diện nhầm câu chào hỏi xã giao, hỏi danh tính/sư phạm hoặc xin lời khuyên (advice)
             sim_soc = self.get_pure_social_similarity(clean_p)
             sim_sys = self.get_system_identity_similarity(clean_p, query_vec=qv)
+            sim_chitchat = (
+                float(np.max(np.dot(self._chitchat_proto_matrix, qv)))
+                if (self._chitchat_proto_matrix is not None and len(self._chitchat_proto_matrix) > 0)
+                else 0.0
+            )
             if sim_sys >= 0.88:
+                return (False, max_sim)
+
+            if not has_nav_sig and not has_folded_sig and sim_chitchat >= 0.90 and sim_chitchat > max_sim + 0.02:
                 return (False, max_sim)
 
             has_domain = self.has_domain_entity(clean_p)
@@ -597,7 +654,7 @@ class IntentRouter:
                 if not (has_folded_sig and _has_curriculum_topic()):
                     return (False, max_sim)
 
-            if not has_nav_sig and max_sim <= max(sim_soc, sim_sys) + 0.02:
+            if not has_nav_sig and max_sim <= max(sim_soc, sim_sys, sim_chitchat) + 0.02:
                 # Cho phép cứu xét tiếp nếu khớp chữ ký điều hướng bỏ dấu + có chủ đề giáo trình
                 folded_sim = max_sim
                 if has_folded_sig and self._curriculum_nav_folded_proto_matrix is not None:
@@ -661,6 +718,28 @@ class IntentRouter:
                     return True
         return False
 
+    def _has_verified_curriculum_topic(self, clean_prompt: str) -> bool:
+        """Kiểm tra câu hỏi có khớp chủ đề bài học xác thực trong giáo trình (Zero Regex)."""
+        try:
+            from app.services.curriculum import get_curriculum_service, _has_topical_overlap
+            c_svc = get_curriculum_service()
+            matched = c_svc.find_lesson_for_query(clean_prompt)
+            if not matched:
+                return False
+            m_lesson, _ = matched
+            return bool(
+                _has_topical_overlap(
+                    m_lesson,
+                    clean_prompt,
+                    c_svc._stop_words,
+                    conflict_groups=c_svc._modifier_conflict_groups,
+                    domain_tokens=c_svc._domain_specific_tokens,
+                )
+            )
+        except Exception as e:
+            logger.debug(f"[IntentRouter] Lỗi kiểm tra _has_verified_curriculum_topic ({e}).")
+            return False
+
     def compute_drift_similarity(self, prompt: str, anchor_query: Optional[str]) -> float:
         """
         Tính độ tương đồng Cosine trôi ngữ nghĩa (Topic Drift Cosine Similarity):
@@ -696,14 +775,18 @@ class IntentRouter:
         if not clean_p:
             return False
 
-        # 1. Anaphora Signatures từ manifest JSON
+        alpha_clean = " ".join("".join(c if c.isalnum() else " " for c in clean_p.lower()).split())
+        padded_alpha = f" {alpha_clean} "
+
+        # 1. Anaphora Signatures từ manifest JSON (đối chiếu trên chuỗi đã tách dấu câu)
         anaphora_sigs = self._manifest_data.get("anaphora_signatures", [])
         clean_lower = f" {clean_p.lower()} "
         for sig in anaphora_sigs:
             sig_clean = sig.strip().lower()
             if not sig_clean:
                 continue
-            if f" {sig_clean} " in clean_lower or clean_lower.startswith(f" {sig_clean} ") or clean_lower.endswith(f" {sig_clean} "):
+            sig_norm = " ".join("".join(c if c.isalnum() else " " for c in sig_clean).split())
+            if f" {sig_clean} " in clean_lower or (sig_norm and f" {sig_norm} " in padded_alpha):
                 return True
 
         # 2. Elliptical Fragmentary Interrogative (chỉ kích hoạt khi câu hỏi ngắn thiếu thực thể kỹ thuật độc lập)
@@ -712,24 +795,35 @@ class IntentRouter:
             return True
 
         # 3. Discourse Elaboration / Clarification Follow-ups (Data-Driven Manifest, Zero Substring Leakage)
-        # Chỉ kích hoạt khi toàn bộ từ còn lại ngoài chữ ký đào sâu là hư từ lịch sự hoặc anaphora (chặn "nấu mì chi tiết hơn")
+        # Chỉ kích hoạt khi câu không chứa thực thể độc lập và toàn bộ từ còn lại ngoài chữ ký đào sâu là hư từ lịch sự hoặc anaphora (chặn "nấu mì chi tiết hơn")
         elab_sigs = self._manifest_data.get("follow_up_elaboration_signatures", [])
-        if elab_sigs and len(words) <= 8:
-            alpha_clean = " ".join("".join(c if c.isalnum() else " " for c in clean_p.lower()).split())
-            padded_alpha = f" {alpha_clean} "
+        if elab_sigs and len(words) <= 16 and not self.has_domain_entity(clean_p):
+            sorted_elab_sigs = sorted(
+                (str(s) for s in elab_sigs if str(s).strip()),
+                key=len,
+                reverse=True,
+            )
             matched_elab = None
-            for sig in elab_sigs:
+            for sig in sorted_elab_sigs:
                 sig_norm = " ".join("".join(c if c.isalnum() else " " for c in sig.lower()).split())
                 if sig_norm and f" {sig_norm} " in padded_alpha:
                     matched_elab = sig_norm
                     break
             if matched_elab:
                 residual_str = padded_alpha.replace(f" {matched_elab} ", " ").strip()
-                polite_particles = {
-                    "ạ", "nhé", "đi", "giúp", "giùm", "cho", "mình", "em", "tôi",
-                    "được", "không", "thầy", "bạn", "về", "nữa", "thêm", "cái",
-                    "phần", "đoạn", "chỗ", "lại", "nha", "nhỉ", "với", "hơn", "à",
-                }
+                raw_particles = self._manifest_data.get("follow_up_polite_particles")
+                if isinstance(raw_particles, list) and raw_particles:
+                    polite_particles = {str(x).strip().lower() for x in raw_particles if str(x).strip()}
+                else:
+                    logger.warning(
+                        "Missing or empty 'follow_up_polite_particles' in router_intent_manifest.json; using fallback default particles."
+                    )
+                    polite_particles = {
+                        "ạ", "nhé", "đi", "giúp", "giùm", "cho", "mình", "em", "tôi",
+                        "được", "không", "thầy", "bạn", "về", "nữa", "thêm", "cái",
+                        "phần", "đoạn", "chỗ", "lại", "nha", "nhỉ", "với", "hơn", "à",
+                        "vậy", "thế", "đưa", "ra", "thôi", "cũng", "chỉ", "cần", "xin", "lấy",
+                    }
                 anaphora_words = set()
                 for a_sig in anaphora_sigs:
                     for tok in a_sig.lower().split():
@@ -851,7 +945,7 @@ class IntentRouter:
 
         # (iii) Thẩm định qua Stage 2 NLI Arbiter
         nli_intent, nli_conf = self._nli_arbiter.arbitrate(contextual_prompt)
-        if nli_intent == "course_query" or nli_conf >= settings.ROUTER_CONTEXTUAL_NLI_MIN_CONF:
+        if nli_intent == "course_query" and nli_conf >= settings.ROUTER_CONTEXTUAL_NLI_MIN_CONF:
             logger.info(f"[IntentRouter:Contextual] Cứu xét NLI Arbiter thành công ({nli_conf*100:.1f}%): '{clean_raw}' -> course_query")
             return RouterClassification(intent="course_query", direct_response=None, is_course_query=True), search_query
 
@@ -935,6 +1029,30 @@ class IntentRouter:
             )
 
         # ----------------------------------------------------
+        # 0c2. TẦNG 0c2: Current-Lesson Overview/Section Gate (Data-Driven Manifest)
+        # ----------------------------------------------------
+        from app.services.curriculum import get_curriculum_service
+        curr_svc_cls = get_curriculum_service()
+        section_markers = self._manifest_data.get("crag_section_markers", [])
+        is_cur_overview_or_section = curr_svc_cls.has_current_lesson_reference(clean_prompt) and (
+            curr_svc_cls.is_overview_query(clean_prompt)
+            or any(str(m).strip().lower() in lower_prompt for m in section_markers if str(m).strip())
+        )
+        if (
+            is_cur_overview_or_section
+            and not self.is_social_acknowledgment(clean_prompt)[0]
+            and self.get_system_identity_similarity(clean_prompt) < 0.88
+        ):
+            logger.info(
+                f"[IntentRouter] Tầng 0c2 Current-Lesson Overview/Section Gate: '{clean_prompt[:40]}...' -> course_query"
+            )
+            return RouterClassification(
+                intent="course_query",
+                direct_response=None,
+                is_course_query=True,
+            )
+
+        # ----------------------------------------------------
         # 1. TẦNG 1: Fast-Path SLM ONNX INT8 Deep Neural Classifier (0% LinearSVC)
         # ----------------------------------------------------
         if self._slm_session is not None:
@@ -988,19 +1106,7 @@ class IntentRouter:
                     # ----------------------------------------------------
                     has_curriculum_topic = False
                     if top1_class == "out_of_scope" and p_course < 0.16:
-                        try:
-                            from app.services.curriculum import get_curriculum_service, _has_topical_overlap
-                            c_svc = get_curriculum_service()
-                            matched = c_svc.find_lesson_for_query(clean_prompt)
-                            if matched:
-                                m_lesson, _ = matched
-                                has_curriculum_topic = _has_topical_overlap(
-                                    m_lesson, clean_prompt, c_svc._stop_words,
-                                    conflict_groups=c_svc._modifier_conflict_groups,
-                                    domain_tokens=c_svc._domain_specific_tokens
-                                )
-                        except Exception as e:
-                            logger.debug(f"[IntentRouter] Lỗi kiểm tra has_curriculum_topic ({e}).")
+                        has_curriculum_topic = self._has_verified_curriculum_topic(clean_prompt)
 
                     is_ambiguous_slm = (
                         (margin < 0.22) or
@@ -1031,7 +1137,9 @@ class IntentRouter:
                                     direct_response=self._select_chitchat_response(clean_prompt, query_vec=query_vec),
                                     is_course_query=False
                                 )
-                            elif p_course >= 0.25 or has_curriculum_topic or top1_class == "course_query":
+                            elif top1_class == "course_query" or p_course >= 0.25 or (
+                                has_curriculum_topic and p_oos < 0.85
+                            ):
                                 logger.info(
                                     f"[IntentRouter-Cascade] Rigorous Chit-Chat Verification Gate: "
                                     f"Bác bỏ chit_chat (P_chit={p_chit:.3f} < 0.12, P_course={p_course:.3f}) -> course_query"
@@ -1049,37 +1157,54 @@ class IntentRouter:
                                 )
                         elif nli_intent == "out_of_scope":
                             if top1_class == "course_query":
-                                if nli_conf >= 0.85 and p_oos > p_course:
+                                topic_verified = has_curriculum_topic or self._has_verified_curriculum_topic(clean_prompt)
+                                has_student_code = _detect_student_cpp_ast(clean_prompt)
+                                if (
+                                    nli_conf >= 0.80
+                                    and p_oos >= 0.22
+                                    and (p_course - p_oos) < 0.25
+                                    and not topic_verified
+                                    and not has_student_code
+                                ):
                                     logger.info(
-                                        f"[IntentRouter-Cascade] NLI Arbiter áp đảo SLM course_query (NLI={nli_conf*100:.1f}%, P_oos={p_oos:.3f}) -> out_of_scope"
+                                        f"[IntentRouter-Cascade] NLI Arbiter lật SLM course_query phân vân "
+                                        f"(NLI={nli_conf*100:.1f}%, P_course={p_course:.3f}, P_oos={p_oos:.3f}) -> out_of_scope"
                                     )
                                     return RouterClassification(
                                         intent="out_of_scope",
                                         direct_response=OFFTOPIC_CASUAL_RESPONSES,
-                                        is_course_query=False
+                                        is_course_query=False,
                                     )
                                 else:
                                     logger.info(
-                                        f"[IntentRouter-Cascade] Recall-First Protection bảo vệ SLM course_query (NLI={nli_conf*100:.1f}%, P_course={p_course:.3f}) -> course_query"
+                                        f"[IntentRouter-Cascade] Recall-First Protection bảo vệ SLM course_query "
+                                        f"(NLI={nli_conf*100:.1f}%, P_course={p_course:.3f}, P_oos={p_oos:.3f}, "
+                                        f"topic={topic_verified}, ast={has_student_code}) -> course_query"
                                     )
                                     return RouterClassification(intent="course_query", direct_response=None, is_course_query=True)
                             else:
+                                if (
+                                    self.is_code_solicitation(clean_prompt)
+                                    and p_oos < 0.85
+                                    and p_course >= 0.20
+                                    and (
+                                        self.has_domain_entity(clean_prompt)
+                                        or _detect_student_cpp_ast(clean_prompt)
+                                        or has_curriculum_topic
+                                        or self._has_verified_curriculum_topic(clean_prompt)
+                                    )
+                                ):
+                                    logger.info(
+                                        "[IntentRouter-Cascade] Pedagogical Code-Solicitation Protection -> course_query (Socratic soft refusal)"
+                                    )
+                                    return RouterClassification(intent="course_query", direct_response=None, is_course_query=True)
+
                                 if (p_course >= 0.20 or has_curriculum_topic) and p_oos < 0.90:
-                                    from app.services.curriculum import get_curriculum_service, _has_topical_overlap
-                                    c_svc = get_curriculum_service()
-                                    matched = c_svc.find_lesson_for_query(clean_prompt)
-                                    if matched and nli_conf < 0.72:
-                                        m_lesson, _ = matched
-                                        is_verified_topic = _has_topical_overlap(
-                                            m_lesson, clean_prompt, c_svc._stop_words,
-                                            conflict_groups=c_svc._modifier_conflict_groups,
-                                            domain_tokens=c_svc._domain_specific_tokens
+                                    if nli_conf < 0.72 and (has_curriculum_topic or self._has_verified_curriculum_topic(clean_prompt)):
+                                        logger.info(
+                                            f"[IntentRouter-Cascade] Curriculum Semantic Rescue (NLI={nli_conf*100:.1f}%, P_course={p_course:.3f}) -> course_query"
                                         )
-                                        if is_verified_topic:
-                                            logger.info(
-                                                f"[IntentRouter-Cascade] Curriculum Semantic Rescue (Lesson {m_lesson.get('seq')}, NLI={nli_conf*100:.1f}%, P_course={p_course:.3f}) -> course_query"
-                                            )
-                                            return RouterClassification(intent="course_query", direct_response=None, is_course_query=True)
+                                        return RouterClassification(intent="course_query", direct_response=None, is_course_query=True)
 
                                 logger.info(f"[IntentRouter-Cascade] NLI Arbiter phân định -> out_of_scope ({nli_conf*100:.1f}%)")
                                 return RouterClassification(
@@ -1119,8 +1244,27 @@ class IntentRouter:
         )
 
     def check_confirmation(self, prompt: str) -> tuple[bool, float]:
-        """Phán định ý định đồng ý/xác nhận hành động đàm thoại từ học viên (Zero-Regex NLI)."""
-        return self._nli_arbiter.is_confirmation(prompt)
+        """Phán định ý định đồng ý/xác nhận hành động đàm thoại từ học viên (Speech-Act Guard + E5/NLI)."""
+        clean_p = self._normalize_text(prompt)
+        if not clean_p or "?" in clean_p or len(clean_p.split()) > 10:
+            return (False, 0.0)
+        if (
+            self.has_domain_entity(clean_p)
+            or _detect_student_cpp_ast(clean_p)
+            or self.is_code_solicitation(clean_p)
+        ):
+            return (False, 0.0)
+        alpha_clean = " ".join("".join(c if c.isalnum() else " " for c in clean_p.lower()).split())
+        padded_alpha = f" {alpha_clean} "
+        for sig in self._manifest_data.get("curriculum_navigation_signatures", []):
+            sig_norm = " ".join("".join(c if c.isalnum() else " " for c in str(sig).lower()).split())
+            if sig_norm and f" {sig_norm} " in padded_alpha:
+                return (False, 0.0)
+        for qs in self._manifest_data.get("question_starters", []):
+            qs_norm = " ".join("".join(c if c.isalnum() else " " for c in str(qs).lower()).split())
+            if qs_norm and f" {qs_norm} " in padded_alpha:
+                return (False, 0.0)
+        return self._nli_arbiter.is_confirmation(clean_p)
 
 
 # Singleton instance để tái sử dụng toàn backend

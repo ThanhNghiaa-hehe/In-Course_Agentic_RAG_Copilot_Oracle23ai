@@ -69,7 +69,7 @@
     "end_sec": 586,
     "start_label": "08:44",
     "end_label": "09:46",
-    "raw_text": "bài này, đối với test case này thì các bạn sort như lúc này nó vẫn đúng như thường, test case nó hơi nhỏ, nó hơi nhỏ Đấy là xong bài 22 các tính xoạt nhé xong bài 23, cặp xuống có tầm bằng ca, cặp xuống có tầm bằng ca, bài này có 2 cách làm cặp xuống có tầm bằng ca bài này có 2 cách làm 1 là các bạn có thể sử dụng map 2 là các bạn có thể sử dụng kìm kiếm nị phần, ở đây mình sẽ sử dụng hình dẫn cả 2 cách Chúng ta là cho 2 cách Nếu mà các bạn có cách là dùng map của các bạn, lại làm như thế này Có 1 mạng nèo bằng nằm của bạn và 1 mạng kèo nèo bằng 5 Vinc Thêm 1 thằng bố nữa Vậy thì bạn phải tìm cái số lượng cập số của tổng çıkar màu mạng kèo nó thì sao Đúng không?"
+    "raw_text": "bài này, đối với test case này thì các bạn sort như lúc này nó vẫn đúng như thường, test case nó hơi nhỏ, nó hơi nhỏ Đấy là xong bài 22 các tính xoạt nhé xong bài 23, cặp xuống có tầm bằng ca, cặp xuống có tầm bằng ca, bài này có 2 cách làm cặp xuống có tầm bằng ca bài này có 2 cách làm 1 là các bạn có thể sử dụng map 2 là các bạn có thể sử dụng kìm kiếm nị phần, ở đây mình sẽ sử dụng hình dẫn cả 2 cách Chúng ta là cho 2 cách Nếu mà các bạn có cách là dùng map của các bạn, lại làm như thế này Có 1 mạng nèo bằng nằm của bạn và 1 mạng kèo nèo bằng 5 Vinc Thêm 1 thằng bố nữa Vậy thì bạn phải tìm cái số lượng cập số của tổng cikar màu mạng kèo nó thì sao Đúng không?"
   },
   {
     "chunk_id": "chunk_569_630",
@@ -77,7 +77,7 @@
     "end_sec": 630,
     "start_label": "09:29",
     "end_label": "10:30",
-    "raw_text": "Vinc Thêm 1 thằng bố nữa Vậy thì bạn phải tìm cái số lượng cập số của tổng çıkar màu mạng kèo nó thì sao Đúng không? Một phần tử ở trong cái mạng này nó xuất hiện bao nhiêu lần bằng một cái map, đúng không? Ok, vậy khi đó bạn sẽ có thằng 2 xuất hiện một lần, thằng 1 xuất hiện một lần, thằng 3 xuất hiện hai lần, thằng 4 xuất hiện một lần, ai sẽ ổn, xuất hiện hai lần Bây giờ để đến số lượng cặp các phần tử ở trong mạng này mà nó có tổng một cái, thì bạn diệt qua từng phần tử một ở trong cái mạng này nhá Thì khi diệt qua hai, thì cái thằng hai này nó sẽ tạo với cái cặp mấy nhỉ, nó sẽ tạo với cặp ba để có tổng một mằng năm, đúng không? check cho là thằng ba xuất hiện bao nhiêu lần Ok, thằng ba xuất hiện bao nhiêu lần Thì khi đó bạn sẽ đếm được số cặp mà thằng hai này nó có thể cặp cùng để tạo thành một tổng này bằng năm, đúng không? Thế chỉ là thằng ba nó xuất hiện hai lần Thì khi đó bạn có thể tạo thành một cặp làm một ba này Hai ba này, hoặc là hai ba này, đúng không?"
+    "raw_text": "Vinc Thêm 1 thằng bố nữa Vậy thì bạn phải tìm cái số lượng cập số của tổng cikar màu mạng kèo nó thì sao Đúng không? Một phần tử ở trong cái mạng này nó xuất hiện bao nhiêu lần bằng một cái map, đúng không? Ok, vậy khi đó bạn sẽ có thằng 2 xuất hiện một lần, thằng 1 xuất hiện một lần, thằng 3 xuất hiện hai lần, thằng 4 xuất hiện một lần, ai sẽ ổn, xuất hiện hai lần Bây giờ để đến số lượng cặp các phần tử ở trong mạng này mà nó có tổng một cái, thì bạn diệt qua từng phần tử một ở trong cái mạng này nhá Thì khi diệt qua hai, thì cái thằng hai này nó sẽ tạo với cái cặp mấy nhỉ, nó sẽ tạo với cặp ba để có tổng một mằng năm, đúng không? check cho là thằng ba xuất hiện bao nhiêu lần Ok, thằng ba xuất hiện bao nhiêu lần Thì khi đó bạn sẽ đếm được số cặp mà thằng hai này nó có thể cặp cùng để tạo thành một tổng này bằng năm, đúng không? Thế chỉ là thằng ba nó xuất hiện hai lần Thì khi đó bạn có thể tạo thành một cặp làm một ba này Hai ba này, hoặc là hai ba này, đúng không?"
   },
   {
     "chunk_id": "chunk_615_702",
@@ -109,7 +109,7 @@
     "end_sec": 848,
     "start_label": "13:05",
     "end_label": "14:08",
-    "raw_text": "có một cái kí như thế mà kí sử dụng map thôi bà này có thể sử dụng map, hoặc là chính chính vị phần đối diện mình sẽ ứng dẫn kí sử dụng map như thế rồi nhé mẹ này có từ đây là 10 mũ 6 à mình có thể khai báo cái mạng A ra bên ngoài này cũng được kìa mình sẽ đá một cái mạng A, có một cái mũ 6 ở bên ngoài này khỏi đó 1 cái đính nờ luôn ở đây ok bây giờ mình sẽ... nờ vào ca đúng không? thì mình sẽ nhìn coi 1 tên bật con, 1 nhỏ, 1 nờ, 1 cộng cộng cout.. cout, pin, untiding, int, int, int, int app grab, atl, int выgelr 1nvumer ave vween m..? m?"
+    "raw_text": "có một cái kí như thế mà kí sử dụng map thôi bà này có thể sử dụng map, hoặc là chính chính vị phần đối diện mình sẽ ứng dẫn kí sử dụng map như thế rồi nhé mẹ này có từ đây là 10 mũ 6 à mình có thể khai báo cái mạng A ra bên ngoài này cũng được kìa mình sẽ đá một cái mạng A, có một cái mũ 6 ở bên ngoài này khỏi đó 1 cái đính nờ luôn ở đây ok bây giờ mình sẽ... nờ vào ca đúng không? thì mình sẽ nhìn coi 1 tên bật con, 1 nhỏ, 1 nờ, 1 cộng cộng cout.. cout, pin, untiding, int app grab, atl, int gelr 1nvumer ave vween m..? m?"
   },
   {
     "chunk_id": "chunk_841_913",
@@ -117,7 +117,7 @@
     "end_sec": 913,
     "start_label": "14:01",
     "end_label": "15:13",
-    "raw_text": "vween m..? m? vivir Meter Studio qua từng phần tứa trong mạng void, int, chrome, int, hôn, int, cộng cộng, rồi Ở đấy, bạn sẽ cho gì nhỉ? Bạn sẽ cho anerf, cộng bắng, mòp, cà, trùi, ai, đúng không? Bây giờ bạn đang xét thằng ai, đúng không? Vậy thì muốn biết là thằng ai này nó có thể tạo thành bao nhiêu cặp số mà mới một số nào đó có tỏng bằng ca thì chứ thằng đấy nó chính là thằng ca chi ai đúng không? Ok, thăm trình hợp cái thằng ca chi ai này nó không tồn tại thằng map nhé? càp số mình kính 2 lần nữa"
+    "raw_text": "vên m..? m? vivir Meter Studio qua từng phần tử trong mảng void, int, chrome, int, hôn, int, cộng cộng, rồi Ở đấy, bạn sẽ cho gì nhỉ? Bạn sẽ cho answer, cộng bằng, móp, cà, trừ, ai, đúng không? Bây giờ bạn đang xét thằng ai, đúng không? Vậy thì muốn biết là thằng ai này nó có thể tạo thành bao nhiêu cặp số mà với một số nào đó có tổng bằng k thì chứ thằng đấy nó chính là thằng k trừ ai đúng không? Ok, trường hợp cái thằng k trừ ai này nó không tồn tại thằng map nhé? Cặp số mình tính 2 lần nữa"
   },
   {
     "chunk_id": "chunk_911_972",
@@ -157,7 +157,7 @@
     "end_sec": 1167,
     "start_label": "18:20",
     "end_label": "19:27",
-    "raw_text": "Input Run with X, input-1 Feltex, lf, list, input-1 h2s tìm bị truyết thiện 1.4 c psychiatrf, tìm bị truyết thiện 2.4 Ctrl-x, tìm bị truyền 1.4 confl.tr, tìm bị truyền 1.4 Bạn truyền 1.4 C++, int, int, con₂E₂, con₂E₂, con₂E₂, n₂E₁₁₁₁₁₁₁₁₁₁₁₁₁ Nicolas Với 1 phần tử A[i] thì tìm hhoven gần tử A[i] Vậy thì mình chỉ cần tìm cái vị trí xuất hiện đầu tiên của phần tử kthie và vị trí xuất hiện cuối cùng của nó thôi."
+    "raw_text": "Input Run with X, input-1 test case, lf, list, input-1 h2s tìm bị xuất hiện 1.4 c psychiatrf, tìm bị xuất hiện 2.4 Ctrl-x, tìm bị truyền 1.4 confl.tr, tìm bị truyền 1.4 Bạn truyền 1.4 C++, int, int, còn lại, còn lại, còn lại, n2E1111111111111 Nicolas Với 1 phần tử A[i] thì tìm phần tử A[i] Vậy thì mình chỉ cần tìm cái vị trí xuất hiện đầu tiên của phần tử k và vị trí xuất hiện cuối cùng của nó thôi."
   },
   {
     "chunk_id": "chunk_1144_1214",
@@ -189,7 +189,7 @@
     "end_sec": 1349,
     "start_label": "21:23",
     "end_label": "22:29",
-    "raw_text": "Thì test case chính nhất nó cũng sẽ ra 6 và test case thứ 2 thì nó cũng sẽ ra 1 Ở đây bạn có thể sử dụng lower_bound và upper_bound nhá Ok Mình có thể sử dụng lower_bound và upper_bound để làm bài này Mình xem nào Cốt đọc mảng a thì khi đó mình hướng dẫn qua thôi nhé Đây chính là bạn sẽ tìm vị trí lower_bound là vị trí đầu tiên mà lớn hơn hoặc bằng phần tử Vị trí đầu tiên, một phần tử mà nó lớn hơn hoặc bằng x, nó chính là thằng lower_bound đúng không? Sao đó thì vị trí xuất hiện của upper_bound nữa. Nhưng mà bạn phải check nhá, bạn phải check cái thằng vị trí, nếu mà cái vị trí lower_bound và cái vị trí upper_bound của nó mà bằng nhau ấy, thì đó nó, cái phần tử k trừ A[i] thì sẽ không xuất hiện ở trong mảng đâu. Ok, còn không thì bạn chỉ phải lấy upper_bound, bạn cứ lấy lower_bound được được. Ok, rồi thì lấy ra cách mà sử dụng upper_bound và lower_bound. Bài 24, cặp số có tổng nhỏ hơn k, thì cái này bạn cũng có thể sử dụng thuật toán tìm kiếm nhị phân nhé, hoặc là lower_bound upper_bound"
+    "raw_text": "Thì test case chính nhất nó cũng sẽ ra 6 và test case thứ 2 thì nó cũng sẽ ra 1 Ở đây bạn có thể sử dụng lower_bound và upper_bound nhá Ok Mình có thể sử dụng lower_bound và upper_bound để làm bài này Mình xem nào Code đọc mảng a thì khi đó mình hướng dẫn qua thôi nhé Đây chính là bạn sẽ tìm vị trí lower_bound là vị trí đầu tiên mà lớn hơn hoặc bằng phần tử Vị trí đầu tiên, một phần tử mà nó lớn hơn hoặc bằng x, nó chính là thằng lower_bound đúng không? Sau đó thì vị trí xuất hiện của upper_bound nữa. Nhưng mà bạn phải check nhá, bạn phải check cái thằng vị trí, nếu mà cái vị trí lower_bound và cái vị trí upper_bound của nó mà bằng nhau ấy, thì đó nó, cái phần tử k trừ A[i] thì sẽ không xuất hiện ở trong mảng đâu. Ok, còn không thì bạn chỉ phải lấy upper_bound, bạn cứ lấy lower_bound được thôi. Ok, rồi thì lấy ra cái index mà sử dụng upper_bound và lower_bound. Bài 24, cặp số có tổng nhỏ hơn k, thì cái này bạn cũng có thể sử dụng thuật toán tìm kiếm nhị phân nhé, hoặc là lower_bound upper_bound"
   },
   {
     "chunk_id": "chunk_1331_1391",
@@ -277,7 +277,7 @@
     "end_sec": 1904,
     "start_label": "30:35",
     "end_label": "31:44",
-    "raw_text": "Class名 due Don't developers also call us Class名 due trị số cuối cùng ở trong màn của mình nó sẽ có, nó sẽ phỏng bản điều kiện là nó sẽ lớn hơn kai chứ đi ai dì à, kai chứ đi ai dì á ok, đúng không? vậy thì khi đó cái đáp án của bạn sẽ được cộng thêm là gì? các bạn sẽ lấy cái trị số cuối cùng là nờ bán nghĩa là nó là nờ chiều 1, chiều đi lớp, cộng 1 đúng không? nhưng mà bạn có thể lấy nờ chiều đi lớp cũng được đỡ cái cộng 1 đây chính là cái bài mà đến số cặp mà có tổng, lớn hơn kai khi chỉ input cho nhé"
+    "raw_text": "Class due Don't developers also call us Class due trị số cuối cùng ở trong màn của mình nó sẽ có, nó sẽ phỏng bản điều kiện là nó sẽ lớn hơn kai chứ đi ai dì à, kai chứ đi ai dì á ok, đúng không? vậy thì khi đó cái đáp án của bạn sẽ được cộng thêm là gì? các bạn sẽ lấy cái trị số cuối cùng là nờ bán nghĩa là nó là nờ chiều 1, chiều đi lớp, cộng 1 đúng không? nhưng mà bạn có thể lấy nờ chiều đi lớp cũng được đỡ cái cộng 1 đây chính là cái bài mà đến số cặp mà có tổng, lớn hơn kai khi chỉ input cho nhé"
   },
   {
     "chunk_id": "chunk_1888_1951",
@@ -317,7 +317,7 @@
     "end_sec": 2124,
     "start_label": "34:24",
     "end_label": "35:24",
-    "raw_text": "Mình hơi lười nên là mình không được từ đầu tới cuối để tìm lớn nhất và tìm nhỏ nhất nhé Mình ra là cái thằng lớn nhất ở trong mảng thứ nhất, mình đặt sẽ đặt vào 1 Nó sẽ là cái phần tử lớn nhất ở trong mảng thứ nhất, đúng không? Nó sẽ là bằng sao của max_element Cái này nó trả về iterator, iterator, mình ra là bạn sử dụng một cái dấu sao để lấy ra cái giá trị nhé và mình sẽ là a, a, cộng nờ Cái còn mảng 2 thì mình sẽ cho nó bằng sao của min element a và b, b + m Thì mình sẽ tìm được cái thằng lớn nhất ở trong mảng thứ nhất Char Patient 1 long long tritud l GLO"
+    "raw_text": "Mình hơi lười nên là mình không duyệt từ đầu tới cuối để tìm lớn nhất và tìm nhỏ nhất nhé Miễn sao là cái thằng lớn nhất ở trong mảng thứ nhất, mình đặt sẽ đặt bằng 1 Nó sẽ là cái phần tử lớn nhất ở trong mảng thứ nhất, đúng không? Nó sẽ là bằng sao của max_element Cái này nó trả về iterator, iterator, miễn sao là bạn sử dụng một cái dấu sao để lấy ra cái giá trị nhé và mình sẽ là a, a, cộng n Còn mảng 2 thì mình sẽ cho nó bằng sao của min_element b, b + m Thì mình sẽ tìm được cái thằng lớn nhất ở trong mảng thứ nhất"
   },
   {
     "chunk_id": "chunk_2092_2153",
@@ -325,7 +325,7 @@
     "end_sec": 2153,
     "start_label": "34:52",
     "end_label": "35:53",
-    "raw_text": "Char Patient 1 LON LON tritud l GLO lg tc1 1, 3, 4, 1, 2, 3, chù, 2, 3, 4, 1. lg tc1 lg tc1 1, 1, 1, 1, 1, 2, 1"
+    "raw_text": "Char Patient 1 long long struct l GLO lg tc1 1, 3, 4, 1, 2, 3, chú, 2, 3, 4, 1. lg tc1 lg tc1 1, 1, 1, 1, 1, 2, 1"
   },
   {
     "chunk_id": "chunk_2124_2187",
@@ -349,7 +349,7 @@
     "end_sec": 2263,
     "start_label": "36:43",
     "end_label": "37:43",
-    "raw_text": "Ok, ở đây mình lừa thường ra là... trộn nó vào một cái mạng là a có cỡ là nè, nè cộng mờ luôn nhé mình sẽ dùng một cái viến nè vào mờ cho bạn khai bán cho mình một cái mạng, aray có cỡ là nè cộng mờ phản tự có bạn chỉ cần dìa từ for, in, tê, phơm, y nhỏ hơn y nhỏ hơn nè cộng mờ sau đó là lại sẽ suy y cho aray y sau đó bạn sắp xếp cho phản tử cho bạn này, sọt, a, aray, aray cộng nè cộng mờ đúng không? Cour, context.inert, file, clox, convert file Sonize values, infotainment bởi vì cái mạng 2 cái mạng này nó cũng chưa được sắp xếp mà"
+    "raw_text": "Ok, ở đây mình lừa thường ra là... trộn nó vào một cái mảng là a có cỡ là n, n cộng m luôn nhé mình sẽ dùng một cái biến n vào m cho bạn khai báo cho mình một cái mảng, array có cỡ là n cộng m phần tử có bạn chỉ cần dìa từ for, int, from, y nhỏ hơn y nhỏ hơn n cộng m sau đó là lại sẽ cin cho array y sau đó bạn sắp xếp cho phần tử cho bạn này, sort, a, array, array cộng n cộng m đúng không? Cout, context.inert, file, code, convert file Sonize values, infotainment bởi vì cái mảng 2 cái mảng này nó cũng chưa được sắp xếp mà"
   },
   {
     "chunk_id": "chunk_2238_2300",
@@ -373,7 +373,7 @@
     "end_sec": 2482,
     "start_label": "38:45",
     "end_label": "41:22",
-    "raw_text": "C We can use my Controller Ky embedded C N Mu C Kum 구나 Try Các bạn duy trì cho mình được cái phần tử nhỏ nhất và phần tử lớn nhất ở các mạng nhé Ở đây mình sẽ dùng cái biến là biến lép, là phần tử nhỏ nhất đúng không? Mình sẽ khởi tạo là một số rất lớn là inert, còn write là số rất nhỏ, mình sẽ khởi tạo là một đường biến rất nhỏ hả đúng không? Inert, rồi ok, bây giờ mình sẽ nhập vào nr phần tử nhé, sau đó mình dùng cái mạng nữa, ấn là moon hoặc là inert, ok cout, nuns, cout, cout, cout, cout, cout, cout, cout, cout, bubble, Painter, Boom, nguyên, Spring,"
+    "raw_text": "C We can use my Controller Ky embedded C N Mu C Kum Try Các bạn duy trì cho mình được cái phần tử nhỏ nhất và phần tử lớn nhất ở các mạng nhé Ở đây mình sẽ dùng cái biến là biến lép, là phần tử nhỏ nhất đúng không? Mình sẽ khởi tạo là một số rất lớn là inert, còn write là số rất nhỏ, mình sẽ khởi tạo là một đường biến rất nhỏ hả đúng không? Inert, rồi ok, bây giờ mình sẽ nhập vào nr phần tử nhé, sau đó mình dùng cái mạng nữa, ấn là moon hoặc là inert, ok cout, nuns, cout, bubble, Painter, Boom, nguyên, Spring"
   },
   {
     "chunk_id": "chunk_2448_2512",
@@ -381,7 +381,7 @@
     "end_sec": 2512,
     "start_label": "40:48",
     "end_label": "41:52",
-    "raw_text": "cout, nuns, cout, cout, cout, cout, cout, cout, cout, cout, bubble, Painter, Boom, nguyên, Spring, CUB Cartoon, nếu mà các bạn không thấy thì các bạn nghe em xét ra nói nhé"
+    "raw_text": "cout, nums, cout, bubble, pointer, Boom, nguyên, Spring, câu lệnh, nếu mà các bạn không thấy thì các bạn nghe em xét ra nói nhé"
   },
   {
     "chunk_id": "chunk_2482_2544",
@@ -405,7 +405,7 @@
     "end_sec": 2654,
     "start_label": "42:54",
     "end_label": "44:14",
-    "raw_text": "nếu là sắp hết theo chỉ thực đối, nhưng mà sẽ chăm chừng hợp mà hai số có cùng chỉ thực đối thì dữ nguyên cái thứ tự bắt đầu trong mạng đúng không? yếu tiên theo thứ tự xuất hiện trước trong mạng mắt đầu thì cái nay mình sẽ phải sử dụng stable shot ấy bởi vì nó yêu cầu làm trong chung hợp mà hai số có cùng Các bạn dùng source này cũng được, và dùy chỉ đều có chỉ số có các phần thử trong mạng nữa Mình có hai cách. Một là bạn sử dụng stable source Đù mình có 2 cái comparator 소리 chúng ta chỉ đối của phần thứ x và các phần thử trong mạng Ok, rồi những gì mình sẽ làm là những sao này? Trudi chế cây này vẫn như là bình thường thôi Chế cây này có 2 cái có 2 cái bak kommen phần thử, 1 cái mạng e, tối ra là 15 duros emary,"
+    "raw_text": "nếu là sắp hết theo chỉ thực đối, nhưng mà sẽ chăm chừng hợp mà hai số có cùng chỉ thực đối thì dữ nguyên cái thứ tự bắt đầu trong mạng đúng không? yếu tiên theo thứ tự xuất hiện trước trong mạng mắt đầu thì cái nay mình sẽ phải sử dụng stable shot ấy bởi vì nó yêu cầu làm trong chung hợp mà hai số có cùng Các bạn dùng source này cũng được, và dùy chỉ đều có chỉ số có các phần thử trong mạng nữa Mình có hai cách. Một là bạn sử dụng stable source Đù mình có 2 cái comparator chúng ta chỉ đối của phần thứ x và các phần thử trong mạng Ok, rồi những gì mình sẽ làm là những sao này? Trudi chế cây này vẫn như là bình thường thôi Chế cây này có 2 cái có 2 cái bak kommen phần thử, 1 cái mạng e, tối ra là 15 duros emary"
   },
   {
     "chunk_id": "chunk_2623_2687",
@@ -413,7 +413,7 @@
     "end_sec": 2687,
     "start_label": "43:43",
     "end_label": "44:47",
-    "raw_text": "emary, C trespass,"
+    "raw_text": "[Đoạn thao tác mã nguồn C++ trên màn hình]"
   },
   {
     "chunk_id": "chunk_2685_2746",
@@ -421,7 +421,7 @@
     "end_sec": 2746,
     "start_label": "44:45",
     "end_label": "45:46",
-    "raw_text": "C trespass, st Hair, Con stitching, Iosix, intendent, stamp, Compress, 這樣的 basketball, gift, Rồi, mình sẽ chạy với tế cây để là 2 này, 5, 7 này, ok 15, 23, 9, 2 Thì nó sẽ ra 5, 9, 10, 12, đúng không? Tế cây từ 2 rồi 5, 6, 1, 2, 3, 4, 5 Nó sẽ ra 5, 4, 3, 1, ok Hoặc là các bạn cũng có thể làm như thế này Nếu mà bạn không muốn sử dụng xót ấy Thì bạn cũng sẽ thấp xếp bằng thật toàn xót thông thường Mình không sử dụng table xót nữa"
+    "raw_text": "C trespass, st Hair, Con stitching, Iosix, intendent, stamp, Compress, basketball, gift, Rồi, mình sẽ chạy với test case để là 2 này, 5, 7 này, ok 15, 23, 9, 2 Thì nó sẽ ra 5, 9, 10, 12, đúng không? Test case từ 2 rồi 5, 6, 1, 2, 3, 4, 5 Nó sẽ ra 5, 4, 3, 1, ok Hoặc là các bạn cũng có thể làm như thế này Nếu mà bạn không muốn sử dụng sort ấy Thì bạn cũng sẽ sắp xếp bằng thuật toán sort thông thường Mình không sử dụng bubble sort nữa"
   },
   {
     "chunk_id": "chunk_2729_2791",
@@ -429,7 +429,7 @@
     "end_sec": 2791,
     "start_label": "45:29",
     "end_label": "46:31",
-    "raw_text": "Thì nó sẽ ra 5, 9, 10, 12, đúng không? Tế cây từ 2 rồi 5, 6, 1, 2, 3, 4, 5 Nó sẽ ra 5, 4, 3, 1, ok Hoặc là các bạn cũng có thể làm như thế này Nếu mà bạn không muốn sử dụng xót ấy Thì bạn cũng sẽ thấp xếp bằng thật toàn xót thông thường Mình không sử dụng table xót nữa Nhưng mà, sao nhỉ? Cắt phần tử trong mạng bằng nhau Cắt phần tử trong mạng kèm theo chỉ số xuất hiện của nó Cắt phần tử trong mạng kèm theo chỉ số xuất hiện của nó In tea hả? see? contaminate Magic Damage Looking"
+    "raw_text": "Thì nó sẽ ra 5, 9, 10, 12, đúng không? Test case từ 2 rồi 5, 6, 1, 2, 3, 4, 5 Nó sẽ ra 5, 4, 3, 1, ok Hoặc là các bạn cũng có thể làm như thế này Nếu mà bạn không muốn sử dụng sort ấy Thì bạn cũng sẽ sắp xếp bằng thuật toán sort thông thường Mình không sử dụng bubble sort nữa Nhưng mà, sao nhỉ? Các phần tử trong mảng bằng nhau Các phần tử trong mảng kèm theo chỉ số xuất hiện của nó Các phần tử trong mảng kèm theo chỉ số xuất hiện của nó int, cin..."
   },
   {
     "chunk_id": "chunk_2773_2838",
@@ -437,7 +437,7 @@
     "end_sec": 2838,
     "start_label": "46:13",
     "end_label": "47:18",
-    "raw_text": "Cắt phần tử trong mạng kèm theo chỉ số xuất hiện của nó In tea hả? see? contaminate Magic Damage Looking Look Long Map Comp living Aluminium ok thì ở chỗ này bạn chỉ cần check rports Chị thực đối củaalon với dwallet, iostream, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y. y, xonadius."
+    "raw_text": "Cắt phần tử trong mạng kèm theo chỉ số xuất hiện của nó In tea hả? see? contaminate Magic Damage Looking Look Long Map Comp living Aluminium ok thì ở chỗ này bạn chỉ cần check rports Chị thực đối củaalon với dwallet, iostream, , xonadius."
   },
   {
     "chunk_id": "chunk_2814_2877",
@@ -445,7 +445,7 @@
     "end_sec": 2877,
     "start_label": "46:54",
     "end_label": "47:57",
-    "raw_text": "Chị thực đối củaalon với dwallet, iostream, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y. y, xonadius. compare them with .v, instead of index, JustV xtp代age the second this is a way that system functionF Industrial doesn't want to renderit table shot"
+    "raw_text": "[Đoạn thao tác mã nguồn C++ trên màn hình]"
   },
   {
     "chunk_id": "chunk_2868_2928",
@@ -453,7 +453,7 @@
     "end_sec": 2928,
     "start_label": "47:48",
     "end_label": "48:48",
-    "raw_text": "compare them with .v, instead of index, JustV xtp代age the second this is a way that system functionF Industrial doesn't want to renderit table shot so, you can add it as per template because the value Wonderful worthlessiko is another value of 2 tools which is distributed value import your 2 tools 42, Jacob, 10, invio, Re Al vacation, 药 vẩy, Tin, c plupart trong bộ tiên, 2,"
+    "raw_text": "[Đoạn thao tác mã nguồn C++ trên màn hình]"
   },
   {
     "chunk_id": "chunk_2911_2971",
@@ -461,7 +461,7 @@
     "end_sec": 2971,
     "start_label": "48:31",
     "end_label": "49:31",
-    "raw_text": "Tin, c plupart trong bộ tiên, 2, 比如 b Millionen, Rồi, ra mạng số 30, đấy chính là hợp và dao của 2 mạng Thế các sẽ cho mình 2 cái mạng đã được xắp xếp tăng dần và thực hiện tìm hợp và dao của 2 mạng Các phần tử ở trong mạng khác nhau đôi 1 Bởi vì 2 cái thằng này nó là 2 cái... Nó là 2 cái tập hợp với mặt, mình sẽ tìm hợp và dao của 2 cái mạng này Tại nào mà nói chung là... Thì ví dụ bạn có... đây Ví dụ bạn có 2 cái tập hợp, tập hợp A và tập hợp B như thế này, đúng không? Thì cái phần ở giữa này thì chính là dao còn bao hết phần hai thằng này giao nhau với lại cả không giao nhau thì đến như thế là phần hợp, đúng không? đây là n, đây là b, thì thằng trường hợp hợp thì nó sẽ tất, đúng không? bây giờ là nói chỉ cần yêu cầu bạn tìm hợp và tìm ra của hai nạng thôi"
+    "raw_text": "Tin, c plupart trong bộ tiên, 2, b Millionen, Rồi, ra mạng số 30, đấy chính là hợp và dao của 2 mạng Thế các sẽ cho mình 2 cái mạng đã được xắp xếp tăng dần và thực hiện tìm hợp và dao của 2 mạng Các phần tử ở trong mạng khác nhau đôi 1 Bởi vì 2 cái thằng này nó là 2 cái... Nó là 2 cái tập hợp với mặt, mình sẽ tìm hợp và dao của 2 cái mạng này Tại nào mà nói chung là... Thì ví dụ bạn có... đây Ví dụ bạn có 2 cái tập hợp, tập hợp A và tập hợp B như thế này, đúng không? Thì cái phần ở giữa này thì chính là dao còn bao hết phần hai thằng này giao nhau với lại cả không giao nhau thì đến như thế là phần hợp, đúng không? đây là n, đây là b, thì thằng trường hợp hợp thì nó sẽ tất, đúng không? bây giờ là nói chỉ cần yêu cầu bạn tìm hợp và tìm ra của hai nạng thôi"
   },
   {
     "chunk_id": "chunk_2955_3018",
@@ -517,7 +517,7 @@
     "end_sec": 3261,
     "start_label": "53:20",
     "end_label": "54:21",
-    "raw_text": "Nói đoạn int n, còn chỉ ở trong cái rất cơ gian ra. Thế thôi. Độ phức tạp của nó sẽ là O(n + m). Nói n + m. Nói y như là mọc vậy thôi. Chính ví dụ test case có 4 và 5. Ủa sao nó lại có... Test case mình làm bị 2 đấy. Chứ mình phá đi một số rồi vậy. 3 và 5 nhé. 1, 2, 3, 5, 9 Thì khi đó, cái mảng giao của mình sẽ có 5 phần tử là 1, 2, 3, 5, 9 Để xin lỗi đến cái mảng hợp, còn mảng giao của mình sẽ là 1, 2, 3, ok? Rồi, bài tiếp theo nhé, là bài 31, bài sắp xếp lại dãy con Cho mảng A gồm n phần tử, sau đó mình sẽ hãy tìm dãy con liên tục của mảng sao cho từ A[i] cho tới A[i] cho tới A[i] đấy Sau khi sắp xếp lại dãy con thì ta được 1 cái mảng đã sắp xếp Ví dụ cái mảng 10, 12, 20, 30, 30 vân vân Chí này chỉ cần sắp xếp lại cái dãy con từ A4 cho tới A9 Mấu chốt a4 là thằng này, đây đúng không? Xé tới A9"
+    "raw_text": "Nói chung `int n`, `m` chỉ ở trong cái rất cơ bản ra. Thế thôi. Độ phức tạp của nó sẽ là `O(n + m)`. Nói `n + m`. Nói y như là merge vậy thôi. Giả sử ví dụ test case có 4 và 5. Ủa sao nó lại có... Test case mình làm bị sai đấy. Chứ mình xóa đi một số rồi vậy. 3 và 5 nhé. 1, 2, 3, 5, 9 Thì khi đó, cái mảng giao của mình sẽ có 5 phần tử là 1, 2, 3, 5, 9 Để xin lỗi đến cái mảng hợp, còn mảng giao của mình sẽ là 1, 2, 3, ok? Rồi, bài tiếp theo nhé, là bài 31, bài sắp xếp lại dãy con Cho mảng `A` gồm `n` phần tử, sau đó mình sẽ hãy tìm dãy con liên tục của mảng sao cho từ `A[i]` cho tới `A[i]` cho tới `A[i]` đấy Sau khi sắp xếp lại dãy con thì ta được 1 cái mảng đã sắp xếp Ví dụ cái mảng 10, 12, 20, 30, 30 vân vân Chỗ này chỉ cần sắp xếp lại cái dãy con từ `A[4]` cho tới `A[9]` Mấu chốt `A[4]` là thằng này, đây đúng không? Xét tới `A[9]`"
   },
   {
     "chunk_id": "chunk_3244_3313",
@@ -525,7 +525,7 @@
     "end_sec": 3313,
     "start_label": "54:04",
     "end_label": "55:13",
-    "raw_text": "Sau khi sub-array lại dãy con thì ta được 1 cái mảng đã sub-array. Ví dụ cái mảng 10, 12, 20, 30, 30 vân vân. Chỗ này chỉ cần sắp xếp lại cái dãy con từ A4 cho tới A9. Mà a4 là thằng này, đúng không? Xét tới A9 ờ, thằng này là 11 à, mùa 1 thì là 10. Chứ là mình sẽ sắp xếp ạ 01, 02, 03. Wow, ta lại A4 và A9 À.. chắc là họ lấy chỉ số vị trí đấy. 01, 02, 03. Chứ là mình sẽ phải sắp xếp lại từ đoạn này luôn vì cái này đúng không? 01, 03, 04 stars, DEX, lcie, h valt, 405 cho"
+    "raw_text": "Sau khi sort lại dãy con thì ta được 1 cái mảng đã sort. Ví dụ cái mảng 10, 12, 20, 30, 30 vân vân. Chỗ này chỉ cần sắp xếp lại cái dãy con từ A4 cho tới A9. Mà a4 là thằng này, đúng không? Xét tới A9 ờ, thằng này là 11 à, 1 thì là 10. Chứ là mình sẽ sắp xếp ạ 01, 02, 03. Wow, ta lại A4 và A9 À.. chắc là họ lấy chỉ số vị trí đấy. 01, 02, 03. Chứ là mình sẽ phải sắp xếp lại từ đoạn này luôn vì cái này đúng không? 01, 03, 04 stars, DEX, lcie, h valt, 405 cho"
   },
   {
     "chunk_id": "chunk_3291_3368",
@@ -677,7 +677,7 @@
     "end_sec": 4216,
     "start_label": "69:15",
     "end_label": "70:16",
-    "raw_text": "và hết 1 tép k thì mình sẽ xuống dòng nhé và có 1 cái chú ý đấy, chính là bạn sẽ phải clear cái map kìa nhé nếu mà bạn không clear là các cái tép k nó sẽ chồng đúng vào nhau đấy bởi vì mình sử dụng 1 cái map cho tuần cục mà mình ra là nếu mà bạn không clear cái map này xong mỗi tép k thì các tép k nó sẽ chồng chồng chồng chất kết quả v nó sẽ dẫn những ít size đấy thật là cái mít kè này thì là sao, mình chung tên không có vấn đề gì 1, chết Metal Pl 54ickersï 545664 2995 chết Metal 644 45造 btwah manner selbst vùng 1 mắt Deed realms of the aii"
+    "raw_text": "và hết 1 tép k thì mình sẽ xuống dòng nhé và có 1 cái chú ý đấy, chính là bạn sẽ phải clear cái map kìa nhé nếu mà bạn không clear là các cái tép k nó sẽ chồng đúng vào nhau đấy bởi vì mình sử dụng 1 cái map cho tuần cục mà mình ra là nếu mà bạn không clear cái map này xong mỗi tép k thì các tép k nó sẽ chồng chất kết quả v nó sẽ dẫn những ít size đấy thật là cái mít kè này thì là sao, mình chung tên không có vấn đề gì 1, chết Metal Pl 54ickersi 545664 2995 chết Metal 644 45 btwah manner selbst vùng 1 mắt Deed realms of the aii"
   },
   {
     "chunk_id": "chunk_4196_4263",
@@ -685,7 +685,7 @@
     "end_sec": 4263,
     "start_label": "69:56",
     "end_label": "71:03",
-    "raw_text": "chết Metal 644 45造 btwah manner selbst vùng 1 mắt Deed realms of the aii lưu cái thằng lưu, khi mà bạn đã có một cái thằng ai kèm theo các tầm xuất hiện của nó rồi, thì bạn có thể lưu nó ra được một cái vector pair, hoặc là một cái mảng pair, sau đó bạn sắp xếp cái mảng pair ở đây cũng được ok, đây, nếu mà các bạn không muốn sử dụng một cái map ra một cục, và không muốn so sánh kiểu đó nhé thì đầu tiên ấy, bạn sẽ khai báo cho mình một cái map ở đây ok, sau đó thì bạn sẽ cũng cho mòp pair của ai cộng cộng, bây giờ nhé sau khi mà bạn đã biết được cái thằng mỗi phần tử ở trong mảng ai nó xuất hiện bao nhiêu lần rồi ấy Thì mình sẽ sử dụng một c Nós2016, tòacked, yatch, cr6xC, 4k brushfile increase, l Virginia Shared"
+    "raw_text": "chết Metal 644 45 btwah manner selbst vùng 1 mắt Deed realms of the aii lưu cái thằng lưu, khi mà bạn đã có một cái thằng ai kèm theo các tầm xuất hiện của nó rồi, thì bạn có thể lưu nó ra được một cái vector pair, hoặc là một cái mảng pair, sau đó bạn sắp xếp cái mảng pair ở đây cũng được ok, đây, nếu mà các bạn không muốn sử dụng một cái map ra một cục, và không muốn so sánh kiểu đó nhé thì đầu tiên ấy, bạn sẽ khai báo cho mình một cái map ở đây ok, sau đó thì bạn sẽ cũng cho mòp pair của ai cộng cộng, bây giờ nhé sau khi mà bạn đã biết được cái thằng mỗi phần tử ở trong mảng ai nó xuất hiện bao nhiêu lần rồi ấy Thì mình sẽ sử dụng một c Nós2016, tòacked, yatch, cr6xC, 4k brushfile increase, l Virginia Shared"
   },
   {
     "chunk_id": "chunk_4246_4349",
@@ -701,7 +701,7 @@
     "end_sec": 4388,
     "start_label": "72:06",
     "end_label": "73:08",
-    "raw_text": "clip-ins geometer, pokemon, screen of materials, and bgn, in, variant, compisional verso Id string serial to ch� с ρεc xp, tr📷 wunder, poquito record il cho ictrrf Ecstasy là cách làm thế xong Jenny là cách làm thế dates"
+    "raw_text": "[Đoạn thao tác mã nguồn C++ trên màn hình]"
   },
   {
     "chunk_id": "chunk_4368_4435",
@@ -709,7 +709,7 @@
     "end_sec": 4435,
     "start_label": "72:48",
     "end_label": "73:55",
-    "raw_text": "ρεc xp, tr📷 wunder, poquito record il cho ictrrf Ecstasy là cách làm thế xong Jenny là cách làm thế dates imagine vkb, lü, b lên"
+    "raw_text": "c xp, tr wunder, poquito record il cho ictrrf Ecstasy là cách làm thế xong Jenny là cách làm thế dates imagine vkb, lu, b lên"
   },
   {
     "chunk_id": "chunk_4407_4468",
@@ -717,7 +717,7 @@
     "end_sec": 4468,
     "start_label": "73:27",
     "end_label": "74:28",
-    "raw_text": "vkb, lü, b lên cho mạng a gồm nở phần tử nên hãy tìm một cái số kép đổ chỗ ít nhất có phần tửa trong mạng a cho các phần tửa trong mạng a được sắp xếp, ví dụ như mạng a này bằng 4, 3, 2, 1 ta cần thực hiện kép đổ chỗ ít nhất đấy là swap 2 thằng là 0a3 và swap a1, a2 đúng không? bài này thì nếu mà nó ngỏ hơn là bằng 10, 3 thì các bạn có thể sử dụng ok, thế tiếp theo đúng không? thì đây chính là cái bài mà đổ chỗ ít nhất này dụng sáu, dụng tùy s��오, dụng sáu, và dụng lấy cheat cây dây."
+    "raw_text": "vkb, lu, b lên cho mạng a gồm nở phần tử nên hãy tìm một cái số kép đổ chỗ ít nhất có phần tửa trong mạng a cho các phần tửa trong mạng a được sắp xếp, ví dụ như mạng a này bằng 4, 3, 2, 1 ta cần thực hiện kép đổ chỗ ít nhất đấy là swap 2 thằng là 0a3 và swap a1, a2 đúng không? bài này thì nếu mà nó ngỏ hơn là bằng 10, 3 thì các bạn có thể sử dụng ok, thế tiếp theo đúng không? thì đây chính là cái bài mà đổ chỗ ít nhất này dụng sáu, dụng tùy s , dụng sáu, và dụng lấy cheat cây dây."
   },
   {
     "chunk_id": "chunk_4452_4515",
@@ -725,7 +725,7 @@
     "end_sec": 4515,
     "start_label": "74:12",
     "end_label": "75:15",
-    "raw_text": "bài này thì nếu mà nó ngỏ hơn là bằng 10, 3 thì các bạn có thể sử dụng ok, thế tiếp theo đúng không? thì đây chính là cái bài mà đổ chỗ ít nhất này dụng sáu, dụng tùy s��오, dụng sáu, và dụng lấy cheat cây dây. Dụng dụng extend, dụng sau. nếu mà chưa đúng vị trí thì mình sẽ swap cho khi nào nó đúng vị trí như thôi ở đây bài tiếp theo nhé, là một vài thương vưỡi khó người ta sẽ bắt mình đếm cái cặp x mũ y lớn hơn y mũ x cho màng x gồm là phần tử, và màng y thì gồm là phần tử bây giờ nó bắt mình đếm các cái cặp x mũ y lớn hơn y mũ x trong đó cái thằng x kệ thuở y thuộc mạng thứ nhất, và thằng y thì thuộc mạng thứ 2 ví dụ như màng x thì có 2, 1, 6 và màng y có 1 và 5 ấy thì mình sẽ có 2 cặp A, 3 cặp và cặp 2, 1 này cặp 2 năm và cặp 61, trong đó 2 mũ 1 thì lớn hơn 1, mũ 2 đúng không?"
+    "raw_text": "bài này thì nếu mà nó ngỏ hơn là bằng 10, 3 thì các bạn có thể sử dụng ok, thế tiếp theo đúng không? thì đây chính là cái bài mà đổ chỗ ít nhất này dụng sáu, dụng tùy s , dụng sáu, và dụng lấy cheat cây dây. Dụng dụng extend, dụng sau. nếu mà chưa đúng vị trí thì mình sẽ swap cho khi nào nó đúng vị trí như thôi ở đây bài tiếp theo nhé, là một vài thương vưỡi khó người ta sẽ bắt mình đếm cái cặp x mũ y lớn hơn y mũ x cho màng x gồm là phần tử, và màng y thì gồm là phần tử bây giờ nó bắt mình đếm các cái cặp x mũ y lớn hơn y mũ x trong đó cái thằng x kệ thuở y thuộc mạng thứ nhất, và thằng y thì thuộc mạng thứ 2 ví dụ như màng x thì có 2, 1, 6 và màng y có 1 và 5 ấy thì mình sẽ có 2 cặp A, 3 cặp và cặp 2, 1 này cặp 2 năm và cặp 61, trong đó 2 mũ 1 thì lớn hơn 1, mũ 2 đúng không?"
   },
   {
     "chunk_id": "chunk_4498_4561",
@@ -765,7 +765,7 @@
     "end_sec": 4746,
     "start_label": "77:58",
     "end_label": "79:06",
-    "raw_text": "X mà làm sao? X phải nhỏ hơn i Đúng không? Thế thôi, hoặc là ví dụng trong 3 này này, bạn sẽ tìm vị trí đầu tiên của thằng mà nó lớn hơn 3 nằm trong cái mạng thứ 2 này Nó chính là ông 4 này này, khi đó mình sẽ biết là từ 4 đến cái cuối dãy này, đều là những cái số lớn hơn 3 đúng không? Thì nó sẽ tạ thành cặp 3, 4, 3, 6, 3, 6 vào 3, 8, là những cái cặp mà ít mũi nó, nó lớn hơn ít mũi, đúng không? Ok, đó, thì đây chính là cái cách này 3 vụ 4, выпAPPLAUSE 3 vụ 6, xong vụ 3 và 3 vụ 8 Cách ngçu ích property là외 lượng atching in 1 côté Survey,"
+    "raw_text": "X mà làm sao? X phải nhỏ hơn i Đúng không? Thế thôi, hoặc là ví dụng trong 3 này này, bạn sẽ tìm vị trí đầu tiên của thằng mà nó lớn hơn 3 nằm trong cái mạng thứ 2 này Nó chính là ông 4 này này, khi đó mình sẽ biết là từ 4 đến cái cuối dãy này, đều là những cái số lớn hơn 3 đúng không? Thì nó sẽ tạ thành cặp 3, 4, 3, 6, 3, 6 vào 3, 8, là những cái cặp mà ít mũi nó, nó lớn hơn ít mũi, đúng không? Ok, đó, thì đây chính là cái cách này 3 vụ 4, APPLAUSE 3 vụ 6, xong vụ 3 và 3 vụ 8 Cách ngcu ích property là lượng atching in 1 côté Survey"
   },
   {
     "chunk_id": "chunk_4730_4803",
@@ -893,7 +893,7 @@
     "end_sec": 5437,
     "start_label": "89:36",
     "end_label": "90:37",
-    "raw_text": "cho an-s cộng bằng cao của, ờ, xin lỗi, cao của màng mê, có mò phần tự và chín chiến thằng x, đúng không? sau đó mình sẽ kêu gặp đường ăn ế, sau đó mình em xét lại cho cái màng cao của giá trị lập không nhé để mỗi tác cây nó vi xét ạ, thì đây chính là cái bài, cái làm của bài này ok, có gì không nhỉ? thật ra không có vấn đề gì không? nếu mà xuống này bạn muốn nhanh thì bạn có thể sử dụng áo, hqytf và cao xác của cao thì nó kài đặt nó sẽ nhanh hơn C 的 em mình xảy kật 1, 2, 3, peace and sound b irgendw cái gì thật 1, 2, 3, peace and sound 1, 2, 6, new 1, 5, okay 3 đúng f잔 this or your auto-ic GOTing ID"
+    "raw_text": "cho an-s cộng bằng cao của, ờ, xin lỗi, cao của màng mê, có mò phần tự và chín chiến thằng x, đúng không? sau đó mình sẽ kêu gặp đường ăn ế, sau đó mình em xét lại cho cái màng cao của giá trị lập không nhé để mỗi tác cây nó vi xét ạ, thì đây chính là cái bài, cái làm của bài này ok, có gì không nhỉ? thật ra không có vấn đề gì không? nếu mà xuống này bạn muốn nhanh thì bạn có thể sử dụng áo, hqytf và cao xác của cao thì nó kài đặt nó sẽ nhanh hơn C em mình xảy kật 1, 2, 3, peace and sound b irgendw cái gì thật 1, 2, 3, peace and sound 1, 2, 6, new 1, 5, okay 3 đúng f this or your auto-ic GOTing ID"
   },
   {
     "chunk_id": "chunk_5419_5480",
@@ -901,7 +901,7 @@
     "end_sec": 5480,
     "start_label": "90:19",
     "end_label": "91:20",
-    "raw_text": "1, 2, 6, new 1, 5, okay 3 đúng f잔 this or your auto-ic GOTing ID vở như không脑 lướng hơn buanas erro những Manage bemلا notified tụi Mercenia و tụi bằng tốt, kết s targeting, 1, 3, 2, 2, 1, 6, 1, 2, 1, 2. Các bạn gọi cách nào cũng được nhé. 1 là tự viết, 2 là sử dụng hàm khóa sẵn hoặc lớn áp 3. Tôi b precisely, có những chú ý thôi nhé. Thế là những cái cập 2,3 và 2,4 nó không trảm ảnh của thì tính xếp là x sneak y thì x sneak y sẽ lỡ hi наз. Các bạn có thể bù trừ trong trường hợp íc vần 2 và íc vần 3 đấy Thế khi đó cái độ phức tạp của mình nó sẽ là bao nhiêu nhỉ?"
+    "raw_text": "1, 2, 6, new 1, 5, okay 3 đúng f this or your auto-ic GOTing ID vở như không lướng hơn buanas erro những Manage bem notified tụi Mercenia tụi bằng tốt, kết s targeting, 1, 3, 2, 2, 1, 6, 1, 2, 1, 2. Các bạn gọi cách nào cũng được nhé. 1 là tự viết, 2 là sử dụng hàm khóa sẵn hoặc lớn áp 3. Tôi b precisely, có những chú ý thôi nhé. Thế là những cái cập 2,3 và 2,4 nó không trảm ảnh của thì tính xếp là x sneak y thì x sneak y sẽ lỡ hi . Các bạn có thể bù trừ trong trường hợp íc vần 2 và íc vần 3 đấy Thế khi đó cái độ phức tạp của mình nó sẽ là bao nhiêu nhỉ?"
   },
   {
     "chunk_id": "chunk_5463_5523",
@@ -909,7 +909,7 @@
     "end_sec": 5523,
     "start_label": "91:03",
     "end_label": "92:03",
-    "raw_text": "Tôi b precisely, có những chú ý thôi nhé. Thế là những cái cập 2,3 và 2,4 nó không trảm ảnh của thì tính xếp là x sneak y thì x sneak y sẽ lỡ hi наз. Các bạn có thể bù trừ trong trường hợp íc vần 2 và íc vần 3 đấy Thế khi đó cái độ phức tạp của mình nó sẽ là bao nhiêu nhỉ? Nó sẽ là o n lớp bò, đúng không? Ok, không phải là o n, nhưng dì em bò nếu các bạn dùng 2 vòng volume nhau Ok, rồi thì đây chính là cái bài đến cắp íc mũ y lớn y mũ íc nhé Hình như có để cốt thằng xào các bạn có thể xèo dưới Bài tiếp theo là bài giao của ba dạy số, nó yêu cầu mình cho mình 3 cái mạng abc tên sâu đò yêu cầu, mình là tìm dao của 3 cái giải số này, cái là các phần tự mà nó có mặt ở trong các 3 giải này, cho giữ tăng dần. Cái mảng này đã được sắc tế rồi nhá, nếu không có đáp ái như ra ch shave 1, thì thực chất ra là, thực chất ra là nó cũng như là dao của 2 mảng thôi, ok? Bây giờ dao của 3, dãy thì mình dùng 3 đến isca để chạy,"
+    "raw_text": "Tôi b precisely, có những chú ý thôi nhé. Thế là những cái cặp 2,3 và 2,4 nó không trảm ảnh của thì tính xếp là x < y thì x < y sẽ lỡ hi . Các bạn có thể bù trừ trong trường hợp xần 2 và xần 3 đấy Thế khi đó cái độ phức tạp của mình nó sẽ là bao nhiêu nhỉ? Thế thì là O(n log n), đúng không? Ok, không phải là O(n), nhưng mà log n nếu các bạn dùng 2 vòng for lồng nhau. Ok, rồi thì đây chính là cái bài đếm cặp x mũ y lớn hơn y mũ x nhé. Hình như có để code trên sao, các bạn có thể xem dưới. Bài tiếp theo là bài giao của 3 dãy số, nó yêu cầu mình cho mình 3 cái mảng a, b, c tên sau đó yêu cầu mình là tìm giao của 3 cái dãy số này, cái là các phần tử mà nó có mặt ở trong cả 3 dãy này, cho giữ tăng dần. Cái mảng này đã được sắp xếp rồi nhá, nếu không có đáp án như ra cho shave 1, thì thực chất ra là, thực chất ra là nó cũng như là giao của 2 mảng thôi, ok? Bây giờ giao của 3, dãy thì mình dùng 3 biến index để chạy"
   },
   {
     "chunk_id": "chunk_5506_5579",
@@ -917,7 +917,7 @@
     "end_sec": 5579,
     "start_label": "91:46",
     "end_label": "92:59",
-    "raw_text": "cho giữ tăng dần. Cái mảng này đã được sắc tế rồi nhá, nếu không có đáp ái như ra ch shave 1, thì thực chất ra là, thực chất ra là nó cũng như là dao của 2 mảng thôi, ok? Bây giờ dao của 3, dãy thì mình dùng 3 đến isca để chạy, cho 3 là hàn- để còn đúng là dao của 2 dãy thì mình dùng 2 cái đến isca và cái mảng này cốt nhanh nhá, tổng cắt, create, con own, create, and contain greek, command, you can choose from Fedexement, l Bangkok,"
+    "raw_text": "cho giữ tăng dần. Cái mảng này đã được sắp xếp rồi nhá, nếu không có đáp án như ra cho shave 1, thì thực chất ra là, thực chất ra là nó cũng như là giao của 2 mảng thôi, ok? Bây giờ giao của 3, dãy thì mình dùng 3 biến index để chạy, cho 3 là hẳn- để còn đúng là giao của 2 dãy thì mình dùng 2 cái biến index và cái mảng này code nhanh nhá, tổng cắt, create, con own, create, and contain greek, command, you can choose from Fedexement, l Bangkok,"
   },
   {
     "chunk_id": "chunk_5553_5615",
@@ -949,7 +949,7 @@
     "end_sec": 5748,
     "start_label": "94:47",
     "end_label": "95:48",
-    "raw_text": "list, script, lmpk, lmpk, script, text, script, lmpk. lmpk, mpk, address, address, address, address, address, y nhỏ hôn mờ, y nhỏ hôn mờ đúng không, còn là nhỏ hôn kê đúng không? Thì mình sẽ cho 3 thằng bằng nhau, cái tăng ai y thì y là ai là cái này hồi nhập trước Thì nó sẽ có 2 thằng là thằng 20 và thằng 80, nó sẽ thuộc cả 3 màng nha, ok? Không có gì cả. Nó y như là mình sắp tiếp 2 à, nó cũng như là da của 2 màng thôi Bài tiếp theo là bài sắp tiếp chẳng lẽ, mình thấy bài này cũng đối là hay"
+    "raw_text": "list, script, lmpk, lmpk, script, text, script, lmpk. lmpk, mpk, address, y nhỏ hôn mờ, y nhỏ hôn mờ đúng không, còn là nhỏ hôn kê đúng không? Thì mình sẽ cho 3 thằng bằng nhau, cái tăng ai y thì y là ai là cái này hồi nhập trước Thì nó sẽ có 2 thằng là thằng 20 và thằng 80, nó sẽ thuộc cả 3 màng nha, ok? Không có gì cả. Nó y như là mình sắp tiếp 2 à, nó cũng như là da của 2 màng thôi Bài tiếp theo là bài sắp tiếp chẳng lẽ, mình thấy bài này cũng đối là hay"
   },
   {
     "chunk_id": "chunk_5728_5790",
@@ -981,7 +981,7 @@
     "end_sec": 5895,
     "start_label": "97:14",
     "end_label": "98:15",
-    "raw_text": "旧. mustnw 아니야. lạc, lạy, chấm, B, b, then, ... đó, mình có các số chặninese và nguyên chặn, chấm, ... lạy, chấm, em. chấm, em, lạy, chấm, em. có thêm uết tơ của mình."
+    "raw_text": ". mustnw . lạc, lạy, chấm, B, b, then, ... đó, mình có các số chặninese và nguyên chặn, chấm, ... lạy, chấm, em. chấm, em, lạy, chấm, em. có thêm uết tơ của mình."
   },
   {
     "chunk_id": "chunk_5879_5945",
@@ -1093,7 +1093,7 @@
     "end_sec": 6536,
     "start_label": "107:42",
     "end_label": "108:56",
-    "raw_text": "O, int, int, 1, y, nhỏ, nhỏ, y, cậu cậu Và bạn kiểm tra là gì nha Cái ông đến ở thời điểm hiện tại này Ông sẽ phải xem cái EmTime, thế là thời gian làm thủ tục xong của ông thứ 1 là mấy giờ, đúng không? Thành ra là bây giờ cái entam của mình, nó sẽ bằng đến gì nhỉ? Đầu tiên entam của mình, nó sẽ bằng mắc của hai thằng, đấy chính là chính nó này Và cái thời gian đến làm thủ tục của cái ông hiện tại, đấy là ai chẳng có cộng với cái thời gian làm thủ tục của cái ông hiện tại là ai chẳng sẽ cừng Ok? Ví dụ như ông, cái ông thứ nhất làm xong, cái entam của ông thứ nhất là 4 nữa Cái ông thứ 2, mà đến lúc 2 giờ, nhưng mà thủ tục làm bất 5 giờ, thì khi đó cái người thứ 2 này làm xong lúc mấy giờ nhỉ, là lúc 4 cộng với 5 mà 9 Bởi vì là ông này đến là 2 giờ, nhưng mà cái ông, cái n tam của cái thằng thứ nhất, nó là tận 4, thì ông này đợi đến 4 như là được thủ tục đúng không? Thì đó cái thời gian xét thúc của mình là là 4 cộng với 5 mà 9 Ok, còn nếu mà ông này đến vào lúc enthang của ông thứ 1 là 4, ông thứ 2 này có thời gian bắt đầu là từ là 8 và có thời gian làm thủ tục là 5, thì khi đó nó cũng sẽ chọn cái mắc của hai thằng này, để là enthang và thằng ai chờ cốt, để nó cộng đến ai chờ cơn là bằng vừa ra"
+    "raw_text": "O, int, int, 1, y, nhỏ, nhỏ, y, cộng cộng. Và bạn kiểm tra là gì nha? Cái ông đến ở thời điểm hiện tại này. Ông sẽ phải xem cái endTime, thế là thời gian làm thủ tục xong của ông thứ nhất là mấy giờ, đúng không? Thành ra là bây giờ cái entTime của mình, nó sẽ bằng đến gì nhỉ? Đầu tiên endTime của mình, nó sẽ bằng max của hai thằng, đấy chính là chính nó này. Và cái thời gian đến làm thủ tục của cái ông hiện tại, đấy là arrival[i] cộng với cái thời gian làm thủ tục của cái ông hiện tại là execution[i] chẳng hạn sẽ dừng. Ok? Ví dụ như ông, cái ông thứ nhất làm xong, cái endTime của ông thứ nhất là 4 nữa. Cái ông thứ 2, mà đến lúc 2 giờ, nhưng mà thủ tục làm mất 5 giờ, thì khi đó cái người thứ 2 này làm xong lúc mấy giờ nhỉ, là lúc 4 cộng với 5 mà 9. Bởi vì là ông này đến là 2 giờ, nhưng mà cái ông, cái endTime của cái thằng thứ nhất, nó là tận 4, thì ông này đợi đến 4 như là được thủ tục đúng không? Thì đó cái thời gian kết thúc của mình là là 4 cộng với 5 mà 9. Ok, còn nếu mà ông này đến vào lúc endTime của ông thứ 1 là 4, ông thứ 2 này có thời gian bắt đầu là từ là 8 và có thời gian làm thủ tục là 5, thì khi đó nó cũng sẽ chọn cái max của hai thằng này, để là endTime và thằng arrival code, để nó cộng đến execution bằng vừa ra"
   },
   {
     "chunk_id": "chunk_6519_6581",
@@ -1101,7 +1101,7 @@
     "end_sec": 6581,
     "start_label": "108:39",
     "end_label": "109:41",
-    "raw_text": "Thì đó cái thời gian xét thúc của mình là là 4 cộng với 5 mà 9 Ok, còn nếu mà ông này đến vào lúc enthang của ông thứ 1 là 4, ông thứ 2 này có thời gian bắt đầu là từ là 8 và có thời gian làm thủ tục là 5, thì khi đó nó cũng sẽ chọn cái mắc của hai thằng này, để là enthang và thằng ai chờ cốt, để nó cộng đến ai chờ cơn là bằng vừa ra Ở thì đây chính là ý ác của cái câu lệnh này Ok, ở chính này thì bạn sẽ ao ra cái enthang này được Ở đây mình sẽ có copy kìa này 15 đúng không? Ok, rồi đây chính là cái cách làm cái bài này nhá 339 là bài cặp vào phần tử gần không nhất người ta sẽ cho mình cái mạng e gồm vào phần tử và yêu cầu mình hãy tìm cái cặp phần tử có tổng gần không, so với không nhất nếu mà có nhiều cặp có cùng tổng, thì mình sẽ lấy cặp đầu tiên nếu mà ở đây với nò là 10 mũ ba, các bạn có thể dùng vũ vô phỏt cũng được nhé dùng 2 vòng qua lòng nhọc cũng được, nổi lên đến 10, 11, 6, ta vẫn được thôi"
+    "raw_text": "Thì đó cái thời gian kết thúc của mình là là 4 cộng với 5 mà 9. Ok, còn nếu mà ông này đến vào lúc endTime của ông thứ 1 là 4, ông thứ 2 này có thời gian bắt đầu là từ là 8 và có thời gian làm thủ tục là 5, thì khi đó nó cũng sẽ chọn cái max của hai thằng này, để là endTime và thằng arrival code, để nó cộng đến execution bằng vừa ra. Ở thì đây chính là ý ác của cái câu lệnh này. Ok, ở chính này thì bạn sẽ cout ra cái endTime này được. Ở đây mình sẽ có copy kìa này 15 đúng không? Ok, rồi đây chính là cái cách làm cái bài này nhá. 339 là bài cặp phần tử gần 0 nhất, người ta sẽ cho mình cái mảng A gồm n phần tử và yêu cầu mình hãy tìm cái cặp phần tử có tổng gần 0, so với 0 nhất. Nếu mà có nhiều cặp có cùng tổng, thì mình sẽ lấy cặp đầu tiên. Nếu mà ở đây với n là 10 mũ 3, các bạn có thể dùng brute force cũng được nhé, dùng 2 vòng for lồng nhau cũng được, nổi lên đến 10, 11, 6, ta vẫn được thôi"
   },
   {
     "chunk_id": "chunk_6563_6625",

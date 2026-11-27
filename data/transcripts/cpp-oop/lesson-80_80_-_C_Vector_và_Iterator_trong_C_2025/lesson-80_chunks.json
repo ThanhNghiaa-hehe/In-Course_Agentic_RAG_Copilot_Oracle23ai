@@ -21,7 +21,7 @@
     "end_sec": 180,
     "start_label": "01:31",
     "end_label": "03:00",
-    "raw_text": "khi đó mình khai báo như này là mình có 1 vector dẫn, chưa có phần tử nào kẻ bây giờ các bạn muốn thêm vào thì mình sẽ dùng hàm phải dùng hàm có tên là pushback thì nó sẽ thêm thêm ích vào cuối vector, thằng này nó sẽ có độ phức tạp là o1 khá là nhanh pushback, các bạn em cứ pushback là nó thêm vào và nó mở rộng cái kích thước của vector đây lên Các bạn push back, push back, push back, push, push, push, ok, cho 3, cho 1, cho 2, cho 5, cho 4, cho 10 vào, đó Thì các bạn hình dung, ban đầu vét tư này của em nó rỗng, nó chưa có phần tử nào cả Bây giờ mình push back 3, tức là mình cho 3 vào cuối Push back 1 thì nó có 3 rồi, nó thêm 1 vào cuối Đây thêm 2 thì nó là 3, 1, 2 Dưới này nó thêm 5 vào thì nó thành 3, 1, 2, 5 . Merry Christmas and Happy Birthday to mọi người"
+    "raw_text": "khi đó mình khai báo như này là mình có 1 vector dẫn, chưa có phần tử nào kẻ bây giờ các bạn muốn thêm vào thì mình sẽ dùng hàm phải dùng hàm có tên là pushback thì nó sẽ thêm thêm ích vào cuối vector, thằng này nó sẽ có độ phức tạp là o1 khá là nhanh pushback, các bạn em cứ pushback là nó thêm vào và nó mở rộng cái kích thước của vector đây lên Các bạn push back, push, ok, cho 3, cho 1, cho 2, cho 5, cho 4, cho 10 vào, đó Thì các bạn hình dung, ban đầu vét tư này của em nó rỗng, nó chưa có phần tử nào cả Bây giờ mình push back 3, tức là mình cho 3 vào cuối Push back 1 thì nó có 3 rồi, nó thêm 1 vào cuối Đây thêm 2 thì nó là 3, 1, 2 Dưới này nó thêm 5 vào thì nó thành 3, 1, 2, 5 . Merry Christmas and Happy Birthday to mọi người"
   },
   {
     "chunk_id": "chunk_175_238",
@@ -29,7 +29,7 @@
     "end_sec": 238,
     "start_label": "02:55",
     "end_label": "03:58",
-    "raw_text": ". Merry Christmas and Happy Birthday to mọi người Thank for watching Don't forget to like and subscribe Duself or Emplace Back Emplace Back Thế còn ti nữa, thêm vào giữa, thêm vào đầu hay là, như thế nào thì anh sẽ hướng dẫn nó có hàm khác Còn push back, em place back là nó thêm vào cuối thôi"
+    "raw_text": "[Đoạn thao tác mã nguồn C++ trên màn hình]"
   },
   {
     "chunk_id": "chunk_223_285",
@@ -213,7 +213,7 @@
     "end_sec": 1261,
     "start_label": "20:00",
     "end_label": "21:01",
-    "raw_text": "Okay, nếu em có view link to do với phạm công bằng, các bạn học không nhanh xác đến tết đến nơi rồi Tháng trở bị hết tháng 9 rồi. 10-11-12 hết 2025 rồi. Lâm xài. Hopping này như biết lập trình trước cốt cường đối là ok nhưng mà nó hơi nhanh ẩu đoán. Quỷ lâm thiếu cái sử lý endl MT nhé. Quỷ lệ là quỷ lâm, tại sao lại pushback tt? tt này là cái số 1 hoặc là số 2 là cái loại thao tác nó cho mình còn thao tác 1 này nó sẽ cho em 1 số nữa thì trong cái if này em phải nhập số đấy đã chứ có nhìn cái input này không? đây này, nó cho mình số nè"
+    "raw_text": "Okay, nếu em có view link to do với phạm công bằng, các bạn học không nhanh xác đến tết đến nơi rồi Tháng trở bị hết tháng 9 rồi. 10-11-12 hết 2025 rồi. Lâm xài. Hopping này như biết lập trình trước code cường đối là ok nhưng mà nó hơi nhanh ẩu đoán. Quỷ lâm thiếu cái sử lý empty nhé. Quỷ lệ là quỷ lâm, tại sao lại push_back tt? tt này là cái số 1 hoặc là số 2 là cái loại thao tác nó cho mình còn thao tác 1 này nó sẽ cho em 1 số nữa thì trong cái if này em phải nhập số đấy đã chứ có nhìn cái input này không? đây này, nó cho mình số nè"
   },
   {
     "chunk_id": "chunk_1245_1308",
@@ -221,7 +221,7 @@
     "end_sec": 1308,
     "start_label": "20:45",
     "end_label": "21:48",
-    "raw_text": "tt này là cái số 1 hoặc là số 2 là cái loại thao tác nó cho mình còn thao tác 1 này nó sẽ cho em 1 số nữa thì trong cái íp này em phải nhập số đấy đã chứ có nhìn cái input này không? đây này, nó cho mình số nè thêm link này, quân thì vẫn bị đấy, của quân thì đây dùng ham pop back anh nhắc rồi ham pop back cái, mà cái vector lúc đây nó giống là nó sẽ gây lỗi này này Tại vì khi đó em đang cố truy cập vào cái vùng nhớ nó không có Thôi, em sẽ hướng dẫn cái bài số 1 này nhá Bạn nào mà chưa làm được thì bề tranh thủ cốt lại nhá Đầu tiên ấy, mình khai báo ra 1 cái vector giấm Sau đó mình nhập n là số thao tác họ cho mình Làm n vòng lập Mỗi vòng lập mình sẽ nhập cái thao tác đấy xem là thao tác 1 hay thao tác 2 Nếu thao tác là 1 thì là nó sẽ cho mình thêm 1 cái số nữa"
+    "raw_text": "tt này là cái số 1 hoặc là số 2 là cái loại thao tác nó cho mình còn thao tác 1 này nó sẽ cho em 1 số nữa thì trong cái if này em phải nhập số đấy đã chứ có nhìn cái input này không? đây này, nó cho mình số nè thêm link này, quân thì vẫn bị đấy, của quân thì đây dùng hàm pop_back anh nhắc rồi hàm pop_back cái, mà cái vector lúc đây nó giống là nó sẽ gây lỗi này này Tại vì khi đó em đang cố truy cập vào cái vùng nhớ nó không có Thôi, em sẽ hướng dẫn cái bài số 1 này nhá Bạn nào mà chưa làm được thì bề tranh thủ code lại nhá Đầu tiên ấy, mình khai báo ra 1 cái vector giấm Sau đó mình nhập n là số thao tác họ cho mình Làm n vòng lặp Mỗi vòng lặp mình sẽ nhập cái thao tác đấy xem là thao tác 1 hay thao tác 2 Nếu thao tác là 1 thì là nó sẽ cho mình thêm 1 cái số nữa"
   },
   {
     "chunk_id": "chunk_1292_1358",
@@ -229,7 +229,7 @@
     "end_sec": 1358,
     "start_label": "21:32",
     "end_label": "22:38",
-    "raw_text": "Sau đó mình nhập n là số thao tác họ cho mình Làm n vòng lập Mỗi vòng lập mình sẽ nhập cái thao tác đấy xem là thao tác 1 hay thao tác 2 Nếu thao tác là 1 thì là nó sẽ cho mình thêm 1 cái số nữa Mình nhập cái số đấy, sau đó ném nó vào nếu thao tác là 2 mình sẽ xóa cuối nhưng mình phải check là if not v.mt, tức là vector không rộng thì mình mới v.popback được, chứ đừng có popback ngay nó sẽ lỗi, bộ nhớ sau khi mà thực hiện sang 1 đoạt thao tác, nếu v.mt, tức là nó rộng, thì mọi em in ra là mt còn không thì mình sẽ tiến hành duyệt từng thằng 1 trong vector bcl ra thôi ok chưa? Đấy chính là cái bài thứ nhất nhé, luyện cho các bạn 2 cái hàm là pushback và pullback, hàm clear Bây giờ mình sẽ sang 1 cái rất là quan trọng đối với vector ấy, đấy chính là iterator Trong cái vector khi mà các bạn quản lý các phần tử thì mình có thể quản lý nó thông qua chỉ số là cái chính"
+    "raw_text": "Sau đó mình nhập n là số thao tác họ cho mình Làm n vòng lặp Mỗi vòng lặp mình sẽ nhập cái thao tác đấy xem là thao tác 1 hay thao tác 2 Nếu thao tác là 1 thì là nó sẽ cho mình thêm 1 cái số nữa Mình nhập cái số đấy, sau đó ném nó vào nếu thao tác là 2 mình sẽ xóa cuối nhưng mình phải check là if not v.empty, tức là vector không rỗng thì mình mới v.pop_back được, chứ đừng có pop_back ngay nó sẽ lỗi, bộ nhớ sau khi mà thực hiện sang 1 đoạn thao tác, nếu v.empty, tức là nó rỗng, thì mọi em in ra là empty còn không thì mình sẽ tiến hành duyệt từng thằng 1 trong vector cout ra thôi ok chưa? Đấy chính là cái bài thứ nhất nhé, luyện cho các bạn 2 cái hàm là push_back và pop_back, hàm clear Bây giờ mình sẽ sang 1 cái rất là quan trọng đối với vector ấy, đấy chính là iterator Trong cái vector khi mà các bạn quản lý các phần tử thì mình có thể quản lý nó thông qua chỉ số là cái chính"
   },
   {
     "chunk_id": "chunk_1342_1402",
@@ -309,7 +309,7 @@
     "end_sec": 1826,
     "start_label": "29:10",
     "end_label": "30:26",
-    "raw_text": "Tại vì mình để điều kiện khác v.end nên khi nó bằng v.end là nó dừng. Đây là cách mà các bạn duyệt qua vector của mình bằng iterator nhưng có một điều này mình thấy nhiều bạn không có nắm bắt được, ví dụ mình khai báo it này nhé đây này các bạn hình dung duyệt từ đầu đến cuối thì khai báo iterator là begin để cho nó trỏ vào thằng đầu tiên này không, cộng cộng, cộng cộng, cộng cộng, cộng cộng, bao giờ nó cộng cộng đến cái thằng end thì mình dừng đây, đây là mình khai báo it bằng v.end sau đó mình cho it trừ bằng 2 thì theo các bạn khi mà mình cout của *it thì nó sẽ bằng bao nhiêu? Mình khai báo vector<...>::iterator it bằng v.end, sau đó mình cho it trừ bằng 2 thì mình in *it nó bằng bao nhiêu? Bằng số 2 á, đó đúng không? v.end nó trỏ vào đâu? v.end là nó trỏ ô nhớ đằng sau thằng 7, nó đang ở ô nhớ đằng sau thằng 7 chỗ này nè, mình trừ bằng 2 nó nhảy 1 ô, 2 ô nó trỏ vào thằng không ý nhớ, đúng không?"
+    "raw_text": "Tại vì mình để điều kiện khác v.end nên khi nó bằng v.end là nó dừng. Đây là cách mà các bạn duyệt qua vector của mình bằng iterator nhưng có một điều này mình thấy nhiều bạn không có nắm bắt được, ví dụ mình khai báo it này nhé đây này các bạn hình dung duyệt từ đầu đến cuối thì khai báo iterator là begin để cho nó trỏ vào thằng đầu tiên này không, cộng, bao giờ nó cộng cộng đến cái thằng end thì mình dừng đây, đây là mình khai báo it bằng v.end sau đó mình cho it trừ bằng 2 thì theo các bạn khi mà mình cout của *it thì nó sẽ bằng bao nhiêu? Mình khai báo vector<...>::iterator it bằng v.end, sau đó mình cho it trừ bằng 2 thì mình in *it nó bằng bao nhiêu? Bằng số 2 á, đó đúng không? v.end nó trỏ vào đâu? v.end là nó trỏ ô nhớ đằng sau thằng 7, nó đang ở ô nhớ đằng sau thằng 7 chỗ này nè, mình trừ bằng 2 nó nhảy 1 ô, 2 ô nó trỏ vào thằng không ý nhớ, đúng không?"
   },
   {
     "chunk_id": "chunk_1808_1871",
@@ -325,7 +325,7 @@
     "end_sec": 1915,
     "start_label": "30:54",
     "end_label": "31:55",
-    "raw_text": "bởi vì nó thuộc reverse là iterator ngược bây giờ, r, begin, nó sẽ trỏ vào thằng cuối nên khi đó mặt *it sao của IT thì nó sẽ ra số 7 được chứ? thế thôi nhưng mà cái iterator này nó ngược đời tức là bình thường bọn em cộng cộng là nó sẽ dịch sang phải, trừ trừ là dịch sang trái và cộng bằng là dịch sang phải, trừ trừ là dịch sang trái đúng không? đấy là iterator thuận thôi, còn cái ông iterator này các bạn mà cộng cộng là nó dịch sang trái cộng cộng cộng là nó dịch sang thằng 2, là thằng không cộng cộng lần nữa là nó dịch sang thằng 2 cộng cộng thì nó dịch sang trái, còn trừ trừ thì nó mới lại dịch sang phải hình dung không nhỉ? tại vì nó là iterator ngược còn cái iterator lúc nãy của bạn là thuận thuận là nó giống như kiểu cái chiều từ trái qua phải còn thằng iterator reverse iterator này nó ngược lại nó hoạt động theo kiểu từ phải qua trái nên nó sẽ nhảy sang thằng không nè"
+    "raw_text": "bởi vì nó thuộc reverse là iterator ngược bây giờ, r, begin, nó sẽ trỏ vào thằng cuối nên khi đó mặt *it sao của IT thì nó sẽ ra số 7 được chứ? thế thôi nhưng mà cái iterator này nó ngược đời tức là bình thường bọn em cộng cộng là nó sẽ dịch sang phải, trừ trừ là dịch sang trái và cộng bằng là dịch sang phải, trừ trừ là dịch sang trái đúng không? đấy là iterator thuận thôi, còn cái ông iterator này các bạn mà cộng cộng là nó dịch sang trái cộng là nó dịch sang thằng 2, là thằng không cộng cộng lần nữa là nó dịch sang thằng 2 cộng cộng thì nó dịch sang trái, còn trừ trừ thì nó mới lại dịch sang phải hình dung không nhỉ? tại vì nó là iterator ngược còn cái iterator lúc nãy của bạn là thuận thuận là nó giống như kiểu cái chiều từ trái qua phải còn thằng iterator reverse iterator này nó ngược lại nó hoạt động theo kiểu từ phải qua trái nên nó sẽ nhảy sang thằng không nè"
   },
   {
     "chunk_id": "chunk_1900_1963",
@@ -341,7 +341,7 @@
     "end_sec": 1999,
     "start_label": "32:17",
     "end_label": "33:19",
-    "raw_text": "Cao đó mình cộng cộngridt koń trbang kvc, ra Đấy, iterator này viết là nó rất hay bị sai chính tẻ, nên là các bạn phải cố gắng luyện tập một chút, viết nhiều nó quen thôi, chứ các bạn học vector, các bạn không viết nó bao giờ, các bạn viết là các bạn không nhớ, không nhớ nó viết như thế nào, nhá Nó có 4 thành iterator cần phải nhớ, với lại cái lý thuyết này nữa thôi, là các bạn sử dụng iterator thành thạo Các bạn nào hỏi gì về cái iterator này không? iterator"
+    "raw_text": "Cao đó mình cộng cộngridt kon trbang kvc, ra Đấy, iterator này viết là nó rất hay bị sai chính tẻ, nên là các bạn phải cố gắng luyện tập một chút, viết nhiều nó quen thôi, chứ các bạn học vector, các bạn không viết nó bao giờ, các bạn viết là các bạn không nhớ, không nhớ nó viết như thế nào, nhá Nó có 4 thành iterator cần phải nhớ, với lại cái lý thuyết này nữa thôi, là các bạn sử dụng iterator thành thạo Các bạn nào hỏi gì về cái iterator này không? iterator"
   },
   {
     "chunk_id": "chunk_1976_2042",
@@ -405,7 +405,7 @@
     "end_sec": 2367,
     "start_label": "38:03",
     "end_label": "39:27",
-    "raw_text": "Đấy, thế thôi Ví dụ như cái vector như kia đúng không? Mình sẽ cho v,insert, v,begin, cộng 4, 1.000 Thì các bạn xem cái chỉ số 4 của các bạn đang là thầm 1 này đúng không? Bây giờ các bạn trèn thầm 1.000 vào thì nó sẽ trèn thầm 1.000 vào trước Vector.it được có cho d Senhor V comments C accomplice membrand 146 81012 13 thay đại trỉ số 12, Schены hoiatricm đồn centigrade, tr loosely, tr"
+    "raw_text": "Đấy, thế thôi Ví dụ như cái vector như kia đúng không? Mình sẽ cho v,insert, v,begin, cộng 4, 1.000 Thì các bạn xem cái chỉ số 4 của các bạn đang là thầm 1 này đúng không? Bây giờ các bạn trèn thầm 1.000 vào thì nó sẽ trèn thầm 1.000 vào trước Vector.it được có cho d Senhor V comments C accomplice membrand 146 81012 13 thay đại trỉ số 12, Sch hoiatricm đồn centigrade, tr loosely, tr"
   },
   {
     "chunk_id": "chunk_2342_2410",
@@ -413,7 +413,7 @@
     "end_sec": 2410,
     "start_label": "39:02",
     "end_label": "40:10",
-    "raw_text": "thay đại trỉ số 12, Schены hoiatricm đồn centigrade, tr loosely, tr Mình muốn xóa nó đi, thì em không thể v.eray 9 được, mà em phải xem nó nằm ở chỉ số mấy. Thằng 9 này nó nằm ở chỉ số 3, nên mình phải xóa là v.eray, v.begin3, tức là mình phải chuyển vào iterator chỏ đến cái chỉ số của phần tử mà mình muốn xóa để mình xóa đi. Nên là phải có kiến thức về iterator thì mình dùng mấy cái hạm này được, được chưa? Thì nó đã xóa đi cho các bạn cái số 9 rồi. Hàm Eray và Insert Ngoài ra sẽ có một vài hàm nữa, ví dụ như hàm outside để em có thể gán các phần tửa trong vector V của mình thành 1 giá trị"
+    "raw_text": "thay đại trỉ số 12, Sch hoiatricm đồn centigrade, tr loosely, tr Mình muốn xóa nó đi, thì em không thể v.eray 9 được, mà em phải xem nó nằm ở chỉ số mấy. Thằng 9 này nó nằm ở chỉ số 3, nên mình phải xóa là v.eray, v.begin3, tức là mình phải chuyển vào iterator chỏ đến cái chỉ số của phần tử mà mình muốn xóa để mình xóa đi. Nên là phải có kiến thức về iterator thì mình dùng mấy cái hạm này được, được chưa? Thì nó đã xóa đi cho các bạn cái số 9 rồi. Hàm Eray và Insert Ngoài ra sẽ có một vài hàm nữa, ví dụ như hàm outside để em có thể gán các phần tửa trong vector V của mình thành 1 giá trị"
   },
   {
     "chunk_id": "chunk_2394_2459",
