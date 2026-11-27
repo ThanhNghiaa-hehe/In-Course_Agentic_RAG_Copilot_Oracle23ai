@@ -10,6 +10,7 @@ from qdrant_client import AsyncQdrantClient
 from qdrant_client.http import models
 
 from app.config import settings
+from app.services.oracle_db import get_oracle_vector_client
 from app.services.qdrant import get_async_qdrant_client
 from app.services.embedding import EmbeddingService, get_embedding_service
 
@@ -337,8 +338,12 @@ class RetrievalService:
                 logger.warning(f"[RetrievalService] Không thể đọc compiler diagnostics manifest ({cd_err}).")
 
     @property
-    def client(self) -> AsyncQdrantClient:
-        return self._client or get_async_qdrant_client()
+    def client(self) -> Any:
+        if self._client is not None:
+            return self._client
+        if settings.VECTOR_DB_BACKEND == "oracle":
+            return get_oracle_vector_client()
+        return get_async_qdrant_client()
 
     def bridge_compiler_error_semantics(self, query_text: str) -> Tuple[str, bool]:
         """

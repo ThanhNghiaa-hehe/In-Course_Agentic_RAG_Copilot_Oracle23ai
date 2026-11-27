@@ -8,6 +8,7 @@ class ChatRequest(BaseModel):
     lesson_seq: int = Field(..., ge=1, description="Thứ tự bài học hiện tại (dùng để pre-filter)")
     current_video_sec: Optional[int] = Field(default=None, ge=0, description="Mốc thời gian hiện tại của video trên player")
     session_id: Optional[str] = Field(default=None, description="Mã phiên hội thoại đa lượt của học viên (LangGraph thread_id)")
+    student_id: Optional[str] = Field(default="anonymous", description="Mã sinh viên phục vụ lưu nhật ký vào Oracle 23ai CHAT_QUERIES")
 
 
 class SuggestedTimestamp(BaseModel):

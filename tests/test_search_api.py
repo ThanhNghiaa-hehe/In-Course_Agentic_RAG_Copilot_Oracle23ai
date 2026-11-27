@@ -15,14 +15,19 @@ def client():
 def test_health_check_endpoint(client):
     """
     Kiểm tra endpoint /health:
-    Xác nhận dịch vụ FastAPI, mô hình Embedding và kết nối Qdrant đều ở trạng thái healthy.
+    Xác nhận dịch vụ FastAPI, mô hình Embedding và kết nối Vector DB đều ở trạng thái healthy.
     """
     response = client.get("/health")
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "healthy"
-    assert data["qdrant"]["collection_exists"] is True
-    assert data["qdrant"]["target_collection"] == "In-Course_Agentic_RAG_Copilot"
+    if data.get("backend") == "oracle23ai":
+        assert data["oracle"]["status"] == "healthy"
+        assert data["oracle"]["total_chunks"] > 0
+        assert data["oracle"]["vector_index_status"] == "VALID"
+    else:
+        assert data["qdrant"]["collection_exists"] is True
+        assert data["qdrant"]["target_collection"] == "In-Course_Agentic_RAG_Copilot"
 
 
 def test_search_endpoint_valid_cpp_query(client):

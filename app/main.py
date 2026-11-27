@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pathlib import Path
 from fastapi.responses import FileResponse, HTMLResponse
 from app.config import settings
+from app.services.oracle_db import get_oracle_pool, close_oracle_pool, check_oracle_health
 from app.services.qdrant import get_async_qdrant_client, close_async_qdrant_client, check_qdrant_health
 from app.services.embedding import get_embedding_service
 from app.api import api_v1_router
@@ -15,8 +16,8 @@ async def lifespan(app: FastAPI):
     """
     Quản lý vòng đời ứng dụng chuẩn Enterprise:
     1. Startup: Nạp Dual Embedding Model (E5 + BM25) vào RAM 1 lần duy nhất và warmup ONNX.
-    2. Startup: Khởi tạo Connection Pool tới Qdrant Cloud.
-    3. Shutdown: Đóng kết nối Qdrant Client an toàn, giải phóng tài nguyên.
+    2. Startup: Khởi tạo Connection Pool tới Vector DB (Oracle 23ai / Qdrant).
+    3. Shutdown: Đóng kết nối DB an toàn, giải phóng tài nguyên.
     """
     # 1. Nạp và Warmup Embedding Models
     embed_service = get_embedding_service()
@@ -26,13 +27,19 @@ async def lifespan(app: FastAPI):
     from app.agent.router import get_intent_router
     get_intent_router().warmup()
 
-    # 3. Khởi tạo Qdrant Client pool
-    get_async_qdrant_client()
+    # 3. Khởi tạo Vector DB Connection Pool
+    if settings.VECTOR_DB_BACKEND == "oracle":
+        get_oracle_pool()
+    else:
+        get_async_qdrant_client()
 
     yield
 
-    # 3. Cleanup khi server tắt
-    await close_async_qdrant_client()
+    # 4. Cleanup khi server tắt
+    if settings.VECTOR_DB_BACKEND == "oracle":
+        await close_oracle_pool()
+    else:
+        await close_async_qdrant_client()
 
 
 app = FastAPI(
@@ -58,10 +65,23 @@ app.include_router(api_v1_router)
 
 @app.get("/health")
 async def health_check():
+    if settings.VECTOR_DB_BACKEND == "oracle":
+        oracle_status = await check_oracle_health()
+        return {
+            "status": "healthy" if oracle_status.get("status") == "healthy" else "degraded",
+            "app_env": settings.APP_ENV,
+            "backend": "oracle23ai",
+            "oracle": oracle_status,
+            "models": {
+                "dense": settings.EMBEDDING_MODEL_NAME,
+                "reranker": settings.RERANKER_MODEL_NAME
+            }
+        }
     qdrant_status = await check_qdrant_health()
     return {
         "status": "healthy" if qdrant_status.get("status") == "healthy" else "degraded",
         "app_env": settings.APP_ENV,
+        "backend": "qdrant",
         "qdrant": qdrant_status,
         "models": {
             "dense": settings.EMBEDDING_MODEL_NAME,

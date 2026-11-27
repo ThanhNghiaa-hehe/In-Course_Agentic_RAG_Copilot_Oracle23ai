@@ -1,15 +1,15 @@
 services:
-  qdrant:
-    image: qdrant/qdrant:v1.9.7
-    container_name: copilot_qdrant
+  oracle23ai:
+    image: container-registry.oracle.com/database/free:latest
+    container_name: oracle23ai
     restart: unless-stopped
     ports:
-      - "6333:6333" # REST API & Web Dashboard
-      - "6334:6334" # gRPC
-    volumes:
-      - ./qdrant_data:/qdrant/storage
+      - "1521:1521"
+      - "5500:5500"
     environment:
-      - QDRANT__SERVICE__ENABLE_CORS=true
+      - ORACLE_PWD=${ORACLE_PASSWORD:-Oracle123}
+    volumes:
+      - ./oracle_data:/opt/oracle/oradata
 
   redis:
     image: redis:7-alpine

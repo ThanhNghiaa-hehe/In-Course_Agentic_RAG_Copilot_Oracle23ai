@@ -19,7 +19,17 @@ class Settings(BaseSettings):
     OPENAI_API_KEY: Optional[str] = "ollama"
     ANTHROPIC_API_KEY: Optional[str] = None
 
-    # Qdrant
+    # Vector DB Backend ("oracle" | "qdrant")
+    VECTOR_DB_BACKEND: str = "oracle"
+
+    # Oracle Database 23ai AI Vector Search
+    ORACLE_USER: str = "system"
+    ORACLE_PASSWORD: str = "Oracle123"
+    ORACLE_DSN: str = "127.0.0.1:1521/FREEPDB1"
+    ORACLE_POOL_MIN: int = 2
+    ORACLE_POOL_MAX: int = 10
+
+    # Qdrant (Legacy Fallback)
     QDRANT_URL: str = "http://localhost:6333"
     QDRANT_API_KEY: Optional[str] = None
     QDRANT_COLLECTION_NAME: str = "In-Course_Agentic_RAG_Copilot"

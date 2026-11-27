@@ -12,6 +12,7 @@ from openai import AsyncOpenAI
 from app.config import settings
 from app.services.curriculum import get_curriculum_service, CurriculumService
 from app.services.chat_graph import get_chat_graph, commit_assistant_turn, reset_session_state
+from app.services.oracle_db import log_chat_interaction_oracle
 from app.agent.router import get_intent_router
 from app.agent.guardrails import (
     extract_prose_outside_code_and_footer,
@@ -2202,6 +2203,16 @@ class ChatService:
                     current_lesson_seq=request.lesson_seq,
                     last_course_query=final_state.get("last_course_query")
                 )
+                if settings.VECTOR_DB_BACKEND == "oracle":
+                    target_sec = suggested_ts[0].sec if suggested_ts else None
+                    await log_chat_interaction_oracle(
+                        student_id=request.student_id or "anonymous",
+                        course_id=request.course_id,
+                        lesson_id=f"lesson-{request.lesson_seq:02d}",
+                        user_prompt=clean_prompt,
+                        ai_response=history_assistant_response,
+                        target_video_sec=target_sec,
+                    )
 
         except Exception as e:
             logger.error(f"[ChatService] Lỗi kết nối LLM Server ({settings.LLM_BASE_URL}): {str(e)}")

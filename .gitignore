@@ -32,6 +32,7 @@ ENV/
 
 # Database & Persistent Data
 qdrant_data/
+oracle_data/
 redis_data/
 *.sqlite3
 *.db
