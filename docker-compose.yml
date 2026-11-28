@@ -9,7 +9,7 @@ services:
     environment:
       - ORACLE_PWD=${ORACLE_PASSWORD:-Oracle123}
     volumes:
-      - ./oracle_data:/opt/oracle/oradata
+      - oracle-data:/opt/oracle/oradata
 
   redis:
     image: redis:7-alpine
@@ -19,3 +19,7 @@ services:
       - "6379:6379"
     volumes:
       - ./redis_data:/data
+
+volumes:
+  oracle-data:
+    external: true
