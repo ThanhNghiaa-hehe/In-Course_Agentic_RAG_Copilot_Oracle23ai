@@ -36,3 +36,15 @@
   - Keep AST-guided offline transcript canonicalization (`scripts/canonicalize_transcripts_ast.py`) clean so Whisper phonetic typos (e.g., `"mạng"` vs `"mảng"`) do not leak into 7B grounded answers, and monitor Socratic ending `?` adherence in live E2E runs (`M2` live check caught missing `?` on Turns 1 & 3).
 - **Full-Matrix E2E Regression Discipline:**
   - Always verify both real `router_node` behavior and live multi-turn E2E variation matrices (`scripts/e2e_matrix_harness.py --suite all`, plus `--routing-only` for fast routing sweeps), and report exact pass/fail turn metrics rather than claiming blanket passes.
+
+## 6. Oracle 23ai Runtime, Clone Parity & Answer-Quality Audit Invariants (2026-11-28)
+- **Clone Model & Dependency Parity:**
+  - Because `data/models/` is gitignored, verify that `mdeberta-v3-xnli-ft`, `jina-reranker-v2-int8`, and `qwen25-coder-7b-socratic-lora` are all present in any cloned workspace before trusting router/NLI pytest outcomes (missing `mdeberta-v3-xnli-ft` silently falls back to un-finetuned HuggingFace weights).
+  - Keep `.venv` aligned with `torch==2.5.1+cu121` and `onnxruntime-gpu==1.23.2` using compatible pins (`huggingface-hub==0.36.2`, `transformers==4.57.6`, `tokenizers==0.22.2`, `datasets==3.6.0`, `sentence-transformers==4.1.0`); avoid upgrading `transformers>=5.20` (requires `torch>=2.6`).
+  - On PowerShell 5.1, chain commands with `; if ($LASTEXITCODE -eq 0) { ... }` (never `&&`). When `uvicorn` is stopped, run `pytest` on default GPU instead of `CUDA_VISIBLE_DEVICES=-1` (which forces `threads=1` and stalls `TestClient` lifespan warmup).
+- **Sequential VRAM/RAM Discipline for Benchmarks:**
+  - Always run `uvicorn` + `e2e_matrix_harness.py --suite all --base-url ...` **first**, terminate `uvicorn` and confirm port `8000` has no `LISTENING` socket, and **only then** launch `run_multiturn_benchmark.py`.
+- **Direct Cross-Store Verification (Zero Speculation):**
+  - Never guess that two vector stores have stale/diverged payloads from a single-query difference; run a direct ID-aligned sample comparison (`Local == Oracle == Qdrant`) before attributing differences to data vs retrieval mode (Dense-only vs Hybrid BM25).
+- **Full-Text Answer Audit Beyond `TelemetryCritic`:**
+  - `TelemetryCritic` (`90–100/100`) only audits structural invariants (`?`, zero `#include`+`int main()`, timestamp whitelist, latency). Always inspect full `response_text` across `logs/playground_debug/` sessions to catch LLM domain inaccuracies, LoRA meta-prompt leakage, or polysemous/short follow-up topic drift.

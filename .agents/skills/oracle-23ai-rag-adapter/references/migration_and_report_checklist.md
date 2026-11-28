@@ -36,3 +36,22 @@ Theo yêu cầu đề cương `Nganh HTTT_ CNPM DBMS_25_De_Tai_Do_An_Cuoi_Ky.pdf
 * **Cỡ chữ & Màu sắc:** 100% chữ & sơ đồ màu đen `#000000`; `Heading 1` `15pt` Đậm căn giữa; `Heading 2` `14pt` Đậm; `Heading 3` `13pt` Đậm Nghiêng; Nội dung `Times New Roman 13pt`, giãn dòng `1.5`, thụt đầu dòng `1.27 cm`, gạch đầu dòng `– `.
 * **Bảng biểu & Khung Code:** Hàng tiêu đề tô `#D9D9D9` (`13pt` Đậm căn giữa); Bảng Đặc tả Use Case đặt hàng `UseCase ID | UC0x` làm hàng đầu tiên tô `#D9D9D9`; Khung code nền `#F2F2F2`, `Consolas 10pt`, viền đen.
 * **Sơ đồ UML/ERD/Kiến trúc:** Xuất 300 DPI nền trắng nét đen (không màu mè, không nền tối AI slop); kiểm tra cuối cùng bằng `validate_docx.py` và Microsoft Word COM (`TablesOfContents.Update()`, `Fields.Update()`).
+
+---
+
+## 4. Kinh Nghiệm Vận Hành Thực Tế & Bảng Số Đo Đối Chiếu (`2026-11-28`)
+
+### 4.1. Quy tắc kỹ thuật đã kiểm chứng trên Oracle Database 23ai Free
+* **Volume & Container:** Container `oracle23ai` sử dụng Docker external named volume `oracle-data` (đã ghim trong `docker-compose.yml`). Chỉ dùng `docker start/stop oracle23ai`, **không** `docker compose down -v` hoặc recreate mất dữ liệu.
+* **CLOB & ETL Đồng bộ:** Luôn đặt `oracledb.defaults.fetch_lobs = False` trong `get_oracle_pool()`. Khi nguồn transcript thay đổi, chạy `python scripts/migrate_to_oracle.py --sync-changed` (chuẩn hóa NFC + `MERGE INTO`, chỉ drop/rebuild `idx_lesson_chunks_vector` khi số chunk đổi `>= 500`).
+* **Đo `EXPLAIN PLAN` Trước/Sau HNSW:** Trong Python, mở kết nối riêng `stmtcachesize=0` với `TO_VECTOR(:qvec, 1024, FLOAT32)` để tránh lỗi `ORA-00900` do statement cache bị invalidate ngay sau `DROP INDEX`. Luôn tái tạo `idx_lesson_chunks_vector` trong khối `finally:` và xác nhận `status = 'VALID'`.
+* **Trigger Anti-Spam & Playground UI:** `playground.html` đã tích hợp dropdown chọn sinh viên (`#oracle-student-select`, mặc định `23DH112252`) và modal **Lịch sử Oracle** (`GET /api/v1/chat/history` + nút tua video *Zero Auto-Seek*). Khi demo lưu lịch sử liên tiếp, gửi câu cách nhau `> 3 giây` để không kích hoạt `ORA-20001`.
+* **Quyết định Kiến trúc RRF:** Giữ RRF đa phương thức (`video_transcript` + `code_ast`) trong `app/services/oracle_db.py` kết hợp Jina Reranker v2 INT8; **không** thêm Oracle Text Hybrid trước Demo 30/11 vì bản Dense-only đã đạt sát Qdrant (`-0.5%` CRAG), tránh rủi ro tokenizer ký tự C++ (`++`, `<<`, `>>`, `&`).
+
+### 4.2. Số đo thực nghiệm xác nhận (`2026-11-28`, `6,451` chunks, `83` bài học)
+* **`TC01`–`TC05` (`scripts/verify_oracle_tc01_tc05.py`):** **5/5 PASS**. Toàn kho `6,451` chunks chuyển từ `TABLE ACCESS FULL` (Cost `6922 (1)`, **`50.54 ms`**) → `VECTOR INDEX HNSW SCAN IN-FILTER` (Cost `5755 (1)`, **`12.43 ms`**, nhanh hơn **`4.07x`**); truy vấn pre-filter `seq <= 6` (`312` chunks) chuyển Cost `304 (1)` → `288 (1)` (`VECTOR INDEX HNSW SCAN PRE-FILTER`).
+* **Pytest (`tests/`):** **`162/163 PASSED`** (`6/6` `test_oracle_23ai_migration.py` PASS; `1` ca biên `test_intent_router_out_of_scope` `"dự báo thời tiết hôm nay"` trùng khớp với bản gốc `v-qdrant-baseline`).
+* **Stage 11 Golden 200 (Oracle 23ai vs Qdrant Cloud):** Router `94.0%` vs `94.0%` | CRAG `91.0%` vs `91.5%` | Timestamp Safety `91.5%` vs `91.5%` | Avg Latency **`1070.4 ms`** vs `1256.6 ms` (nhanh hơn `186.2 ms`).
+* **Multi-Turn 50 Sessions / 222 Turns (`--mode retrieval`):** Intent `97.30%` | Retrieval **`94.59%`** (Qdrant `92.79%`) | ARR `96.81%` | SRP `100.00%` | Strict WHR **`63.51%`** (Qdrant `53.15%`) | Mean `3794.16 ms` (Qdrant `860.56 ms`).
+* **Live E2E Matrix `--suite all` (`13 suites / 66 turns`, Kaggle `socratic-lora`):** **`10/13 suites PASS`**, **`63/66 turns PASS (95.5%)`** (Qdrant `62/66` — `93.9%`), Critic Health `90–97/100`, Socratic `100.0%`.
+* **Replay 4 phiên Playground thực tế (`17` lượt):** Oracle `92–100/100` vs Qdrant `83–100/100`, `100%` trùng `intent` và `Socratic`.
