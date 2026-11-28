@@ -3,6 +3,7 @@ import array
 import json
 import re
 import sys
+import unicodedata
 import uuid
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -52,7 +53,7 @@ def collect_video_chunks() -> List[Dict[str, Any]]:
 
             chunks = json.loads(chunk_file.read_text(encoding="utf-8"))
             for c in chunks:
-                raw_text = (c.get("raw_text") or "").strip()
+                raw_text = unicodedata.normalize("NFC", (c.get("raw_text") or "").strip())
                 if not raw_text:
                     continue
                 start_sec = int(c.get("start_sec", 0) or 0)
@@ -83,7 +84,7 @@ def collect_video_chunks() -> List[Dict[str, Any]]:
                         "end_line": None,
                         "context_code": None,
                         "approx_video_sec": None,
-                        "embed_input": f"passage: {raw_text}",
+                        "embed_input": unicodedata.normalize("NFC", f"passage: {raw_text}"),
                     }
                 )
     return records
@@ -113,8 +114,8 @@ def collect_code_ast_chunks(video_bindings: Dict[str, int]) -> List[Dict[str, An
 
             rel_path = str(cpp_file.resolve().relative_to(PROJECT_ROOT.resolve())).replace("\\", "/")
             for c in ast_chunks:
-                raw_text = (c.get("raw_text") or "").strip()
-                context_code = (c.get("context_code") or raw_text).strip()
+                raw_text = unicodedata.normalize("NFC", (c.get("raw_text") or "").strip())
+                context_code = unicodedata.normalize("NFC", (c.get("context_code") or raw_text).strip())
                 if not context_code:
                     continue
                 code_scope = c.get("code_scope") or "unknown_scope"
@@ -149,7 +150,7 @@ def collect_code_ast_chunks(video_bindings: Dict[str, int]) -> List[Dict[str, An
                         "end_line": int(c.get("end_line") or 0),
                         "context_code": context_code,
                         "approx_video_sec": int(approx_sec) if approx_sec is not None else None,
-                        "embed_input": f"passage: Ngôn ngữ C++ ({code_scope}):\n{context_code}",
+                        "embed_input": unicodedata.normalize("NFC", f"passage: Ngôn ngữ C++ ({code_scope}):\n{context_code}"),
                     }
                 )
     return records
@@ -159,11 +160,14 @@ def upsert_records_to_oracle(
     records: List[Dict[str, Any]],
     batch_size: int = 64,
     skip_existing: bool = True,
+    sync_changed: bool = True,
+    force: bool = False,
 ) -> None:
     if not records:
         print("[OracleMigrate] Không có chunk nào để nạp.")
         return
 
+    oracledb.defaults.fetch_lobs = False
     conn = oracledb.connect(
         user=settings.ORACLE_USER,
         password=settings.ORACLE_PASSWORD,
@@ -171,7 +175,38 @@ def upsert_records_to_oracle(
     )
     cur = conn.cursor()
 
-    if skip_existing:
+    use_merge = force or sync_changed or not skip_existing
+    if force:
+        print(f"[OracleMigrate] Chế độ --force: re-embed & MERGE INTO toàn bộ {len(records)} chunks.")
+    elif sync_changed:
+        cur.execute("SELECT chunk_id, raw_text FROM LESSON_CHUNKS WHERE embedding IS NOT NULL")
+        existing_texts = {
+            row[0]: unicodedata.normalize("NFC", (row[1] or "").strip())
+            for row in cur.fetchall()
+        }
+        if existing_texts:
+            before = len(records)
+            changed_or_new: List[Dict[str, Any]] = []
+            new_cnt = 0
+            changed_cnt = 0
+            for r in records:
+                cid = r["chunk_id"]
+                if cid not in existing_texts:
+                    changed_or_new.append(r)
+                    new_cnt += 1
+                elif existing_texts[cid] != r["raw_text"]:
+                    changed_or_new.append(r)
+                    changed_cnt += 1
+            records = changed_or_new
+            print(
+                f"[OracleMigrate] --sync-changed: bỏ qua {before - len(records)} chunks không đổi; "
+                f"cần nạp {new_cnt} mới + {changed_cnt} thay đổi = {len(records)} chunks."
+            )
+            if not records:
+                cur.close()
+                conn.close()
+                return
+    elif skip_existing:
         cur.execute("SELECT chunk_id FROM LESSON_CHUNKS WHERE embedding IS NOT NULL")
         existing_ids = {row[0] for row in cur.fetchall()}
         if existing_ids:
@@ -253,15 +288,16 @@ def upsert_records_to_oracle(
 
     dropped_vector_idx = False
     try:
-        # Tạm gỡ HNSW Vector Index khi nạp lô lớn để tránh rebuild đồ thị mỗi batch
-        try:
-            cur.execute("DROP INDEX idx_lesson_chunks_vector")
-            dropped_vector_idx = True
-            print("[OracleMigrate] Đã tạm gỡ idx_lesson_chunks_vector để tăng tốc bulk insert.")
-        except Exception:
-            pass
+        # Chỉ tạm gỡ HNSW Vector Index khi nạp lô lớn (>= 500 chunks)
+        if len(records) >= 500:
+            try:
+                cur.execute("DROP INDEX idx_lesson_chunks_vector")
+                dropped_vector_idx = True
+                print("[OracleMigrate] Đã tạm gỡ idx_lesson_chunks_vector để tăng tốc bulk upsert.")
+            except Exception:
+                pass
 
-        with tqdm(total=len(records), desc=">> Embed & INSERT Oracle 23ai", unit="chunk") as pbar:
+        with tqdm(total=len(records), desc=">> Embed & MERGE Oracle 23ai", unit="chunk") as pbar:
             for start_idx in range(0, len(records), batch_size):
                 batch = records[start_idx : start_idx + batch_size]
                 inputs = [r["embed_input"] for r in batch]
@@ -298,7 +334,7 @@ def upsert_records_to_oracle(
                     context_code=oracledb.DB_TYPE_CLOB,
                     embedding=oracledb.DB_TYPE_VECTOR,
                 )
-                cur.executemany(sql_insert if skip_existing else sql_merge, batch_rows)
+                cur.executemany(sql_merge if use_merge else sql_insert, batch_rows)
                 conn.commit()
                 pbar.update(len(batch))
     finally:
@@ -321,6 +357,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Di trú toàn bộ Transcript & Code AST vào Oracle Database 23ai.")
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--limit", type=int, default=None, help="Giới hạn số chunks để test nhanh")
+    parser.add_argument(
+        "--sync-changed",
+        action="store_true",
+        default=True,
+        help="Chỉ embed và MERGE INTO các chunk mới hoặc có raw_text thay đổi (NFC).",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        default=False,
+        help="Re-embed và MERGE INTO toàn bộ chunks bất kể đã tồn tại.",
+    )
     args = parser.parse_args()
 
     bindings = load_video_bindings()
@@ -336,7 +384,13 @@ def main() -> None:
         all_records = all_records[: args.limit]
         print(f"[OracleMigrate] Áp dụng --limit={args.limit} -> {len(all_records)} chunks.")
 
-    upsert_records_to_oracle(all_records, batch_size=args.batch_size)
+    upsert_records_to_oracle(
+        all_records,
+        batch_size=args.batch_size,
+        skip_existing=not args.force,
+        sync_changed=args.sync_changed,
+        force=args.force,
+    )
     print("\n=== HOÀN TẤT NẠP DỮ LIỆU VECTOR VÀO ORACLE DATABASE 23AI ===")
 
 

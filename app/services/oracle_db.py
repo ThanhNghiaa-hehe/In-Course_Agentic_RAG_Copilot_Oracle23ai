@@ -24,6 +24,7 @@ def get_oracle_pool() -> oracledb.ConnectionPool:
         logger.info(
             f"[OracleService] Khởi tạo ConnectionPool kết nối tới: {settings.ORACLE_DSN}"
         )
+        oracledb.defaults.fetch_lobs = False
         _oracle_pool = oracledb.create_pool(
             user=settings.ORACLE_USER,
             password=settings.ORACLE_PASSWORD,
