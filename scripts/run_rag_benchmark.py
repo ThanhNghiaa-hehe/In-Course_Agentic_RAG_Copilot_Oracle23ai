@@ -33,6 +33,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from app.agent.router import get_intent_router
 from app.services.retrieval import RetrievalService
 from app.services.embedding import get_embedding_service
+from app.services.oracle_db import get_oracle_vector_client, close_oracle_pool
 from app.services.qdrant import get_async_qdrant_client, close_async_qdrant_client
 from app.config import settings
 
@@ -134,13 +135,17 @@ async def run_benchmark(dataset_path: Path):
     print(f"[INFO] Đã nạp thành công {total_cases} test cases từ Golden Dataset.")
 
     # Khởi tạo các dịch vụ
-    print("[INFO] Đang khởi tạo các mô hình và kết nối Qdrant...")
+    backend = settings.VECTOR_DB_BACKEND
+    print(f"[INFO] Đang khởi tạo các mô hình và kết nối Vector DB (backend={backend})...")
     router = get_intent_router()
     router.warmup()
     embedding_service = get_embedding_service()
     embedding_service.warmup()
-    qdrant_client = get_async_qdrant_client()
-    retrieval_service = RetrievalService(client=qdrant_client, embedding_service=embedding_service)
+    if backend == "oracle":
+        vector_client = get_oracle_vector_client()
+    else:
+        vector_client = get_async_qdrant_client()
+    retrieval_service = RetrievalService(client=vector_client, embedding_service=embedding_service)
 
     # Thống kê tổng thể
     router_correct = 0
@@ -397,6 +402,7 @@ async def run_benchmark(dataset_path: Path):
 **Thời gian kết thúc:** {end_time_str} ({total_elapsed_sec:.1f} giây)  
 **Sinh viên thực hiện:** Trần Thành Nghĩa (MSSV: `23DH112252`)  
 **Đồ án:** In-Course Agentic RAG Copilot - Trường ĐH Ngoại ngữ - Tin học TP.HCM (HUFLIT)  
+**Vector Backend:** `{backend}`  
 **Tập dữ liệu chuẩn:** `{dataset_path.name}` ({total_cases} test cases qua 4 tầng)
 
 ---
@@ -409,7 +415,7 @@ async def run_benchmark(dataset_path: Path):
 | **CRAG Grader Precision** (Thẩm định ngữ cảnh) | **{crag_acc:.1f}%** ({crag_status_correct}/{total_cases}) | $\\ge 85.0\\%$ | {'✅ ĐẠT' if crag_acc >= 85 else '⚠️ CẦN TỐI ƯU'} |
 | **Timestamp Safety & Multi-Grounding** (Đúng bài & 0 ảo giác) | **{ts_acc:.1f}%** ({timestamp_correct}/{total_cases}) | $\\ge 88.0\\%$ | {'✅ ĐẠT' if ts_acc >= 88 else '⚠️ CẦN TỐI ƯU'} |
 | **Timestamp Strict Hit** (Intervals $\\pm$ 30s / $|\\Delta t| \\le$ 45s / 0 ảo giác) | **{ts_strict_acc:.1f}%** ({timestamp_strict_correct}/{total_cases}) | Báo cáo song song | ℹ️ THAM CHIẾU |
-| **Độ trễ trung bình E2E** (Qdrant Cloud + CPU Rerank) | **{avg_latency:.1f} ms** | $\\le 6000.0 \\text{{ ms}}$ | {'✅ ĐẠT' if avg_latency <= 6000.0 else '⚠️ CẦN TỐI ƯU'} |
+| **Độ trễ trung bình E2E** ({backend} + CPU Rerank) | **{avg_latency:.1f} ms** | $\\le 6000.0 \\text{{ ms}}$ | {'✅ ĐẠT' if avg_latency <= 6000.0 else '⚠️ CẦN TỐI ƯU'} |
 
 ---
 
@@ -438,6 +444,7 @@ async def run_benchmark(dataset_path: Path):
             "student_name": "Trần Thành Nghĩa",
             "student_id": "23DH112252",
             "university": "HUFLIT",
+            "vector_backend": backend,
             "dataset_name": dataset_path.name,
             "total_cases": total_cases
         },
@@ -476,7 +483,10 @@ async def run_benchmark(dataset_path: Path):
     print(f"[LƯU TRỮ VĨNH VIỄN] Dữ liệu JSON:     {json_archive_path}")
     print(f"[ĐỒNG BỘ DASHBOARD] Dữ liệu mới nhất: {latest_json_path}")
 
-    await close_async_qdrant_client()
+    if backend == "oracle":
+        await close_oracle_pool()
+    else:
+        await close_async_qdrant_client()
 
 
 def main():
