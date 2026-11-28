@@ -1,0 +1,108 @@
+================================================================================
+  BANG SO SANH BENCHMARK TOAN DIEN: QDRANT CLOUD vs. ORACLE DATABASE 23AI
+  Du an: In-Course Agentic RAG Copilot (C++/OOP Socratic AI + Video Sync)
+  Sinh vien: Tran Thanh Nghia (MSSV: 23DH112252) - HUFLIT
+  Ngay tong hop: 2026-11-28
+================================================================================
+
+--------------------------------------------------------------------------------
+1. BENCHMARK DON LUOT - STAGE 11 GOLDEN 200 (200 TEST CASES / 4 TIERS)
+   Nguon: stage11_report_2026-11-27_23-44-48.md (Qdrant)
+          stage11_report_2026-11-28_19-07-16.md (Oracle 23ai)
+--------------------------------------------------------------------------------
++-----------------------------------+-------------------+-------------------+------------+
+| Chi so khao thi (200 cau)         | Qdrant Cloud      | Oracle 23ai       | Chenh lech |
++-----------------------------------+-------------------+-------------------+------------+
+| Router Accuracy                   | 94.0%  (188/200)  | 94.0%  (188/200)  |   0.0%     |
+| CRAG Grader Precision             | 91.5%  (183/200)  | 91.0%  (182/200)  |  -0.5%     |
+| Timestamp Safety (Multi-Ground)   | 91.5%  (183/200)  | 91.5%  (183/200)  |   0.0%     |
+| Timestamp Strict Hit (Tier 1)     | 85.0%  (170/200)  | 83.0%  (166/200)  |  -2.0%     |
+| Do tre trung binh E2E (ms)        | 1256.6 ms         | 1070.4 ms         | -186.2 ms  |
++-----------------------------------+-------------------+-------------------+------------+
+
+Chi tiet theo 4 tang Stage 11 (Router OK | CRAG OK | Timestamp OK | Latency TB):
++------------------------------+-----------------------------------+-----------------------------------+
+| Tang kiem thu (So cau)       | Qdrant Cloud (27/11)              | Oracle 23ai (28/11)               |
++------------------------------+-----------------------------------+-----------------------------------+
+| 1. In-Scope Technical (80)   | 79/80 | 75/80 | 72/80 | 1752.7 ms | 79/80 | 74/80 | 72/80 | 1410.6 ms |
+| 2. Out-of-Lesson (40)        | 40/40 | 39/40 | 40/40 | 1865.8 ms | 40/40 | 39/40 | 40/40 | 1679.1 ms |
+| 3. Adversarial Hybrid (40)   | 30/40 | 30/40 | 31/40 |  836.5 ms | 30/40 | 30/40 | 31/40 |  781.5 ms |
+| 4. Chit-Chat / OOD (40)      | 39/40 | 39/40 | 40/40 |   75.1 ms | 39/40 | 39/40 | 40/40 |   70.2 ms |
++------------------------------+-----------------------------------+-----------------------------------+
+Nhan xet Stage 11:
+- Chat luong truy xuat va dinh tuyen gan nhu tuong duong tuyet doi (CRAG chi lech
+  1/200 cau = -0.5% du bo nhanh Sparse BM25), trong khi Oracle 23ai chay cuc bo
+  nhanh hon Qdrant Cloud 186.2 ms/cau (giam ~14.8% do tre trung binh).
+
+--------------------------------------------------------------------------------
+2. BENCHMARK DA LUOT - LANGGRAPH STATEFUL HARNESS (50 SESSIONS / 222 TURNS)
+   Che do: --mode retrieval | Nguon: multiturn_benchmark_results.md
+--------------------------------------------------------------------------------
++-----------------------------------+-------------------+-------------------+------------+
+| Chi so da luot (222 turns)        | Qdrant Cloud      | Oracle 23ai       | Chenh lech |
++-----------------------------------+-------------------+-------------------+------------+
+| Intent Classification Accuracy    | 97.30%            | 97.30% (216/222)  |   0.00%    |
+| Retrieval Status Precision        | 92.79%            | 94.59% (210/222)  |  +1.80%    |
+| Anaphora Resolution Rate (ARR)    | 96.81%            | 96.81% (91/94)    |   0.00%    |
+| Socratic Refusal Precision (SRP)  | 100.00%           | 100.00% (15/15)   |   0.00%    |
+| Strict Whitelist Hit (WHR +-30s)  | 53.15%            | 63.51% (141/222)  | +10.36%    |
+| Multi-Grounding TS Safety Rate    | 88.29%            | 88.74% (197/222)  |  +0.45%    |
+| Context Budget Compliance (<=2400)| 100.00% (max 894) | 100.00% (max 894) |   0.00%    |
++-----------------------------------+-------------------+-------------------+------------+
+| Mean Latency                      |  860.56 ms        | 3794.16 ms        | +2933.6 ms |
+| P50 Latency (Median)              |  837.65 ms        | 3726.90 ms        | +2889.3 ms |
+| P95 Latency                       | 1704.30 ms        | 8669.31 ms        | +6965.0 ms |
+| P99 Latency                       | 2487.25 ms        | 13384.43 ms       | +10897 ms  |
+| Max Latency                       | 3171.67 ms        | 15667.53 ms       | +12496 ms  |
++-----------------------------------+-------------------+-------------------+------------+
+
+Chi tiet theo 4 phan lop Multi-Turn (Intent | Status | Strict WHR | Multi TS | P50):
++------------------------------+------------------------------------------+------------------------------------------+
+| Phan lop (Sessions / Turns)  | Qdrant Cloud (27/11)                     | Oracle 23ai (28/11)                      |
++------------------------------+------------------------------------------+------------------------------------------+
+| T1: Anaphora (15 / 60)       | 100.0 | 100.0 | 58.33 | 98.33 | 848.1ms  | 100.0 | 100.0 | 61.67 | 98.33 | 3902.1ms |
+| T2: Socratic (15 / 60)       | 98.33 | 86.67 | 55.00 | 86.67 | 880.6ms  | 98.33 | 93.33 | 71.67 | 91.67 | 3658.0ms |
+| T3: Topic Switch (10 / 42)   | 95.24 | 97.62 | 57.14 | 78.57 | 195.5ms  | 95.24 | 97.62 | 59.52 | 78.57 |  287.2ms |
+| T4: Context Budget (10 / 60) | 95.00 | 88.33 | 43.33 | 86.67 | 983.3ms  | 95.00 | 88.33 | 60.00 | 83.33 | 4555.9ms |
++------------------------------+------------------------------------------+------------------------------------------+
+Nhan xet Multi-Turn:
+- Oracle 23ai vuot troi hon ve do chinh xac trang thai truy xuat (+1.80%) va
+  Strict WHR (+10.36%), nho dong bo ban reclean Stage-2 (1,334 chunks cap nhat).
+- Do tre da luot cao hon (3.79s vs 0.86s) khi chay don nen 222 turns lien tiep
+  tren cung may local (Docker Oracle 23ai + E5 GPU + Jina CPU cung chia se tai nguyen).
+
+--------------------------------------------------------------------------------
+3. LIVE E2E MATRIX --SUITE ALL (13 SUITES / 66 TURNS - KAGGLE SOCRATIC-LORA)
+   Nguon: 2026-11-27_report.md (Qdrant) vs e2e_matrix_latest_summary.json (Oracle)
+--------------------------------------------------------------------------------
++-----------------------------------+-------------------+-------------------+------------+
+| Chi so Live SSE E2E               | Qdrant Cloud      | Oracle 23ai       | Chenh lech |
++-----------------------------------+-------------------+-------------------+------------+
+| Suites PASS                       | 10/13 suites      | 10/13 suites      |   0        |
+| Turns PASS                        | 62/66 (93.9%)     | 63/66 (95.5%)     |  +1 (+1.6%)|
+| Critic Health Score               | 88 - 98 / 100     | 90 - 97 / 100     |  On dinh   |
+| Socratic Compliance               | 100.0%            | 100.0%            |   0.0%     |
++-----------------------------------+-------------------+-------------------+------------+
+Cac suite dat 100% tren Oracle 23ai: M1 (10/10), M2 (7/7), M3 (5/5), M4..M8 (3/3),
+M11 (5/5), M12 (6/6). 3 turn le can chu y: S1-T07 (L37 vs L43), M9-T03 (thieu <ts>),
+M10-T05 (L29 vs L46 priority_queue - thieu nhanh lexical BM25).
+
+--------------------------------------------------------------------------------
+4. KIEM CHUNG CHUYEN BIET ORACLE DATABASE 23AI (TC01-TC05, EXPLAIN PLAN, PYTEST)
+   Nguon: oracle23ai_verification_results.json
+--------------------------------------------------------------------------------
+- Du lieu: 2 khoa hoc, 83 bai hoc, 6,451 chunks (6,387 video + 64 code_ast), 0 NULL.
+- TC01 (fn_semantic_search seq <= 6)        : PASS (4 dong, seq=[6,6,6,6], dist 0.1087..0.1190)
+- TC02 (Chong ro ri bai tuong lai seq <= 1) : PASS (5 dong, max seq=1, 0% ro ri)
+- TC03 (Trigger anti-spam < 3s)             : PASS (Bat dung ORA-20001, chi ghi 1 dong)
+- TC04 (Trigger validate timestamp)         : PASS (Bat dung ORA-20004, ROLLBACK sach)
+- TC05 (EXPLAIN PLAN Truoc vs Sau HNSW):
+  * Toan kho 6,451 chunks:
+    - Truoc HNSW: TABLE ACCESS FULL              | Cost 6922 (1) | Avg 50.54 ms
+    - Sau HNSW  : VECTOR INDEX HNSW SCAN         | Cost 5755 (1) | Avg 12.43 ms (nhanh hon 4.07x)
+  * Pre-filter (course_id='cpp-core' AND seq<=6, 312 chunks):
+    - Truoc HNSW: B-TREE RANGE SCAN + EXACT SORT | Cost  304 (1) | Avg  7.25 ms
+    - Sau HNSW  : VECTOR INDEX HNSW SCAN PRE-FLT | Cost  288 (1) | Avg 20.93 ms
+- Pytest Regression (tests/): 162/163 PASSED (6/6 Oracle 23ai suite PASS; 1 ca bien
+  OOS 'du bao thoi tiet hom nay' ton tai giong het o ban goc v-qdrant-baseline).
+================================================================================

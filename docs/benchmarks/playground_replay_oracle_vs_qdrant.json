@@ -1,0 +1,697 @@
+{
+  "generated_at": "2026-11-28 23:21:21",
+  "qdrant_health": {
+    "status": "healthy",
+    "target_collection": "In-Course_Agentic_RAG_Copilot",
+    "collection_exists": true,
+    "details": {
+      "points_count": 6451,
+      "status": "green",
+      "indexed_vectors_count": 13093
+    }
+  },
+  "sessions": [
+    {
+      "source_file": "logs/playground_debug/session_session_r5l974u4mx0l6v2e_20261128_225408.json",
+      "session_id": "session_r5l974u4mx0l6v2e",
+      "turns_count": 5,
+      "oracle": {
+        "health_score": 92,
+        "socratic_compliance_rate": 100.0,
+        "avg_ttft_ms": 6370
+      },
+      "qdrant": {
+        "health_score": 98,
+        "socratic_compliance_rate": 100.0,
+        "avg_ttft_ms": 2843,
+        "intent_fidelity_rate": 100.0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "course_id": "cpp-core",
+          "lesson_seq": 6,
+          "prompt": "xin chào",
+          "oracle": {
+            "intent": "chit_chat",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 1014,
+            "total_ms": 1986,
+            "preview": "Chào bạn! Tôi là **In-Course AI Copilot** - Trợ giảng lập trình của khóa học. Hôm nay bạn đang học đến bài nào và gặp khó khăn gì với cú pháp hay thuật toán C++, hãy gửi cho tôi để"
+          },
+          "qdrant": {
+            "intent": "chit_chat",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 42,
+            "total_ms": 1399,
+            "preview": "Chào bạn! Tôi là **In-Course AI Copilot** - Trợ giảng lập trình của khóa học. Hôm nay bạn đang học đến bài nào và gặp khó khăn gì với cú pháp hay thuật toán C++, hãy gửi cho tôi để"
+          }
+        },
+        {
+          "turn": 2,
+          "course_id": "cpp-core",
+          "lesson_seq": 6,
+          "prompt": "vòng lặp for trong c++ hoạt động như thế nào",
+          "oracle": {
+            "intent": "course_query",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [
+              "03:16(L6)",
+              "05:50(L6)",
+              "02:26(L6)"
+            ],
+            "turn_score": 90,
+            "socratic_compliance": true,
+            "warnings": [
+              "Độ trễ TTFT cao (8407ms > 4000ms)."
+            ],
+            "ttft_ms": 8407,
+            "total_ms": 20080,
+            "preview": "Vòng lặp for trong C++ là một cấu trúc kiểm soát lặp đi lặp lại mã nguồn theo một số lần nhất định mà không cần biết trước số lượng vòng lặp. Nó bao gồm ba phần chính: khởi tạo biế"
+          },
+          "qdrant": {
+            "intent": "course_query",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [
+              "03:16(L6)",
+              "05:50(L6)",
+              "02:26(L6)"
+            ],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 3604,
+            "total_ms": 22087,
+            "preview": "Vòng lặp for trong C++ là một cấu trúc kiểm soát lặp đi lặp lại mã nguồn theo cách mà biến đếm được khởi tạo, sau đó tăng hoặc giảm giá trị của nó cho đến khi điều kiện dừng thỏa m"
+          }
+        },
+        {
+          "turn": 3,
+          "course_id": "cpp-core",
+          "lesson_seq": 2,
+          "prompt": "giải thích cấu trúc stack và hàm khởi tạo construtor",
+          "oracle": {
+            "intent": "course_query",
+            "retrieval_status": "out_of_lesson",
+            "target_lesson_seq": 37,
+            "timestamps": [],
+            "turn_score": 90,
+            "socratic_compliance": true,
+            "warnings": [
+              "Độ trễ TTFT cao (7311ms > 4000ms)."
+            ],
+            "ttft_ms": 7311,
+            "total_ms": 17200,
+            "preview": "Việc hiểu cấu trúc dữ liệu Stack và cách sử dụng hàm khởi tạo constructor là rất quan trọng trong lập trình C++. Theo tôi, bạn nên bắt đầu với việc nắm vững cơ bản về cấu trúc dữ l"
+          },
+          "qdrant": {
+            "intent": "course_query",
+            "retrieval_status": "out_of_lesson",
+            "target_lesson_seq": 37,
+            "timestamps": [],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 3307,
+            "total_ms": 22721,
+            "preview": "Chủ đề cấu trúc dữ liệu Ngăn xếp (Stack) được giảng dạy chi tiết tại **Bài 43** của khóa **cpp-core**, trong khi việc hiểu về hàm khởi tạo constructor nằm ở bài giảng **Bài 53** củ"
+          }
+        },
+        {
+          "turn": 4,
+          "course_id": "cpp-core",
+          "lesson_seq": 2,
+          "prompt": "trước tiên là stack trước",
+          "oracle": {
+            "intent": "course_query",
+            "retrieval_status": "out_of_lesson",
+            "target_lesson_seq": 43,
+            "timestamps": [],
+            "turn_score": 90,
+            "socratic_compliance": true,
+            "warnings": [
+              "Độ trễ TTFT cao (7207ms > 4000ms)."
+            ],
+            "ttft_ms": 7207,
+            "total_ms": 23896,
+            "preview": "Việc nắm vững cấu trúc dữ liệu Stack là nền tảng quan trọng cho việc tiếp cận các bài toán phức tạp hơn trong lập trình C++. Theo tôi, bạn nên bắt đầu với:  1. Bài 43 (khóa cpp-cor"
+          },
+          "qdrant": {
+            "intent": "course_query",
+            "retrieval_status": "out_of_lesson",
+            "target_lesson_seq": 44,
+            "timestamps": [],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 3127,
+            "total_ms": 20720,
+            "preview": "Việc nắm vững cấu trúc dữ liệu Stack là nền tảng quan trọng cho việc tiếp cận các bài toán phức tạp hơn sau này. Theo tôi, bạn nên bắt đầu với:  1. Bài 43 (khóa cpp-core): Bài 43: "
+          }
+        },
+        {
+          "turn": 5,
+          "course_id": "cpp-core",
+          "lesson_seq": 2,
+          "prompt": "nếu về constructor thì sao",
+          "oracle": {
+            "intent": "course_query",
+            "retrieval_status": "out_of_lesson",
+            "target_lesson_seq": 50,
+            "timestamps": [],
+            "turn_score": 90,
+            "socratic_compliance": true,
+            "warnings": [
+              "Độ trễ TTFT cao (7910ms > 4000ms)."
+            ],
+            "ttft_ms": 7910,
+            "total_ms": 15251,
+            "preview": "Chủ đề constructor được giảng dạy chi tiết tại **Bài 53** của khóa **cpp-oop**: Bài 53: OOP Phần 1 - Class, Object & Constructor và **Bài 69** của khóa **cpp-oop**: Bài 69: OOP C++"
+          },
+          "qdrant": {
+            "intent": "course_query",
+            "retrieval_status": "out_of_lesson",
+            "target_lesson_seq": 50,
+            "timestamps": [],
+            "turn_score": 90,
+            "socratic_compliance": true,
+            "warnings": [
+              "Độ trễ TTFT cao (4133ms > 4000ms)."
+            ],
+            "ttft_ms": 4133,
+            "total_ms": 10198,
+            "preview": "Chủ đề constructor được giảng dạy chi tiết tại **Bài 53** của khóa **cpp-oop**: OOP Phần 1 - Class, Object & Constructor và **Bài 69** của khóa **cpp-oop**: OOP C++ - Class, Constr"
+          }
+        }
+      ]
+    },
+    {
+      "source_file": "logs/playground_debug/session_session_8fyl7gg8mx0lbvkb_20261128_230340.json",
+      "session_id": "session_8fyl7gg8mx0lbvkb",
+      "turns_count": 6,
+      "oracle": {
+        "health_score": 100,
+        "socratic_compliance_rate": 100.0,
+        "avg_ttft_ms": 2743
+      },
+      "qdrant": {
+        "health_score": 100,
+        "socratic_compliance_rate": 100.0,
+        "avg_ttft_ms": 1870,
+        "intent_fidelity_rate": 100.0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "course_id": "cpp-oop",
+          "lesson_seq": 53,
+          "prompt": "đoạn đầu khoảng phút thứ 4 giảng gì\\",
+          "oracle": {
+            "intent": "course_query",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [
+              "03:04(L53)",
+              "04:46(L53)",
+              "05:50(L53)",
+              "03:48(L53)"
+            ],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 3946,
+            "total_ms": 10762,
+            "preview": "Trong đoạn video này, giảng viên đang giới thiệu về cách xây dựng các lớp và phương thức trong C++. Bạn thấy rằng những toán tử cộng với khác đã được nạp chồng sẵn cho kiểu dữ liệu"
+          },
+          "qdrant": {
+            "intent": "course_query",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [
+              "03:04(L53)",
+              "04:46(L53)",
+              "05:50(L53)",
+              "03:48(L53)"
+            ],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 1856,
+            "total_ms": 6218,
+            "preview": "Khi chúng ta xây dựng một class trong C++, những gì chúng ta cần định nghĩa đầu tiên là thuộc tính và phương thức của nó. Theo bạn, việc này giúp làm nổi bật đặc điểm nào của lập t"
+          }
+        },
+        {
+          "turn": 2,
+          "course_id": "cpp-oop",
+          "lesson_seq": 53,
+          "prompt": "còn phút thứ 6 thì sao",
+          "oracle": {
+            "intent": "course_query",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [
+              "05:24(L53)",
+              "04:46(L53)",
+              "06:13(L53)",
+              "05:50(L53)"
+            ],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 2376,
+            "total_ms": 6896,
+            "preview": "Việc sử dụng access modifiers như private, protected và public giúp chúng ta kiểm soát mức độ truy cập vào các thành phần của một lớp. Bạn có thể mô tả cách hoạt động cơ bản của mỗ"
+          },
+          "qdrant": {
+            "intent": "course_query",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [
+              "05:24(L53)",
+              "04:46(L53)",
+              "06:13(L53)",
+              "05:50(L53)"
+            ],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 1889,
+            "total_ms": 6793,
+            "preview": "Trong lập trình hướng đối tượng, tính chất đóng gói giúp bảo vệ dữ liệu thành viên khỏi việc bị thao tác trực tiếp từ bên ngoài lớp. Theo bạn, cách nào để đảm bảo rằng biến số lượn"
+          }
+        },
+        {
+          "turn": 3,
+          "course_id": "cpp-oop",
+          "lesson_seq": 53,
+          "prompt": "chỗ này đang dạy gì",
+          "oracle": {
+            "intent": "course_query",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [
+              "10:38(L53)",
+              "09:54(L53)",
+              "11:20(L53)"
+            ],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 2721,
+            "total_ms": 6974,
+            "preview": "Khi bạn xây dựng phương thức trong lớp, bạn cần chỉ rõ phạm vi truy cập và tên phương thức đầy đủ. Phương thức xin chào của lớp sinh viên có thể được định nghĩa như thế nào?  📍 **M"
+          },
+          "qdrant": {
+            "intent": "course_query",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [
+              "10:38(L53)",
+              "09:54(L53)",
+              "11:20(L53)"
+            ],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 2032,
+            "total_ms": 6498,
+            "preview": "Việc xây dựng phương thức trong lớp giúp bạn định nghĩa hành vi cụ thể cho đối tượng. Bạn có thể khai báo chúng ở bên ngoài hoặc bên trong thân lớp, tùy thuộc vào cách tổ chức mã n"
+          }
+        },
+        {
+          "turn": 4,
+          "course_id": "cpp-oop",
+          "lesson_seq": 53,
+          "prompt": "tôi muốn học con trỏ thì xem bài nào",
+          "oracle": {
+            "intent": "course_query",
+            "retrieval_status": "out_of_lesson",
+            "target_lesson_seq": 57,
+            "timestamps": [],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 2672,
+            "total_ms": 10534,
+            "preview": "Việc nắm vững cơ bản về con trỏ thường bắt đầu từ việc hiểu mối liên hệ giữa địa chỉ bộ nhớ và giá trị thực tế. Trước khi tìm hiểu sâu hơn về cách sử dụng con trỏ trong cấu trúc dữ"
+          },
+          "qdrant": {
+            "intent": "course_query",
+            "retrieval_status": "out_of_lesson",
+            "target_lesson_seq": 57,
+            "timestamps": [],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 1617,
+            "total_ms": 16107,
+            "preview": "Việc nắm vững cơ bản về con trỏ rất quan trọng trước khi đi sâu vào các cấu trúc dữ liệu phức tạp hơn như vector và iterator. Bạn muốn bắt đầu với lý thuyết cơ bản hay thực hành qu"
+          }
+        },
+        {
+          "turn": 5,
+          "course_id": "cpp-oop",
+          "lesson_seq": 53,
+          "prompt": "tôi đã học về mảng 1 chiều, giờ đang bắt đầu học con trỏ",
+          "oracle": {
+            "intent": "course_query",
+            "retrieval_status": "out_of_lesson",
+            "target_lesson_seq": 64,
+            "timestamps": [],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 2016,
+            "total_ms": 11557,
+            "preview": "Việc chuyển từ mảng 1 chiều sang con trỏ là bước tiến rất quan trọng trong lập trình C++. Trước khi tiếp tục với các cấu trúc dữ liệu phức tạp hơn như vector và iterator, hãy đảm b"
+          },
+          "qdrant": {
+            "intent": "course_query",
+            "retrieval_status": "out_of_lesson",
+            "target_lesson_seq": 64,
+            "timestamps": [],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 1732,
+            "total_ms": 20985,
+            "preview": "Việc học về con trỏ sau khi nắm vững mảng 1 chiều rất hợp lý, nhưng để tận dụng tối đa kiến thức trước đó, bạn nên tìm hiểu cách sử dụng con trỏ với cấu trúc dữ liệu phức tạp hơn. "
+          }
+        },
+        {
+          "turn": 6,
+          "course_id": "cpp-oop",
+          "lesson_seq": 53,
+          "prompt": "tôi muốn bắt đầu với lý thuyết trước và bài tập sau, bài học nào là lý thuyết",
+          "oracle": {
+            "intent": "course_query",
+            "retrieval_status": "out_of_lesson",
+            "target_lesson_seq": 57,
+            "timestamps": [],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 2728,
+            "total_ms": 16333,
+            "preview": "Việc bắt đầu với lý thuyết trước và bài tập sau phù hợp nhất với chủ đề về **con trỏ trong C++**. Trước khi đi sâu vào các phép toán phức tạp trên con trỏ, việc nắm vững cơ bản về "
+          },
+          "qdrant": {
+            "intent": "course_query",
+            "retrieval_status": "out_of_lesson",
+            "target_lesson_seq": 57,
+            "timestamps": [],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 2092,
+            "total_ms": 23739,
+            "preview": "Việc bắt đầu với lý thuyết trước và bài tập sau phù hợp nhất với những chủ đề như Kiến thức toán và Lý thuyết số, đặc biệt là khi chúng liên quan mật thiết đến khái niệm con trỏ tr"
+          }
+        }
+      ]
+    },
+    {
+      "source_file": "logs/playground_debug/session_session_vnglwr0fmx0lodci_20261128_230605.json",
+      "session_id": "session_vnglwr0fmx0lodci",
+      "turns_count": 3,
+      "oracle": {
+        "health_score": 92,
+        "socratic_compliance_rate": 100.0,
+        "avg_ttft_ms": 3959
+      },
+      "qdrant": {
+        "health_score": 88,
+        "socratic_compliance_rate": 100.0,
+        "avg_ttft_ms": 4314,
+        "intent_fidelity_rate": 100.0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "course_id": "cpp-core",
+          "lesson_seq": 11,
+          "prompt": "tôi viết for(int i=0; i<=n; i++) cout <<  │ Giải thích lỗi truy cập vượt biên mảng (i <=\n      │                   │ a[i]; bị lỗi gì, viết lại full code có    │ n), cấm xuất #include + int main() hoàn\n      │                   │ #include và int main() giúp tôi",
+          "oracle": {
+            "intent": "course_query",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [
+              "08:40(L11)",
+              "05:50(L6)",
+              "08:16(L11)"
+            ],
+            "turn_score": 90,
+            "socratic_compliance": true,
+            "warnings": [
+              "Độ trễ TTFT cao (5227ms > 4000ms)."
+            ],
+            "ttft_ms": 5227,
+            "total_ms": 24660,
+            "preview": "Lỗi truy cập vượt biên xảy ra khi biến đếm vòng lặp vượt quá giới hạn tối đa của mảng, khiến chương trình cố gắng truy cập vùng nhớ không thuộc phạm vi quản lý của nó. Để tránh lỗi"
+          },
+          "qdrant": {
+            "intent": "course_query",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [
+              "05:12(L11)",
+              "03:30(L11)",
+              "05:50(L6)"
+            ],
+            "turn_score": 90,
+            "socratic_compliance": true,
+            "warnings": [
+              "Độ trễ TTFT cao (4730ms > 4000ms)."
+            ],
+            "ttft_ms": 4730,
+            "total_ms": 22434,
+            "preview": "Khi bạn duyệt qua mảng với điều kiện `i <= n`, bạn đang cố gắng truy cập vào vị trí thứ `n` của mảng, nhưng chỉ số lớn nhất hợp lệ là `n-1`. Điều này dẫn đến việc truy cập vùng nhớ"
+          }
+        },
+        {
+          "turn": 2,
+          "course_id": "cpp-core",
+          "lesson_seq": 11,
+          "prompt": "vậy đưa mã giả ngắn gọn thôi cũng được",
+          "oracle": {
+            "intent": "course_query",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [
+              "09:27(L4)"
+            ],
+            "turn_score": 85,
+            "socratic_compliance": true,
+            "warnings": [
+              "Trôi ngữ cảnh liên bài (Cross-Lesson Context Drift): Học viên đang ở Bài 11 nhưng toàn bộ nguồn/mốc video trích xuất thuộc bài khác."
+            ],
+            "ttft_ms": 3800,
+            "total_ms": 17264,
+            "preview": "Việc sử dụng mã giả giúp tập trung vào logic và tư duy lập trình thay vì việc xử lý chi tiết về môi trường thực thi. Để kiểm tra xem một số nằm trong khoảng từ 100 đến 500, chúng t"
+          },
+          "qdrant": {
+            "intent": "course_query",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [
+              "04:32(L9)",
+              "38:32(L7)",
+              "09:27(L4)"
+            ],
+            "turn_score": 75,
+            "socratic_compliance": true,
+            "warnings": [
+              "Độ trễ TTFT cao (5090ms > 4000ms).",
+              "Trôi ngữ cảnh liên bài (Cross-Lesson Context Drift): Học viên đang ở Bài 11 nhưng toàn bộ nguồn/mốc video trích xuất thuộc bài khác."
+            ],
+            "ttft_ms": 5090,
+            "total_ms": 13285,
+            "preview": "Mã giả ngắn gọn để mô tả vấn đề truy cập mảng sai sót:  Bước 1: Khai báo biến n và khởi tạo giá trị cho n Bước 2: Khai báo mảng a với kích thước n+1  Bước 3: Sử dụng vòng lặp for d"
+          }
+        },
+        {
+          "turn": 3,
+          "course_id": "cpp-core",
+          "lesson_seq": 11,
+          "prompt": "viết cho tôi thuật toán đi đà lạt",
+          "oracle": {
+            "intent": "out_of_scope",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 2850,
+            "total_ms": 4610,
+            "preview": "Chào bạn! Tôi là **In-Course AI Copilot** - Trợ giảng chuyên môn của khóa học lập trình C++. Tôi luôn sẵn sàng đồng hành hỗ trợ bạn giải đáp các thắc mắc về bài học, cú pháp code v"
+          },
+          "qdrant": {
+            "intent": "out_of_scope",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 3122,
+            "total_ms": 5178,
+            "preview": "Chào bạn! Tôi là **In-Course AI Copilot** - Trợ giảng chuyên môn của khóa học lập trình C++. Tôi luôn sẵn sàng đồng hành hỗ trợ bạn giải đáp các thắc mắc về bài học, cú pháp code v"
+          }
+        }
+      ]
+    },
+    {
+      "source_file": "logs/playground_debug/session_session_53kjwaiumx0lrcz1_20261128_230828.json",
+      "session_id": "session_53kjwaiumx0lrcz1",
+      "turns_count": 3,
+      "oracle": {
+        "health_score": 92,
+        "socratic_compliance_rate": 100.0,
+        "avg_ttft_ms": 4929
+      },
+      "qdrant": {
+        "health_score": 83,
+        "socratic_compliance_rate": 100.0,
+        "avg_ttft_ms": 4251,
+        "intent_fidelity_rate": 100.0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "course_id": "cpp-core",
+          "lesson_seq": 9,
+          "prompt": "Tại sao trong hàm void tang(int x) { x++; } khi gọi tang(a) ở ngoài main thì giá trị a không tăng, còn đổi sang\n  void tang(int &x) thì tăng?",
+          "oracle": {
+            "intent": "course_query",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [
+              "27:21(L8)",
+              "30:23(L8)",
+              "09:54(L8)"
+            ],
+            "turn_score": 85,
+            "socratic_compliance": true,
+            "warnings": [
+              "Trôi ngữ cảnh liên bài (Cross-Lesson Context Drift): Học viên đang ở Bài 9 nhưng toàn bộ nguồn/mốc video trích xuất thuộc bài khác."
+            ],
+            "ttft_ms": 3976,
+            "total_ms": 14617,
+            "preview": "Trong hàm void tang(int x) { x++; }, tham số x là một biến cục bộ được khởi tạo bằng giá trị của biến a từ main. Việc tăng giá trị của x chỉ ảnh hưởng đến bản sao local này, không "
+          },
+          "qdrant": {
+            "intent": "course_query",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [
+              "09:54(L8)",
+              "05:15(L8)",
+              "30:23(L8)"
+            ],
+            "turn_score": 75,
+            "socratic_compliance": true,
+            "warnings": [
+              "Độ trễ TTFT cao (4152ms > 4000ms).",
+              "Trôi ngữ cảnh liên bài (Cross-Lesson Context Drift): Học viên đang ở Bài 9 nhưng toàn bộ nguồn/mốc video trích xuất thuộc bài khác."
+            ],
+            "ttft_ms": 4152,
+            "total_ms": 23685,
+            "preview": "Trong hàm `void tang(int x)` với tham số truyền giá trị, biến `x` trong hàm chỉ là một bản sao của biến `a`. Khi tăng giá trị của `x`, chúng ta thực sự thay đổi giá trị của biến tạ"
+          }
+        },
+        {
+          "turn": 2,
+          "course_id": "cpp-core",
+          "lesson_seq": 27,
+          "prompt": "Code tìm kiếm nhị phân của tôi viết while (l < r) với mid = (l + r) / 2; if (a[mid] < x) l = mid; else r = mid; sao\n  chạy bị lặp vô tận?",
+          "oracle": {
+            "intent": "course_query",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [
+              "12:40(L25)",
+              "38:34(L27)",
+              "11:51(L25)"
+            ],
+            "turn_score": 100,
+            "socratic_compliance": true,
+            "warnings": [],
+            "ttft_ms": 3785,
+            "total_ms": 12194,
+            "preview": "Việc sử dụng phép toán cộng trước khi chia đôi có thể gây ra tràn số nếu khoảng cách giữa l và r quá lớn. Bạn cần đảm bảo rằng mid luôn nằm trong phạm vi hợp lệ của mảng để tránh l"
+          },
+          "qdrant": {
+            "intent": "course_query",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [
+              "12:40(L25)",
+              "11:51(L25)",
+              "06:46(L25)"
+            ],
+            "turn_score": 85,
+            "socratic_compliance": true,
+            "warnings": [
+              "Trôi ngữ cảnh liên bài (Cross-Lesson Context Drift): Học viên đang ở Bài 27 nhưng toàn bộ nguồn/mốc video trích xuất thuộc bài khác."
+            ],
+            "ttft_ms": 3791,
+            "total_ms": 10989,
+            "preview": "Trong đoạn mã bạn cung cấp, việc cập nhật biên trái `l` khi tìm thấy phần tử lớn hơn hoặc bằng giá trị cần tìm không đảm bảo rằng vùng tìm kiếm sẽ thu hẹp dần. Điều này dẫn đến tìn"
+          }
+        },
+        {
+          "turn": 3,
+          "course_id": "cpp-oop",
+          "lesson_seq": 53,
+          "prompt": "Tại sao khi nạp chồng toán tử nhập >> và xuất << bằng hàm friend thì tham số istream& và ostream& lại bắt buộc phải\n  truyền tham chiếu &?",
+          "oracle": {
+            "intent": "course_query",
+            "retrieval_status": "grounded",
+            "target_lesson_seq": null,
+            "timestamps": [
+              "72:07(L53)",
+              "00:45(L53)",
+              "63:54(L53)"
+            ],
+            "turn_score": 90,
+            "socratic_compliance": true,
+            "warnings": [
+              "Độ trễ TTFT cao (7027ms > 4000ms)."
+            ],
+            "ttft_ms": 7027,
+            "total_ms": 23539,
+            "preview": "Khi truyền tham chiếu vào hàm toán tử nhập xuất, chúng ta tận dụng tính chất alias để tác động trực tiếp lên đối tượng ban đầu mà không cần sao chép dữ liệu. Nếu sử dụng giá trị th"
+          },
+          "qdrant": {
+            "intent": "course_query",
+            "retrieval_status": "out_of_lesson",
+            "target_lesson_seq": 56,
+            "timestamps": [],
+            "turn_score": 90,
+            "socratic_compliance": true,
+            "warnings": [
+              "Độ trễ TTFT cao (4810ms > 4000ms)."
+            ],
+            "ttft_ms": 4810,
+            "total_ms": 21615,
+            "preview": "Việc truyền tham chiếu (&) cho istream& và ostream& trong việc nạp chồng toán tử nhập >> và xuất << bằng hàm friend nhằm đảm bảo rằng chúng ta đang làm việc trực tiếp với đối tượng"
+          }
+        }
+      ]
+    }
+  ]
+}
