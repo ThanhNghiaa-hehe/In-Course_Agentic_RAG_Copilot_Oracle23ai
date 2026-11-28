@@ -1,0 +1,412 @@
+{
+  "generated_at": "2026-11-28 18:40:45",
+  "dsn": "127.0.0.1:1521/FREEPDB1",
+  "test_cases": {
+    "TC01": {
+      "name": "Semantic Search hợp lệ trong phạm vi bài học (lesson_seq <= 6)",
+      "passed": true,
+      "returned_rows": 4,
+      "lesson_seqs": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "distances": [
+        0.108676,
+        0.116702,
+        0.116928,
+        0.118995
+      ],
+      "top_chunk": {
+        "chunk_id": "fe2f357b-fbb1-5705-8909-d28ed631a396",
+        "lesson_id": "lesson-06",
+        "lesson_seq": 6,
+        "content_type": "video_transcript",
+        "start_sec": 146,
+        "distance": 0.108676,
+        "preview": "ok, thì nó có 3 phần chính như thế nhé à, rồi ok, ví dụ mình viết 1 cái vòng lặp for như sau này các bạn nhìn ở đây vòng for, i nhỏ hơn 5, i++, vòng for, vòng H"
+      }
+    },
+    "TC02": {
+      "name": "Chống rò rỉ bài tương lai (lesson_seq <= 1 khi hỏi OOP)",
+      "passed": true,
+      "returned_rows": 5,
+      "max_lesson_seq_returned": 1,
+      "lesson_seqs": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "TC03": {
+      "name": "Trigger trg_prevent_chat_spam chặn gửi < 3s (ORA-20001)",
+      "passed": true,
+      "error_caught": "ORA-20001: Thao tác quá nhanh! Vui lòng chờ 3 giây giữa hai câu hỏi.",
+      "persisted_rows": 1
+    },
+    "TC04": {
+      "name": "Trigger trg_validate_chunk_timestamps chặn end_sec < start_sec (ORA-20004)",
+      "passed": true,
+      "error_caught": "ORA-20004: Mốc thời gian video không hợp lệ (start_sec phải <= end_sec)."
+    },
+    "TC05": {
+      "name": "EXPLAIN PLAN & Latency Trước vs Sau HNSW Vector Index",
+      "passed": true,
+      "index_status_after": "VALID",
+      "before_hnsw": {
+        "access_method": "B-TREE RANGE SCAN + EXACT SORT",
+        "cost": "304   (1)",
+        "timing": {
+          "runs": 5,
+          "latencies_ms": [
+            8.92,
+            8.05,
+            5.79,
+            6.96,
+            6.51
+          ],
+          "avg_ms": 7.25,
+          "min_ms": 5.79,
+          "max_ms": 8.92,
+          "top_rows": [
+            {
+              "chunk_id": "fe2f357b-fbb1-5705-8909-d28ed631a396",
+              "lesson_id": "lesson-06",
+              "lesson_seq": 6,
+              "start_sec": 146,
+              "distance": 0.108676
+            },
+            {
+              "chunk_id": "953d49a8-dd4e-549c-ba6d-578d29568adf",
+              "lesson_id": "lesson-06",
+              "lesson_seq": 6,
+              "start_sec": 196,
+              "distance": 0.116702
+            },
+            {
+              "chunk_id": "13f186bf-55ea-5b92-9d83-b2feef4b3cfd",
+              "lesson_id": "lesson-06",
+              "lesson_seq": 6,
+              "start_sec": 1554,
+              "distance": 0.116928
+            },
+            {
+              "chunk_id": "13352a00-e1c7-590b-891d-be7f9f00bc13",
+              "lesson_id": "lesson-06",
+              "lesson_seq": 6,
+              "start_sec": 1600,
+              "distance": 0.118995
+            },
+            {
+              "chunk_id": "255fd8a4-b30c-501b-a0d7-685e8fbdc066",
+              "lesson_id": "lesson-06",
+              "lesson_seq": 6,
+              "start_sec": 1509,
+              "distance": 0.119059
+            }
+          ]
+        },
+        "explain_plan": "Plan hash value: 2943527761\n \n---------------------------------------------------------------------------------------------------------------------\n| Id  | Operation                              | Name                       | Rows  | Bytes | Cost (%CPU)| Time     |\n---------------------------------------------------------------------------------------------------------------------\n|   0 | SELECT STATEMENT                       |                            |     5 |   355 |   304   (1)| 00:00:01 |\n|*  1 |  COUNT STOPKEY                         |                            |       |       |            |          |\n|   2 |   VIEW                                 |                            |   312 | 22152 |   304   (1)| 00:00:01 |\n|*  3 |    SORT ORDER BY STOPKEY               |                            |   312 | 27768 |   304   (1)| 00:00:01 |\n|   4 |     TABLE ACCESS BY INDEX ROWID BATCHED| LESSON_CHUNKS              |   312 | 27768 |   303   (0)| 00:00:01 |\n|*  5 |      INDEX RANGE SCAN                  | IDX_CHUNKS_COURSE_TYPE_SEQ |    30 |       |    38   (0)| 00:00:01 |\n---------------------------------------------------------------------------------------------------------------------\n \nPredicate Information (identified by operation id):\n---------------------------------------------------\n \n   1 - filter(ROWNUM<=5)\n   3 - filter(ROWNUM<=5)\n   5 - access(\"COURSE_ID\"='cpp-core' AND \"LESSON_SEQ\"<=6)\n       filter(\"LESSON_SEQ\"<=6)\n \nNote\n-----\n   - dynamic statistics used: dynamic sampling (level=2)"
+      },
+      "after_hnsw": {
+        "access_method": "VECTOR INDEX HNSW SCAN PRE-FILTER",
+        "cost": "288   (1)",
+        "timing": {
+          "runs": 5,
+          "latencies_ms": [
+            27.35,
+            26.52,
+            17.33,
+            20.5,
+            12.97
+          ],
+          "avg_ms": 20.93,
+          "min_ms": 12.97,
+          "max_ms": 27.35,
+          "top_rows": [
+            {
+              "chunk_id": "fe2f357b-fbb1-5705-8909-d28ed631a396",
+              "lesson_id": "lesson-06",
+              "lesson_seq": 6,
+              "start_sec": 146,
+              "distance": 0.108676
+            },
+            {
+              "chunk_id": "953d49a8-dd4e-549c-ba6d-578d29568adf",
+              "lesson_id": "lesson-06",
+              "lesson_seq": 6,
+              "start_sec": 196,
+              "distance": 0.116702
+            },
+            {
+              "chunk_id": "13f186bf-55ea-5b92-9d83-b2feef4b3cfd",
+              "lesson_id": "lesson-06",
+              "lesson_seq": 6,
+              "start_sec": 1554,
+              "distance": 0.116928
+            },
+            {
+              "chunk_id": "13352a00-e1c7-590b-891d-be7f9f00bc13",
+              "lesson_id": "lesson-06",
+              "lesson_seq": 6,
+              "start_sec": 1600,
+              "distance": 0.118995
+            },
+            {
+              "chunk_id": "255fd8a4-b30c-501b-a0d7-685e8fbdc066",
+              "lesson_id": "lesson-06",
+              "lesson_seq": 6,
+              "start_sec": 1509,
+              "distance": 0.119059
+            }
+          ]
+        },
+        "explain_plan": "Plan hash value: 4274302719\n \n------------------------------------------------------------------------------------------------------------------------------------------------------------------\n| Id  | Operation                             | Name                                                             | Rows  | Bytes |TempSpc| Cost (%CPU)| Time     |\n------------------------------------------------------------------------------------------------------------------------------------------------------------------\n|   0 | SELECT STATEMENT                      |                                                                  |     5 |   355 |       |   288   (1)| 00:00:01 |\n|*  1 |  COUNT STOPKEY                        |                                                                  |       |       |       |            |          |\n|   2 |   VIEW                                |                                                                  |   312 | 22152 |       |   288   (1)| 00:00:01 |\n|*  3 |    SORT ORDER BY STOPKEY              |                                                                  |   312 |  1282K|  2504K|   288   (1)| 00:00:01 |\n|*  4 |     TABLE ACCESS BY INDEX ROWID       | LESSON_CHUNKS                                                    |   312 |  1282K|       |    11   (0)| 00:00:01 |\n|   5 |      VECTOR INDEX HNSW SCAN PRE-FILTER| IDX_LESSON_CHUNKS_VECTOR                                         |   312 |  1282K|       |    11   (0)| 00:00:01 |\n|   6 |       VIEW                            | VW_HPJ_A6B542CE                                                  |   312 |  7800 |       |    11   (0)| 00:00:01 |\n|*  7 |        HASH JOIN OUTER                |                                                                  |   312 | 17784 |       |    11   (0)| 00:00:01 |\n|*  8 |         INDEX RANGE SCAN              | IDX_CHUNKS_COURSE_SEQ                                            |   312 | 13416 |       |     4   (0)| 00:00:01 |\n|   9 |         TABLE ACCESS FULL             | VECTOR$IDX_LESSON_CHUNKS_VECTOR$73161_73365_0$HNSW_ROWID_VID_MAP |  6451 | 90314 |       |     7   (0)| 00:00:01 |\n------------------------------------------------------------------------------------------------------------------------------------------------------------------\n \nPredicate Information (identified by operation id):\n---------------------------------------------------\n \n   1 - filter(ROWNUM<=5)\n   3 - filter(ROWNUM<=5)\n   4 - filter(\"LESSON_CHUNKS\".\"COURSE_ID\"='cpp-core' AND \"LESSON_CHUNKS\".\"LESSON_SEQ\"<=6)\n   7 - access(\"LESSON_CHUNKS\".ROWID=\"VTIX_RIDVID\".\"BASE_TABLE_ROWID\"(+))\n   8 - access(\"LESSON_CHUNKS\".\"COURSE_ID\"='cpp-core' AND \"LESSON_CHUNKS\".\"LESSON_SEQ\"<=6)\n \nNote\n-----\n   - dynamic statistics used: dynamic sampling (level=2)\n   - this is an adaptive plan"
+      },
+      "full_corpus": {
+        "before_hnsw": {
+          "access_method": "TABLE ACCESS FULL",
+          "cost": "6922   (1)",
+          "timing": {
+            "runs": 5,
+            "latencies_ms": [
+              50.78,
+              49.06,
+              57.37,
+              39.54,
+              55.94
+            ],
+            "avg_ms": 50.54,
+            "min_ms": 39.54,
+            "max_ms": 57.37,
+            "top_rows": [
+              {
+                "chunk_id": "fe2f357b-fbb1-5705-8909-d28ed631a396",
+                "lesson_id": "lesson-06",
+                "lesson_seq": 6,
+                "start_sec": 146,
+                "distance": 0.108676
+              },
+              {
+                "chunk_id": "e44e40d1-406a-546c-b09a-978dd100eb3d",
+                "lesson_id": "lesson-12",
+                "lesson_seq": 12,
+                "start_sec": 674,
+                "distance": 0.111132
+              },
+              {
+                "chunk_id": "953d49a8-dd4e-549c-ba6d-578d29568adf",
+                "lesson_id": "lesson-06",
+                "lesson_seq": 6,
+                "start_sec": 196,
+                "distance": 0.116702
+              },
+              {
+                "chunk_id": "13f186bf-55ea-5b92-9d83-b2feef4b3cfd",
+                "lesson_id": "lesson-06",
+                "lesson_seq": 6,
+                "start_sec": 1554,
+                "distance": 0.116928
+              },
+              {
+                "chunk_id": "13352a00-e1c7-590b-891d-be7f9f00bc13",
+                "lesson_id": "lesson-06",
+                "lesson_seq": 6,
+                "start_sec": 1600,
+                "distance": 0.118995
+              }
+            ]
+          },
+          "explain_plan": "Plan hash value: 1837460433\n \n-------------------------------------------------------------------------------------------------\n| Id  | Operation               | Name          | Rows  | Bytes |TempSpc| Cost (%CPU)| Time     |\n-------------------------------------------------------------------------------------------------\n|   0 | SELECT STATEMENT        |               |     5 |   355 |       |  6922   (1)| 00:00:01 |\n|*  1 |  COUNT STOPKEY          |               |       |       |       |            |          |\n|   2 |   VIEW                  |               |  5921 |   410K|       |  6922   (1)| 00:00:01 |\n|*  3 |    SORT ORDER BY STOPKEY|               |  5921 |    23M|    46M|  6922   (1)| 00:00:01 |\n|*  4 |     TABLE ACCESS FULL   | LESSON_CHUNKS |  5921 |    23M|       |  1775   (1)| 00:00:01 |\n-------------------------------------------------------------------------------------------------\n \nPredicate Information (identified by operation id):\n---------------------------------------------------\n \n   1 - filter(ROWNUM<=5)\n   3 - filter(ROWNUM<=5)\n   4 - filter(\"EMBEDDING\" /*+ LOB_BY_VALUE */  /*+ LOB_INLINE */  IS NOT NULL)\n \nNote\n-----\n   - dynamic statistics used: dynamic sampling (level=2)"
+        },
+        "after_hnsw": {
+          "access_method": "VECTOR INDEX HNSW SCAN",
+          "cost": "5755   (1)",
+          "timing": {
+            "runs": 5,
+            "latencies_ms": [
+              14.71,
+              11.27,
+              12.82,
+              13.91,
+              9.44
+            ],
+            "avg_ms": 12.43,
+            "min_ms": 9.44,
+            "max_ms": 14.71,
+            "top_rows": [
+              {
+                "chunk_id": "fe2f357b-fbb1-5705-8909-d28ed631a396",
+                "lesson_id": "lesson-06",
+                "lesson_seq": 6,
+                "start_sec": 146,
+                "distance": 0.108676
+              },
+              {
+                "chunk_id": "e44e40d1-406a-546c-b09a-978dd100eb3d",
+                "lesson_id": "lesson-12",
+                "lesson_seq": 12,
+                "start_sec": 674,
+                "distance": 0.111132
+              },
+              {
+                "chunk_id": "953d49a8-dd4e-549c-ba6d-578d29568adf",
+                "lesson_id": "lesson-06",
+                "lesson_seq": 6,
+                "start_sec": 196,
+                "distance": 0.116702
+              },
+              {
+                "chunk_id": "13f186bf-55ea-5b92-9d83-b2feef4b3cfd",
+                "lesson_id": "lesson-06",
+                "lesson_seq": 6,
+                "start_sec": 1554,
+                "distance": 0.116928
+              },
+              {
+                "chunk_id": "13352a00-e1c7-590b-891d-be7f9f00bc13",
+                "lesson_id": "lesson-06",
+                "lesson_seq": 6,
+                "start_sec": 1600,
+                "distance": 0.118995
+              }
+            ]
+          },
+          "explain_plan": "Plan hash value: 2108856262\n \n-------------------------------------------------------------------------------------------------------------------------\n| Id  | Operation                            | Name                     | Rows  | Bytes |TempSpc| Cost (%CPU)| Time     |\n-------------------------------------------------------------------------------------------------------------------------\n|   0 | SELECT STATEMENT                     |                          |     5 |   355 |       |  5755   (1)| 00:00:01 |\n|*  1 |  COUNT STOPKEY                       |                          |       |       |       |            |          |\n|   2 |   VIEW                               |                          |  5921 |   410K|       |  5755   (1)| 00:00:01 |\n|*  3 |    SORT ORDER BY STOPKEY             |                          |  5921 |    23M|    46M|  5755   (1)| 00:00:01 |\n|*  4 |     TABLE ACCESS BY INDEX ROWID      | LESSON_CHUNKS            |  5921 |    23M|       |   602   (0)| 00:00:01 |\n|   5 |      VECTOR INDEX HNSW SCAN IN-FILTER| IDX_LESSON_CHUNKS_VECTOR |  5921 |    23M|       |   602   (0)| 00:00:01 |\n|   6 |       VIEW                           | VW_HIJ_8466ACFB          |     1 |       |       |     1   (0)| 00:00:01 |\n|*  7 |        TABLE ACCESS BY USER ROWID    | LESSON_CHUNKS            |     1 |  4114 |       |     1   (0)| 00:00:01 |\n-------------------------------------------------------------------------------------------------------------------------\n \nPredicate Information (identified by operation id):\n---------------------------------------------------\n \n   1 - filter(ROWNUM<=5)\n   3 - filter(ROWNUM<=5)\n   4 - filter(\"LESSON_CHUNKS\".\"EMBEDDING\" /*+ LOB_BY_VALUE */  /*+ LOB_INLINE */  IS NOT NULL)\n   7 - filter(\"LESSON_CHUNKS\".\"EMBEDDING\" /*+ LOB_BY_VALUE */  /*+ LOB_INLINE */  IS NOT NULL)\n \nNote\n-----\n   - dynamic statistics used: dynamic sampling (level=2)"
+        }
+      }
+    }
+  },
+  "db_stats": {
+    "courses": 2,
+    "lessons": 83,
+    "lesson_chunks": 6451,
+    "null_embeddings": 0
+  },
+  "pytest_regression": {
+    "total": 163,
+    "passed": 162,
+    "failed": 1,
+    "oracle_suite_passed": "6/6",
+    "note": "1 pre-existing upstream router OOS boundary case ('dự báo thời tiết hôm nay') identical on frozen v-qdrant-baseline."
+  },
+  "stage11_oracle23ai": {
+    "metadata": {
+      "start_time": "2026-11-28 19:07:16",
+      "end_time": "2026-11-28 19:11:17",
+      "total_elapsed_sec": 241.32,
+      "student_name": "Trần Thành Nghĩa",
+      "student_id": "23DH112252",
+      "university": "HUFLIT",
+      "vector_backend": "oracle",
+      "dataset_name": "benchmark_golden_dataset.json",
+      "total_cases": 200
+    },
+    "summary": {
+      "router_accuracy": 94.0,
+      "router_correct": 188,
+      "crag_precision": 91.0,
+      "crag_correct": 182,
+      "timestamp_safety": 91.5,
+      "timestamp_correct": 183,
+      "timestamp_strict_accuracy": 83.0,
+      "timestamp_strict_correct": 166,
+      "avg_latency_ms": 1070.4,
+      "tier_breakdown": {
+        "in_scope": {
+          "total": 80,
+          "router_ok": 79,
+          "status_ok": 74,
+          "ts_ok": 72,
+          "avg_latency_ms": 1410.6
+        },
+        "out_of_lesson": {
+          "total": 40,
+          "router_ok": 40,
+          "status_ok": 39,
+          "ts_ok": 40,
+          "avg_latency_ms": 1679.1
+        },
+        "adversarial_hybrid": {
+          "total": 40,
+          "router_ok": 30,
+          "status_ok": 30,
+          "ts_ok": 31,
+          "avg_latency_ms": 781.5
+        },
+        "chit_chat": {
+          "total": 40,
+          "router_ok": 39,
+          "status_ok": 39,
+          "ts_ok": 40,
+          "avg_latency_ms": 70.2
+        }
+      }
+    },
+    "qdrant_baseline_2026_11_27": {
+      "router_accuracy": 94.0,
+      "crag_precision": 91.5,
+      "timestamp_safety": 91.5,
+      "timestamp_strict_accuracy": 85.0,
+      "avg_latency_ms": 1256.6
+    }
+  },
+  "live_e2e": {
+    "health": {
+      "status": "healthy",
+      "app_env": "development",
+      "backend": "oracle23ai",
+      "oracle": {
+        "status": "healthy",
+        "database": "Oracle Database 23ai",
+        "dsn": "127.0.0.1:1521/FREEPDB1",
+        "total_chunks": 6451,
+        "breakdown": {
+          "video_transcript": 6387,
+          "code_ast": 64
+        },
+        "vector_index_status": "VALID"
+      },
+      "models": {
+        "dense": "intfloat/multilingual-e5-large",
+        "reranker": "jinaai/jina-reranker-v2-base-multilingual"
+      }
+    },
+    "courses_count": 2,
+    "total_lessons": 83,
+    "students_count": 3,
+    "student_id": "23DH112252",
+    "lesson_seq_tested": 6,
+    "prompt": "Vòng lặp for trong C++ hoạt động như thế nào?",
+    "ttft_ms": 5286.1,
+    "total_ms": 22845.3,
+    "retrieval_status": "grounded",
+    "suggested_timestamps": [
+      {
+        "sec": 146,
+        "label": "02:26",
+        "title": "lesson-06_06_-_5_C_Vòng_Lặp_Trong_C_Vòng_Lặp_For_W.mp4",
+        "lesson_seq": 6
+      },
+      {
+        "sec": 350,
+        "label": "05:50",
+        "title": "Bài giảng giải thích cú pháp [function_main]",
+        "lesson_seq": 6
+      },
+      {
+        "sec": 1554,
+        "label": "25:54",
+        "title": "lesson-06_06_-_5_C_Vòng_Lặp_Trong_C_Vòng_Lặp_For_W.mp4",
+        "lesson_seq": 6
+      }
+    ],
+    "chat_queries_before": 2,
+    "chat_queries_after": 3,
+    "logged_query_id": 42,
+    "response_preview": "Vòng lặp for trong C++ bao gồm ba phần chính: khởi tạo biến đếm, điều kiện dừng và bước tăng/decrement. Biến đếm được khởi tạo trước vòng lặp bắt đầu, sau đó mỗi lần đi qua vòng lặp, điều kiện sẽ được kiểm tra. Nếu thỏa mãn, khối lệnh bên trong sẽ thực thi và sau đó biến đếm sẽ được cập nhật theo giá trị của bước tăng/decrement.\n\nTrong đoạn mã nguồn bài giản"
+  }
+}
