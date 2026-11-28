@@ -1210,6 +1210,120 @@
       color: var(--text-heading);
       border-color: var(--border-focus);
     }
+
+    /* Oracle 23ai Student Selector & Chat History Modal */
+    .student-select {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--text-heading);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+      max-width: 205px;
+    }
+    .student-select:hover, .student-select:focus-visible {
+      border-color: var(--brand);
+      background: #f8fafc;
+    }
+    .oracle-history-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .oracle-history-item {
+      background: #ffffff;
+      border: 1px solid var(--border-default);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      transition: border-color 0.15s;
+    }
+    .oracle-history-item:hover {
+      border-color: var(--border-focus);
+    }
+    .oracle-history-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .oracle-history-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #eef2ff;
+      color: #4f46e5;
+      font-weight: 600;
+      font-size: 11px;
+    }
+    .oracle-history-prompt {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-heading);
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+    .oracle-history-answer {
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.55;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 10px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .oracle-history-actions {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .oracle-history-ts-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+      color: #4f46e5;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .oracle-history-ts-btn:hover {
+      background: #e0e7ff;
+    }
+    .oracle-history-ts-btn:active {
+      transform: scale(0.98);
+    }
+    .oracle-history-empty {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 13px;
+      border: 1px dashed var(--border-default);
+      border-radius: 8px;
+      background: #f8fafc;
+    }
   </style>
 
   <!-- Google YouTube IFrame Player API -->
@@ -1242,6 +1356,15 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         API Specs
       </a>
+      <select id="oracle-student-select" class="student-select" aria-label="Chọn mã sinh viên Oracle 23ai" title="Mã sinh viên lưu vào Oracle 23ai CHAT_QUERIES" onchange="onStudentSelectionChange(this.value)">
+        <option value="23DH112252">23DH112252 - Trần Thành Nghĩa</option>
+        <option value="SV001">SV001 - Nguyễn Minh Khang</option>
+        <option value="anonymous">anonymous - Khách trải nghiệm</option>
+      </select>
+      <button class="header-link-btn" id="oracle-history-btn" onclick="openOracleHistoryModal()" title="Xem lịch sử hỏi đáp lưu trong Oracle Database 23ai (CHAT_QUERIES)" aria-label="Xem lịch sử Oracle 23ai">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+        Lịch sử Oracle
+      </button>
       <button class="header-link-btn" id="header-chat-toggle" onclick="toggleChat()" title="Bật/tắt Trợ Giảng Socratic">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
@@ -1805,7 +1928,8 @@
             course_id: reqCourse,
             lesson_seq: reqLessonSeq,
             session_id: currentSid,
-            current_video_sec: reqVideoSec
+            current_video_sec: reqVideoSec,
+            student_id: getSelectedStudentId()
           })
         });
 
@@ -2393,12 +2517,174 @@
       }
     }
 
+    // --- ORACLE 23AI STUDENT SELECTOR & CHAT HISTORY MODAL ---
+    function getSelectedStudentId() {
+      const sel = document.getElementById('oracle-student-select');
+      if (sel && sel.value) return sel.value;
+      return localStorage.getItem('oracle_student_id') || '23DH112252';
+    }
+
+    function onStudentSelectionChange(studentId) {
+      const val = studentId || '23DH112252';
+      localStorage.setItem('oracle_student_id', val);
+      const headerSel = document.getElementById('oracle-student-select');
+      const modalSel = document.getElementById('oracle-modal-student-select');
+      if (headerSel && headerSel.value !== val) headerSel.value = val;
+      if (modalSel && modalSel.value !== val) modalSel.value = val;
+      const modal = document.getElementById('oracle-history-modal');
+      if (modal && modal.style.display === 'flex') {
+        fetchOracleChatHistory(val);
+      }
+    }
+
+    async function loadOracleStudents() {
+      const saved = localStorage.getItem('oracle_student_id') || '23DH112252';
+      const headerSel = document.getElementById('oracle-student-select');
+      const modalSel = document.getElementById('oracle-modal-student-select');
+      try {
+        const res = await fetch('/api/v1/students');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const students = Array.isArray(data.students) ? data.students : [];
+        if (students.length > 0) {
+          const optsHtml = students.map((s) => {
+            const sid = escapeHtml(s.student_id || '');
+            const name = escapeHtml(s.full_name || sid);
+            const cnt = Number(s.total_queries || 0);
+            return `<option value="${sid}">${sid} - ${name} (${cnt})</option>`;
+          }).join('');
+          if (headerSel) headerSel.innerHTML = optsHtml;
+          if (modalSel) modalSel.innerHTML = optsHtml;
+        }
+      } catch (e) {
+        // Giữ nguyên danh sách mặc định nếu Oracle chưa sẵn sàng lúc tải trang
+      }
+      if (headerSel) {
+        headerSel.value = Array.from(headerSel.options).some(o => o.value === saved) ? saved : (headerSel.options[0]?.value || '23DH112252');
+      }
+      if (modalSel && headerSel) {
+        modalSel.value = headerSel.value;
+      }
+    }
+
+    function formatOracleSec(sec) {
+      const s = Math.max(0, Number(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function seekFromOracleHistory(sec, courseId, lessonId) {
+      closeOracleHistoryModal();
+      let targetSeq = null;
+      if (lessonId) {
+        const parts = String(lessonId).split('-');
+        const parsed = parseInt(parts[parts.length - 1], 10);
+        if (!Number.isNaN(parsed)) targetSeq = parsed;
+      }
+      if (courseId && courseId !== activeCourse && typeof switchCourse === 'function') {
+        switchCourse(courseId, true);
+      }
+      seekVideo(Number(sec || 0), targetSeq);
+    }
+
+    async function fetchOracleChatHistory(studentId) {
+      const sid = studentId || getSelectedStudentId();
+      const listEl = document.getElementById('oracle-history-list');
+      const countBadge = document.getElementById('oracle-history-count-badge');
+      const kpiTotal = document.getElementById('oracle-kpi-total');
+      const kpiStudent = document.getElementById('oracle-kpi-student');
+      const kpiChunks = document.getElementById('oracle-kpi-chunks');
+
+      if (kpiStudent) kpiStudent.innerText = sid;
+      if (listEl) listEl.innerHTML = '<div class="oracle-history-empty">Đang truy vấn Oracle Database 23ai (CHAT_QUERIES)...</div>';
+
+      try {
+        const [histRes, coursesRes] = await Promise.all([
+          fetch(`/api/v1/chat/history?student_id=${encodeURIComponent(sid)}&limit=30`),
+          fetch('/api/v1/courses')
+        ]);
+        if (!histRes.ok) throw new Error(`HTTP ${histRes.status}`);
+        const histData = await histRes.json();
+        const totalQueries = Number(histData.total_queries || 0);
+        const items = Array.isArray(histData.history) ? histData.history : [];
+
+        if (countBadge) countBadge.innerText = `${totalQueries} lượt`;
+        if (kpiTotal) kpiTotal.innerText = `${totalQueries} lượt`;
+
+        if (coursesRes.ok && kpiChunks) {
+          const cData = await coursesRes.json();
+          const totalChunks = (cData.courses || []).reduce((acc, c) => acc + Number(c.total_chunks || 0), 0);
+          kpiChunks.innerText = `${totalChunks.toLocaleString('vi-VN')} chunks`;
+        }
+
+        if (!items.length) {
+          if (listEl) {
+            listEl.innerHTML = `<div class="oracle-history-empty">Chưa có lịch sử hỏi đáp nào trong bảng <code>CHAT_QUERIES</code> cho sinh viên <strong>${escapeHtml(sid)}</strong>. Hãy đặt câu hỏi ở khung Trợ Giảng AI!</div>`;
+          }
+          return;
+        }
+
+        if (listEl) {
+          listEl.innerHTML = items.map((item) => {
+            const qid = escapeHtml(item.query_id);
+            const cid = escapeHtml(item.course_id || '');
+            const lid = escapeHtml(item.lesson_id || '');
+            const created = item.created_at ? escapeHtml(String(item.created_at).replace('T', ' ').slice(0, 19)) : '';
+            const promptHtml = escapeHtml(item.user_prompt || '');
+            const answerHtml = escapeHtml(item.ai_response || '');
+            const hasSec = item.target_video_sec !== null && item.target_video_sec !== undefined;
+            const secVal = hasSec ? Number(item.target_video_sec) : null;
+            const seekBtn = hasSec
+              ? `<button class="oracle-history-ts-btn" onclick="seekFromOracleHistory(${secVal}, '${cid}', '${lid}')" title="Tua video tới mốc ${formatOracleSec(secVal)}">
+                   <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                   Tua video ${formatOracleSec(secVal)}
+                 </button>`
+              : '';
+            return `
+              <div class="oracle-history-item">
+                <div class="oracle-history-meta">
+                  <div>
+                    <span class="oracle-history-badge">#${qid}</span>
+                    <span>${cid} / ${lid}</span>
+                  </div>
+                  <span>${created}</span>
+                </div>
+                <div class="oracle-history-prompt">${promptHtml}</div>
+                <div class="oracle-history-answer">${answerHtml}</div>
+                ${seekBtn ? `<div class="oracle-history-actions">${seekBtn}</div>` : ''}
+              </div>
+            `;
+          }).join('');
+        }
+      } catch (err) {
+        if (listEl) {
+          listEl.innerHTML = `<div class="oracle-history-empty">Không thể đọc lịch sử từ Oracle 23ai: ${escapeHtml(err.message)}</div>`;
+        }
+      }
+    }
+
+    function openOracleHistoryModal() {
+      const modal = document.getElementById('oracle-history-modal');
+      if (!modal) return;
+      modal.style.display = 'flex';
+      loadOracleStudents().then(() => {
+        fetchOracleChatHistory(getSelectedStudentId());
+      });
+    }
+
+    function closeOracleHistoryModal() {
+      const modal = document.getElementById('oracle-history-modal');
+      if (modal) modal.style.display = 'none';
+    }
+
     // Run on load
     window.addEventListener('DOMContentLoaded', () => {
       renderLessonList(CPP_OOP_LESSONS);
       selectLesson(currentLesson);
       initChatState();
       initAutoExportUI();
+      loadOracleStudents();
     });
   </script>
 
@@ -2488,6 +2774,72 @@
       <div class="critique-modal-footer">
         <button class="critique-btn-secondary" onclick="copyMarkdownReport()">Sao Chép Báo Cáo Markdown</button>
         <button class="critique-btn-primary" onclick="closeCritiqueModal()">Đã Hiểu & Tiếp Tục Debug</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Oracle 23ai Chat History Modal (CHAT_QUERIES & PKG_RAG_TUTOR) -->
+  <div id="oracle-history-modal" class="critique-modal-backdrop" style="display:none;" onclick="if(event.target === this) closeOracleHistoryModal()">
+    <div class="critique-modal-container" onclick="event.stopPropagation()">
+      <div class="critique-modal-header">
+        <div class="critique-title-group">
+          <div class="critique-header-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/>
+              <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/>
+              <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="critique-header-title">
+              <span>Lịch sử Hỏi đáp Oracle Database 23ai</span>
+              <span id="oracle-history-count-badge" class="critique-badge">0 lượt</span>
+            </div>
+            <p class="critique-subtitle">Truy vấn trực tiếp từ bảng CHAT_QUERIES qua PKG_RAG_TUTOR</p>
+          </div>
+        </div>
+        <button class="critique-close-btn" onclick="closeOracleHistoryModal()" title="Đóng" aria-label="Đóng lịch sử Oracle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="critique-modal-body">
+        <div class="oracle-history-toolbar">
+          <label for="oracle-modal-student-select" style="font-size:12px;font-weight:600;color:var(--text-muted);">Sinh viên:</label>
+          <select id="oracle-modal-student-select" class="student-select" aria-label="Chọn sinh viên xem lịch sử" onchange="onStudentSelectionChange(this.value)">
+            <option value="23DH112252">23DH112252 - Trần Thành Nghĩa</option>
+            <option value="SV001">SV001 - Nguyễn Minh Khang</option>
+            <option value="anonymous">anonymous - Khách trải nghiệm</option>
+          </select>
+          <button class="critique-btn-sm" onclick="fetchOracleChatHistory(getSelectedStudentId())" title="Tải lại từ Oracle 23ai">Tải lại</button>
+        </div>
+
+        <div class="critique-kpi-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="critique-kpi-card">
+            <div class="critique-kpi-label">Tổng Lượt Hỏi (PL/SQL)</div>
+            <div id="oracle-kpi-total" class="critique-kpi-val text-green">0 lượt</div>
+            <div class="critique-kpi-desc">fn_get_student_query_count</div>
+          </div>
+          <div class="critique-kpi-card">
+            <div class="critique-kpi-label">Mã Sinh Viên</div>
+            <div id="oracle-kpi-student" class="critique-kpi-val" style="font-size:16px;">23DH112252</div>
+            <div class="critique-kpi-desc">STUDENTS (3NF FK)</div>
+          </div>
+          <div class="critique-kpi-card">
+            <div class="critique-kpi-label">Kho Tri Thức Oracle 23ai</div>
+            <div id="oracle-kpi-chunks" class="critique-kpi-val" style="font-size:16px;">6.451 chunks</div>
+            <div class="critique-kpi-desc">v_course_chunk_summary</div>
+          </div>
+        </div>
+
+        <div id="oracle-history-list">
+          <div class="oracle-history-empty">Đang tải dữ liệu...</div>
+        </div>
+      </div>
+
+      <div class="critique-modal-footer">
+        <button class="critique-btn-secondary" onclick="fetchOracleChatHistory(getSelectedStudentId())">Làm Mới Dữ Liệu Oracle</button>
+        <button class="critique-btn-primary" onclick="closeOracleHistoryModal()">Đóng</button>
       </div>
     </div>
   </div>
